@@ -61,6 +61,7 @@ def test_janela_nativa_nao_configura_arraste_personalizado(monkeypatch):
 
     monkeypatch.setattr(app, 'inicializar_banco', lambda: None)
     monkeypatch.setattr(app, 'carregar_questoes_base', lambda: None)
+    monkeypatch.setattr(app, 'fechar_partidas_interrompidas', lambda: None)
     monkeypatch.setattr(app, 'ler_tela_cheia', lambda: True)
     monkeypatch.setattr(app, 'fechar_conexoes', lambda: None)
     monkeypatch.setattr(app.webview, 'screens', [])

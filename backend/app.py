@@ -21,6 +21,7 @@ from backend.api import API  # noqa: E402
 from backend.api.janela import ler_tela_cheia  # noqa: E402
 from backend.database.conexao import fechar_conexoes  # noqa: E402
 from backend.database.inicializacao import inicializar_banco  # noqa: E402
+from backend.partidas.servico import marcar_partidas_interrompidas  # noqa: E402
 from backend.questoes.erros import ErroPacoteBase  # noqa: E402
 from backend.questoes.importador import importar_pacote_base  # noqa: E402
 
@@ -35,6 +36,14 @@ def carregar_questoes_base() -> None:
         log.error("%s", erro)
     except Exception:
         log.exception("Falha inesperada ao importar as questões-base")
+
+
+def fechar_partidas_interrompidas() -> None:
+    """Partidas que ficaram "em andamento" (app fechado no meio) viram "abandonadas"."""
+    try:
+        marcar_partidas_interrompidas()
+    except Exception:
+        log.exception("Falha ao marcar partidas interrompidas")
 
 
 def calcular_centro(telas, largura_janela: int, altura_janela: int):
@@ -74,6 +83,7 @@ def main() -> None:
     )
 
     inicializar_banco()
+    fechar_partidas_interrompidas()
     carregar_questoes_base()
 
     modo_desenvolvimento = os.environ.get("QUIMATIVA_DEV", "").lower() in {
