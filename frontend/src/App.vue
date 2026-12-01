@@ -1,8 +1,8 @@
 <template>
   <TransitionOverlay />
   <div class="route-stage">
-    <RouterView v-slot="{ Component }">
-      <component :is="Component" />
+    <RouterView v-slot="{ Component, route }">
+      <component :is="Component" :key="route.path" />
     </RouterView>
   </div>
 </template>

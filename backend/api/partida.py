@@ -1,16 +1,21 @@
-"""Bridge do histórico de partidas: funções chamadas pelo frontend (Vue).
+"""Bridge do histórico de partidas e do diagnóstico de desenvolvimento.
 
 No JavaScript:  const r = await window.pywebview.api.partidas_iniciar({ mode: 'quick', teams: [...] })
 
-Mesmo envelope das demais funções: { ok: true, dados } ou { ok: false, erro }.
+As operações do histórico usam { ok: true, dados } ou { ok: false, erro }.
 Contrato completo: docs/contrato_bridge_partidas.md
 """
+import logging
+
+from backend import config
 from backend.api.questoes import endpoint
 from backend.partidas import servico
 
+log = logging.getLogger(__name__)
+
 
 class PartidasAPI:
-    """Métodos do histórico de partidas expostos em window.pywebview.api.*"""
+    """Métodos de partidas expostos em window.pywebview.api.*"""
 
     @endpoint
     def partidas_metadados(self):
@@ -39,3 +44,10 @@ class PartidasAPI:
     @endpoint
     def partidas_remover(self, partida_id):
         return servico.remover_partida(partida_id)
+
+    def partidas_diagnostico_terminal_ativo(self):
+        return config.em_modo_desenvolvimento()
+
+    def partidas_registrar_questao_terminal(self, texto):
+        if self.partidas_diagnostico_terminal_ativo() and isinstance(texto, str):
+            log.info('Questão em jogo\n%s', texto)

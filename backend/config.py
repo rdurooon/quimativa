@@ -30,6 +30,10 @@ PACOTE_BASE_PATH = BACKEND_DIR / 'questoes' / 'dados' / 'pacote_base.json'
 ASSETS_BASE_DIR = BACKEND_DIR / 'questoes' / 'assets' / 'base'
 
 
+def em_modo_desenvolvimento() -> bool:
+    return os.environ.get('QUIMATIVA_DEV', '').lower() in {'1', 'true', 'yes'}
+
+
 def obter_data_dir() -> Path:
     r"""Pasta de dados persistentes do usuário.
 

@@ -1,9 +1,10 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 import { CircleHelp, Flame, FlaskConical, GitCompareArrows, Layers, ListOrdered, ScanSearch, Trophy, UsersRound } from '@lucide/vue';
 import TeamLives from './TeamLives.vue';
 import TeamRoster from './TeamRoster.vue';
 import { MINIGAMES } from '../services/partidaRapida';
+import { tocar } from '../services/audio';
 
 const props = defineProps({
   equipes: { type: Array, required: true },
@@ -25,18 +26,51 @@ const simularDeslize = Math.random() < 0.18;
 const faixa = Array.from({ length: indiceFinal + 4 }, (_, indice) => minigames[indice % quantidade]);
 const escolhido = faixa[indiceFinal];
 const concluido = ref(false);
+const faixaAnimada = ref(null);
+let quadro;
+let indiceApontado;
 
 watch(() => props.ativo, (ativo) => {
-  if (ativo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!ativo) window.cancelAnimationFrame(quadro);
+  else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     concluirSorteio();
   }
 }, { immediate: true });
 
+function acompanharFaixa() {
+  if (!props.ativo || concluido.value || !faixaAnimada.value) return;
+
+  const { width, transform } = window.getComputedStyle(faixaAnimada.value);
+  const largura = Number.parseFloat(width);
+  if (largura > 0 && transform.startsWith('matrix(')) {
+    const deslocamento = Number(transform.slice(7, -1).split(',')[4]);
+    // A translação avança exatamente um passo por item na faixa.
+    const indice = Math.round(-deslocamento * faixa.length / largura);
+    if (indiceApontado !== undefined && indice !== indiceApontado) tocar('roleta-minigame');
+    indiceApontado = indice;
+  }
+  quadro = window.requestAnimationFrame(acompanharFaixa);
+}
+
+function iniciarAcompanhamento() {
+  window.cancelAnimationFrame(quadro);
+  indiceApontado = 2;
+  acompanharFaixa();
+}
+
+function pararAcompanhamento() {
+  window.cancelAnimationFrame(quadro);
+}
+
 function concluirSorteio() {
   if (!props.ativo || concluido.value) return;
+  pararAcompanhamento();
   concluido.value = true;
+  tocar('minigame-revelado');
   emit('selecionado', escolhido.id);
 }
+
+onBeforeUnmount(pararAcompanhamento);
 </script>
 
 <template>
@@ -80,6 +114,7 @@ function concluirSorteio() {
     <div class="minigame-roleta" :class="{ 'minigame-roleta-concluida': concluido }">
       <div class="minigame-janela" aria-hidden="true">
         <div
+          ref="faixaAnimada"
           class="minigame-faixa"
           :class="{
             'minigame-faixa-girando': ativo && !concluido,
@@ -93,7 +128,9 @@ function concluirSorteio() {
             '--fim': `${-100 * indiceFinal / faixa.length}%`,
             transform: concluido ? 'translateX(var(--fim))' : undefined,
           }"
+          @animationstart.self="iniciarAcompanhamento"
           @animationend.self="concluirSorteio"
+          @animationcancel.self="pararAcompanhamento"
         >
           <div
             v-for="(minigame, indice) in faixa"

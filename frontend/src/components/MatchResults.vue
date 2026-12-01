@@ -1,6 +1,8 @@
 <script setup>
+import { onMounted } from 'vue';
 import { Trophy, UsersRound } from '@lucide/vue';
 import TeamRoster from './TeamRoster.vue';
+import { tocar } from '../services/audio';
 
 defineProps({
   classificacao: { type: Array, required: true },
@@ -8,6 +10,8 @@ defineProps({
 defineEmits(['repetir', 'menu']);
 
 const logo = new URL('../../assets/quimativa-logo.png', import.meta.url).href;
+
+onMounted(() => tocar('resultado-final'));
 </script>
 
 <template>

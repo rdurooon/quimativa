@@ -1,10 +1,12 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue';
-import { UsersRound } from '@lucide/vue';
+import { Flame, UsersRound } from '@lucide/vue';
 import TeamLives from './TeamLives.vue';
 import AnimatedScore from './AnimatedScore.vue';
 import MatchFit from './MatchFit.vue';
 import { embaralhar } from '../services/partidaRapida';
+import { tocar } from '../services/audio';
+import { callDesktop } from '../services/desktop';
 import { destacarRegiao } from '../utils/svgDestaque';
 
 const props = defineProps({
@@ -12,6 +14,8 @@ const props = defineProps({
   equipes: { type: Array, required: true },
   equipeAtiva: { type: String, required: true },
   tempo: { type: Number, required: true },
+  suprema: { type: Boolean, default: false },
+  anunciarDesafio: { type: Boolean, default: false },
   ativo: { type: Boolean, default: false },
 });
 const emit = defineEmits(['resultado', 'avancar']);
@@ -24,15 +28,27 @@ const resultado = ref(null);
 const justificativa = ref(false);
 const justificativaAtiva = ref(false);
 const fechandoJustificativa = ref(false);
+const anuncioDesafio = ref(false);
+const textoDesafio = ref(false);
 const cursor = ref(null);
 const areaDica = ref(null);
 const dica = ref(null);
 const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const duracaoSanfona = movimentoReduzido ? 0 : 380;
 const duracaoTexto = movimentoReduzido ? 0 : 180;
+const duracaoQueda = movimentoReduzido ? 0 : 460;
+const duracaoImpacto = movimentoReduzido ? 0 : 240;
+const inicioImpacto = duracaoSanfona + duracaoQueda;
 let limite;
 let cronometro;
 let espera;
+let pararAviso;
+
+const sonsResultado = {
+  acerto: 'resposta-acerto',
+  erro: 'resposta-erro',
+  tempo: 'tempo-esgotado',
+};
 
 const payload = props.questao.payload;
 const opcoes = embaralhar(payload.alternatives ?? payload.cards ?? payload.molecules);
@@ -43,10 +59,34 @@ const gabarito = payload.correct_pair ?? payload.correct_order ?? [
 const imagem = (id) => props.questao.assets?.[id]?.data_uri;
 const estrutura = computed(() => destacarRegiao(imagem(payload.molecule_asset_id), payload.highlight?.region_id));
 
+async function registrarQuestaoNoTerminal() {
+  if (!await callDesktop('partidas_diagnostico_terminal_ativo')) return;
+  const { questao } = props;
+  const nomeAsset = (id) => id && (questao.assets?.[id]?.name ?? id);
+  const alternativas = opcoes.map((opcao, indice) => {
+    const partes = [opcao.label || opcao.content, opcao.supplementary_text, nomeAsset(opcao.asset_id)].filter(Boolean);
+    return `${indice + 1}. ${partes.join(' · ') || opcao.id}`;
+  });
+  const resposta = gabarito.map((id) => opcoes.findIndex((opcao) => opcao.id === id) + 1);
+  const texto = [
+    `Enunciado: ${questao.statement}`,
+    `Dificuldade: ${questao.difficulty_name ?? questao.difficulty ?? 'desconhecida'}`,
+    `Minigame: ${questao.minigame_name}`,
+    payload.molecule_asset_id && `Estrutura: ${nomeAsset(payload.molecule_asset_id)}`,
+    'Alternativas:',
+    ...alternativas,
+    `Resposta correta: ${resposta.join(ordenacao ? ' → ' : ' + ')}`,
+  ].filter(Boolean).join('\n');
+  await callDesktop('partidas_registrar_questao_terminal', texto);
+}
+
 function finalizar(tipo) {
   if (resultado.value) return;
   window.clearInterval(cronometro);
+  pararAviso?.();
+  pararAviso = undefined;
   resultado.value = tipo;
+  tocar(sonsResultado[tipo]);
   emit('resultado', tipo === 'acerto');
   espera = window.setTimeout(() => {
     justificativa.value = true;
@@ -66,7 +106,21 @@ function encerrarJustificativa() {
   justificativaAtiva.value = false;
   window.clearInterval(cronometro);
   fechandoJustificativa.value = true;
-  espera = window.setTimeout(() => emit('avancar'), duracaoTexto + duracaoSanfona);
+  espera = window.setTimeout(() => {
+    if (!props.anunciarDesafio) {
+      emit('avancar');
+      return;
+    }
+    justificativa.value = false;
+    anuncioDesafio.value = true;
+    espera = window.setTimeout(() => {
+      tocar('abertura-colisao');
+      espera = window.setTimeout(() => {
+        textoDesafio.value = true;
+        espera = window.setTimeout(() => emit('avancar'), 5000);
+      }, duracaoImpacto);
+    }, inicioImpacto);
+  }, duracaoTexto + duracaoSanfona);
 }
 
 function acompanharCursor(evento) {
@@ -106,6 +160,8 @@ function responder(id) {
     finalizar('erro');
   } else if (marcadas.value.length === gabarito.length) {
     finalizar('acerto');
+  } else {
+    tocar('selecao-parcial');
   }
 }
 
@@ -125,11 +181,27 @@ function teclado(evento) {
 }
 
 watch(() => props.ativo, (ativo) => {
-  if (!ativo || limite !== undefined) return;
+  if (!ativo) {
+    pararAviso?.();
+    pararAviso = undefined;
+    return;
+  }
+  if (limite !== undefined) return;
   limite = performance.now() + props.tempo * 1000;
+  if (window.pywebview?.api) void registrarQuestaoNoTerminal().catch(() => {});
+  const inicioAviso = Math.floor(props.tempo / 2);
+  tocar('pergunta-pronta');
   cronometro = window.setInterval(() => {
-    segundos.value = Math.max(0, Math.ceil((limite - performance.now()) / 1000));
-    if (segundos.value === 0) finalizar('tempo');
+    const restante = Math.max(0, Math.ceil((limite - performance.now()) / 1000));
+    if (restante === segundos.value) return;
+    segundos.value = restante;
+    if (restante === 0) finalizar('tempo');
+    else if (props.ativo && restante <= inicioAviso) {
+      const progresso = (inicioAviso - restante) / Math.max(1, inicioAviso - 1);
+      const ganho = 0.18 + 0.82 * progresso ** 1.5;
+      pararAviso?.();
+      pararAviso = tocar('aviso-tempo', ganho);
+    }
   }, 100);
 }, { immediate: true });
 
@@ -140,6 +212,7 @@ onMounted(() => {
   window.addEventListener('resize', posicionarDica);
 });
 onBeforeUnmount(() => {
+  pararAviso?.();
   window.removeEventListener('keydown', teclado);
   window.removeEventListener('click', encerrarJustificativa);
   window.removeEventListener('pointermove', acompanharCursor);
@@ -150,7 +223,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="questao-partida">
+  <main
+    class="questao-partida"
+    :class="{ 'questao-impacto': anuncioDesafio }"
+    :style="anuncioDesafio ? { '--impacto': `${duracaoImpacto}ms`, '--inicio-impacto': `${inicioImpacto}ms` } : undefined"
+  >
     <svg class="questao-filtro-svg" aria-hidden="true">
       <filter id="questao-molecula-branca" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="0 0 0 0 1   0 0 0 0 1   0 0 0 0 1   -.2126 -.7152 -.0722 0 1" />
@@ -159,7 +236,7 @@ onBeforeUnmount(() => {
     </svg>
     <img class="questao-marca" :src="logo" alt="" />
     <header class="questao-cabecalho">
-      <h1>{{ questao.minigame_name }}</h1>
+      <h1>{{ suprema ? 'Desafio supremo' : questao.minigame_name }}</h1>
       <div class="questao-tempo" :class="{ 'tempo-curto': segundos <= tempo / 2, 'tempo-critico': segundos <= 5 }">
         <strong>{{ segundos }} s</strong>
         <div class="questao-barra" role="progressbar" aria-label="Tempo restante" :aria-valuemax="tempo" :aria-valuenow="segundos">
@@ -265,6 +342,16 @@ onBeforeUnmount(() => {
           <strong>{{ justificativaSegundos }} s</strong>
         </div>
       </MatchFit>
+    </section>
+    <section
+      v-if="anuncioDesafio"
+      class="questao-justificativa anuncio-desafio"
+      :style="{ '--sanfona': `${duracaoSanfona}ms`, '--queda': `${duracaoQueda}ms`, '--texto': `${duracaoTexto}ms` }"
+      aria-labelledby="titulo-desafio-supremo"
+      role="status"
+    >
+      <h2 id="titulo-desafio-supremo"><Flame class="anuncio-desafio-fogo" aria-hidden="true" /> DESAFIO SUPREMO</h2>
+      <p v-if="textoDesafio">Se a equipe {{ equipeAtiva }} acertar a próxima questão, vence a partida.</p>
     </section>
     <Teleport to="body">
       <div v-if="justificativaAtiva" ref="areaDica" class="justificativa-dica-area">
@@ -412,6 +499,46 @@ onBeforeUnmount(() => {
 @keyframes ocultar-texto { from { opacity: 1; } to { opacity: 0; } }
 .questao-justificativa h2 { font-size: clamp(1.6rem, 4.5cqw, 3.5rem); }
 .questao-justificativa p { max-width: 950px; font-size: clamp(1.1rem, 2.7cqw, 2rem); overflow-wrap: anywhere; }
+.anuncio-desafio {
+  display: grid;
+  grid-template-rows: auto minmax(2.8em, auto);
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+.anuncio-desafio h2 {
+  display: flex;
+  align-items: center;
+  gap: .25em;
+  line-height: 1.12;
+  animation: cair-titulo var(--queda) cubic-bezier(.65, 0, .95, .75) var(--sanfona) both;
+}
+.anuncio-desafio-fogo {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  fill: var(--cor-ambar);
+  stroke: #ffe1a1;
+  transform-origin: center bottom;
+  animation: oscilar-fogo 800ms ease-in-out infinite alternate;
+}
+.anuncio-desafio p { animation: revelar-texto var(--texto) ease-out both; }
+.questao-impacto { animation: impacto-desafio var(--impacto) ease-out var(--inicio-impacto); }
+@keyframes cair-titulo {
+  from { opacity: 0; transform: translateY(-30cqh); }
+  25% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes impacto-desafio {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-4px, 3px); }
+  45% { transform: translate(3px, -2px); }
+  70% { transform: translate(-2px, 1px); }
+}
+@keyframes oscilar-fogo {
+  from { transform: rotate(-8deg) scale(.92, 1.05); }
+  to { transform: rotate(8deg) scale(1.06, .94); }
+}
 .justificativa-relogio { position: relative; width: 82px; aspect-ratio: 1; display: grid; place-items: center; }
 .justificativa-relogio svg { position: absolute; inset: 0; width: 100%; transform: rotate(-90deg); fill: none; stroke-width: 5; }
 .justificativa-relogio strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
@@ -432,6 +559,7 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .questao-tempo-correndo, .justificativa-anel-correndo,
   .questao-resultado span, .questao-justificativa, .justificativa-conteudo { animation: none; }
+  .questao-impacto, .anuncio-desafio h2, .anuncio-desafio p, .anuncio-desafio-fogo { animation: none; }
   .questao-confetes { display: none; }
 }
 </style>

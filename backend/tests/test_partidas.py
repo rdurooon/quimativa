@@ -249,3 +249,18 @@ def test_erro_pela_bridge_vem_em_portugues():
     r = API().partidas_iniciar({'teams': [{'name': 'A'}]})
     assert r['ok'] is False and r['erro']['codigo'] == 'dados_invalidos'
     assert {'campo': 'teams', 'mensagem': 'Precisa ter pelo menos 2 item(ns)'} in r['erro']['detalhes']
+
+
+def test_registra_questao_no_terminal_apenas_em_desenvolvimento(monkeypatch, caplog):
+    api = API()
+    texto = 'Enunciado: Ordene as cartas\nResposta correta: 2 → 1'
+    caplog.set_level('INFO', logger='backend.api.partida')
+
+    monkeypatch.delenv('QUIMATIVA_DEV', raising=False)
+    assert api.partidas_diagnostico_terminal_ativo() is False
+    assert api.partidas_registrar_questao_terminal(texto) is None
+    assert texto not in caplog.text
+
+    monkeypatch.setenv('QUIMATIVA_DEV', '1')
+    assert api.partidas_registrar_questao_terminal(texto) is None
+    assert f'Questão em jogo\n{texto}' in caplog.messages

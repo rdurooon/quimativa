@@ -3,6 +3,7 @@ import { nextTick, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { History, Maximize, Minimize, SlidersHorizontal, Zap } from "@lucide/vue";
 import { callDesktop } from "../services/desktop";
+import { tocarClique } from "../services/audio";
 import { alternarTelaCheia, alterandoTelaCheia, erroTelaCheia, telaCheia } from "../services/fullscreen";
 import { GAME_TRANSITION, initializeTransition } from "../services/transition";
 import PopupTemplate from "../components/PopupTemplate.vue";
@@ -21,12 +22,14 @@ function confirmarSaida() {
 }
 
 function pedirSaida() {
+  void tocarClique();
   popupAtivo.value = "exit";
 }
 
 async function navigate(path) {
   if (navegando) return;
   navegando = true;
+  void tocarClique();
   await transition?.cover();
   await router.push(path);
   await nextTick();
@@ -34,6 +37,7 @@ async function navigate(path) {
 }
 
 function abrirPopup(nome) {
+  if (nome !== "history") void tocarClique();
   popupAtivo.value = nome;
 }
 
@@ -59,7 +63,7 @@ onMounted(() => {
           type="button"
           title="F11"
           :disabled="alterandoTelaCheia"
-          @click="alternarTelaCheia"
+          @click="tocarClique(); alternarTelaCheia()"
         >
           <component :is="telaCheia ? Minimize : Maximize" aria-hidden="true" />
           {{ telaCheia ? 'Sair da tela cheia' : 'Tela cheia' }}

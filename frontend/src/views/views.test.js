@@ -1,16 +1,21 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
-import { createRouter, createMemoryHistory } from "vue-router";
+import { createRouter, createMemoryHistory, RouterView } from "vue-router";
 import GameView from "./GameView.vue";
 import IntroView from "./IntroView.vue";
 import MenuView from "./MenuView.vue";
+import FirstTeamDraw from "../components/FirstTeamDraw.vue";
 import MinigameDraw from "../components/MinigameDraw.vue";
 import MatchQuestion from "../components/MatchQuestion.vue";
 import MatchResults from "../components/MatchResults.vue";
 import QuickGameView from "./QuickGameView.vue";
 import PopupTemplate from "../components/PopupTemplate.vue";
+import { tocar, tocarAbertura, tocarClique } from "../services/audio";
 import { listarQuestoes, obterQuestao } from "../services/questoes";
 import { aplicarResultado, minigameDoTurno, prepararCiclo } from "../services/partidaRapida";
+import { PADRAO } from "../services/configuracaoPartida";
+vi.mock("../services/audio", () => ({ tocarAbertura: vi.fn(), tocarClique: vi.fn(), tocar: vi.fn() }));
+
 vi.mock("../services/questoes", () => ({
   obterMetadados: vi
     .fn()
@@ -33,6 +38,7 @@ function createTestRouter() {
       { path: "/menu", component: MenuView },
       { path: "/game", component: GameView },
       { path: "/game/quick", component: QuickGameView },
+      { path: "/game/teams", component: QuickGameView, props: { configurada: true } },
     ],
   });
 }
@@ -138,6 +144,13 @@ describe("initial views", () => {
     const wrapper = mount(IntroView, { global: { plugins: [router] } });
     expect(wrapper.get('[aria-label="Quimativa"]').exists()).toBe(true);
     expect(wrapper.get("button").text()).toBe("Fechar");
+    for (const [seletor, animationName] of [[".golpe-relogio", "golpe-relogio"], [".ponteiro", "volta"]]) {
+      wrapper.get(seletor).element.dispatchEvent(
+        Object.assign(new Event("animationstart", { bubbles: true }), { animationName }),
+      );
+    }
+    expect(tocarAbertura).toHaveBeenNthCalledWith(1, "abertura-colisao");
+    expect(tocarAbertura).toHaveBeenNthCalledWith(2, "abertura-giro");
     wrapper.unmount();
   });
 
@@ -300,17 +313,180 @@ describe("initial views", () => {
     game.unmount();
   });
 
-  it("keeps configured games separate from quick team registration", async () => {
+  it("applies presets and sliders, then proceeds to the shared registration with the selected settings", async () => {
     const router = createTestRouter();
     await router.push("/menu");
-    const menu = mount(MenuView, { global: { plugins: [router] } });
-    await menu.get(".partida-configurada").trigger("click");
-    document.querySelectorAll(".transicao-camada")[3].dispatchEvent(new Event("animationend"));
-    await flushPromises();
+    const tela = mount(RouterView, {
+      global: { plugins: [router], stubs: { FirstTeamDraw: true, MinigameDraw: true, MatchQuestion: true } },
+    });
+    const concluirTransicao = async () => {
+      document.querySelectorAll(".transicao-camada")[3].dispatchEvent(new Event("animationend"));
+      await flushPromises();
+      document.querySelectorAll(".transicao-camada")[0].dispatchEvent(new Event("animationend"));
+      await flushPromises();
+    };
+    await tela.get(".partida-configurada").trigger("click");
+    await concluirTransicao();
     expect(router.currentRoute.value.path).toBe("/game");
-    document.querySelectorAll(".transicao-camada")[0].dispatchEvent(new Event("animationend"));
-    await flushPromises();
-    menu.unmount();
+    const campo = (rotulo) => tela.findAll("fieldset").find((item) => item.get("legend").text() === rotulo);
+    const escolhida = (rotulo) => campo(rotulo).get(".opcao-ativa").text();
+    const escolher = (rotulo, valor) => campo(rotulo).findAll("label")
+      .find((opcao) => opcao.text() === valor).get("input").setValue(true);
+    const predefinir = (nome) => escolher("Predefinições", nome);
+    const conferir = (valores) => Object.entries(valores).forEach(([rotulo, valor]) => {
+      expect(escolhida(rotulo)).toBe(valor);
+    });
+    const padrao = {
+      "Dificuldade": "Médio", "Tempo por questão": "20 segundos", "Redução por sequência": "Desativada",
+      "Vidas iniciais": "3 vidas", "Desafio supremo": "Ativado", "Acertos para desbloquear": "10 acertos",
+      "Ordem das equipes": "Sequencial", "Repetição de questões": "Não repetir",
+    };
+    conferir({ "Predefinições": "Padrão", ...padrao });
+    expect(campo("Predefinições").findAll(".opcao").map(({ element }) => element.style.getPropertyValue("--cor-opcao")))
+      .toEqual(["var(--cor-azul-petroleo)", "#a8e3ae", "var(--cor-vermelho-escuro)", "var(--cor-principal)"]);
+    expect(campo("Dificuldade").get(".opcao-ativa").element.style.getPropertyValue("--cor-opcao")).toBe("");
+    expect(tela.findAll(".configuracoes .rotulo-icone, .configuracao-grupo h2 svg")).toHaveLength(7);
+    expect(campo("Tempo por questão").get(".rotulo-ajuda").attributes("aria-label")).toBe("Ajuda sobre Tempo por questão");
+    vi.mocked(tocarClique).mockClear();
+    await predefinir("Iniciante");
+    expect(tocarClique).toHaveBeenCalledTimes(1);
+    conferir({
+      "Dificuldade": "Fácil", "Tempo por questão": "30 segundos", "Redução por sequência": "Desativada",
+      "Vidas iniciais": "5 vidas", "Desafio supremo": "Desativado", "Ordem das equipes": "Sequencial",
+      "Repetição de questões": "Permitir repetição",
+    });
+    expect(campo("Acertos para desbloquear")).toBeUndefined();
+    await predefinir("Desafiador");
+    conferir({
+      "Dificuldade": "Difícil", "Tempo por questão": "15 segundos", "Redução por sequência": "Ativada",
+      "Vidas iniciais": "1 vida", "Desafio supremo": "Ativado", "Acertos para desbloquear": "5 acertos",
+      "Ordem das equipes": "Aleatória", "Repetição de questões": "Não repetir",
+    });
+    await predefinir("Personalizado");
+    conferir({ "Predefinições": "Personalizado", "Dificuldade": "Difícil", "Ordem das equipes": "Aleatória" });
+    await predefinir("Padrão");
+    conferir(padrao);
+    await escolher("Dificuldade", "Fácil");
+    expect(escolhida("Predefinições")).toBe("Personalizado");
+    await escolher("Tempo por questão", "Personalizado");
+    await escolher("Acertos para desbloquear", "Personalizado");
+    await predefinir("Padrão");
+    conferir(padrao);
+    expect(tela.findAll('input[type="range"]')).toHaveLength(0);
+    await escolher("Tempo por questão", "Personalizado");
+    expect(escolhida("Predefinições")).toBe("Personalizado");
+    await escolher("Acertos para desbloquear", "Personalizado");
+    const [tempo, acertos] = tela.findAll('input[type="range"]');
+    vi.mocked(tocarClique).mockClear();
+    for (const [slider, minimo, maximo, unidade] of [[tempo, 10, 60, "segundos"], [acertos, 5, 15, "acertos"]]) {
+      expect(slider.attributes()).toMatchObject({ min: String(minimo), max: String(maximo), step: "1" });
+      for (const valor of [minimo, maximo]) {
+        await slider.setValue(valor);
+        expect(slider.attributes("aria-valuetext")).toBe(`${valor} ${unidade}`);
+        expect(slider.element.parentElement.textContent).toContain(`${valor} ${unidade}`);
+      }
+    }
+    expect(tocarClique).not.toHaveBeenCalled();
+    await escolher("Dificuldade", "Difícil");
+    await escolher("Redução por sequência", "Ativada");
+    await escolher("Vidas iniciais", "5 vidas");
+    await escolher("Ordem das equipes", "Aleatória");
+    await escolher("Repetição de questões", "Permitir repetição");
+    await tela.get("footer button").trigger("click");
+    await concluirTransicao();
+    expect(router.currentRoute.value.path).toBe("/game/teams");
+    expect(tela.findComponent(QuickGameView).exists()).toBe(true);
+    expect(tela.findComponent(FirstTeamDraw).exists()).toBe(false);
+    expect(tela.get(".inscricao-comecar").element.disabled).toBe(true);
+
+    await tela.get('[aria-label="Voltar à configuração"]').trigger("click");
+    await concluirTransicao();
+    expect(tela.findAll('input[type="range"]').map((slider) => slider.element.value)).toEqual(["60", "15"]);
+    expect(escolhida("Predefinições")).toBe("Personalizado");
+    await tela.get("footer button").trigger("click");
+    await concluirTransicao();
+    for (const letra of ["A", "B"]) {
+      const cartao = tela.get(`[aria-labelledby="equipe-${letra}"]`);
+      await cartao.get("input").setValue(`Aluno ${letra}`);
+      await cartao.get("form").trigger("submit");
+    }
+
+    vi.useFakeTimers();
+    try {
+      await tela.get(".inscricao-comecar").trigger("click");
+      expect(tela.findComponent(FirstTeamDraw).exists()).toBe(false);
+      document.querySelector(".popup-acao-confirmar").click();
+      await flushPromises();
+      const sorteio = tela.getComponent(FirstTeamDraw);
+      expect(sorteio.props("equipes").map(({ vidas }) => vidas)).toEqual([5, 5]);
+      expect(["A", "B"]).toContain(sorteio.props("primeiraEquipe"));
+      sorteio.vm.$emit("concluido");
+      await flushPromises();
+      listarQuestoes.mockResolvedValueOnce({ items: [{ id: "q-configurada", difficulty: 3 }], total: 1 });
+      obterQuestao.mockResolvedValueOnce({ id: "q-configurada" });
+      tela.getComponent(MinigameDraw).vm.$emit("selecionado");
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(listarQuestoes).toHaveBeenLastCalledWith({ minigame_type: expect.any(String), limite: 200, deslocamento: 0 });
+      expect(tela.getComponent(MatchQuestion).props("tempo")).toBe(60);
+    } finally {
+      tela.unmount();
+    }
+  });
+
+  it("shows contextual help after hovering and repositions it below near the top edge", async () => {
+    const router = createTestRouter();
+    await router.push("/game");
+    const tela = mount(GameView, { attachTo: document.body, global: { plugins: [router] } });
+    const retangulo = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });
+    let topoIcone = 230;
+    const geometria = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function () {
+      if (this.classList.contains("rotulo-ajuda")) return retangulo(375, topoIcone, 24, 24);
+      if (this.classList.contains("dica-configuracao")) return retangulo(0, 0, 280, 60);
+      return retangulo(0, 0, 400, 600);
+    });
+    vi.useFakeTimers();
+
+    const botao = tela.get('[aria-label="Ajuda sobre Ordem das equipes"]');
+    const dica = () => document.body.querySelector('[role="tooltip"]');
+    try {
+      await botao.trigger("pointerenter");
+      await vi.advanceTimersByTimeAsync(499);
+      expect(dica()).toBeNull();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(dica().textContent).toContain("ordem fixa");
+      expect(dica().style.top).toBe("162px");
+      expect(dica().style.left).toBe("112px");
+      expect(botao.attributes("aria-describedby")).toBe(dica().id);
+
+      const grupo = tela.findAll("fieldset").find((item) => item.get("legend").text() === "Ordem das equipes");
+      await grupo.findAll('input[type="radio"]')[1].setValue(true);
+      expect(dica().textContent).toContain("equipes ativas que ainda não jogaram nesta rodada");
+
+      topoIcone = 24;
+      const area = tela.get(".configuracoes");
+      area.element.scrollTop = 40;
+      await area.trigger("scroll");
+      expect(area.element.style.getPropertyValue("--rolagem-superior")).toBe("40px");
+      expect(dica().style.top).toBe("56px");
+
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      await flushPromises();
+      expect(dica()).toBeNull();
+      await botao.trigger("focus");
+      expect(dica()).not.toBeNull();
+      await botao.trigger("blur");
+      expect(dica()).toBeNull();
+
+      const ajudaDificuldade = tela.get('[aria-label="Ajuda sobre Dificuldade"]');
+      await ajudaDificuldade.trigger("focus");
+      expect(dica().textContent).toContain("25% de questões fáceis, 50% de médias e 25% de difíceis");
+      const dificuldades = tela.findAll("fieldset").find((item) => item.get("legend").text() === "Dificuldade");
+      await dificuldades.findAll('input[type="radio"]')[2].setValue(true);
+      expect(dica().textContent).toContain("15% de questões fáceis, 40% de médias e 45% de difíceis");
+    } finally {
+      tela.unmount();
+      geometria.mockRestore();
+    }
   });
 
   it("redistributes students from removed teams without losing or duplicating anyone", async () => {
@@ -347,6 +523,76 @@ describe("initial views", () => {
     expect(Math.abs(alunos("A").length - alunos("B").length)).toBe(1);
     expect(game.get(".inscricao-comecar").element.disabled).toBe(false);
     game.unmount();
+  });
+
+  it.each([[5, false], [10, true], [15, true]])("opens the supreme question after %i correct answers (success: %s)", async (limite, acertou) => {
+    vi.useFakeTimers();
+    const aleatorio = vi.spyOn(Math, "random").mockReturnValue(0);
+    const router = createTestRouter();
+    await router.push({
+      path: "/game/teams",
+      state: { configuracaoPartida: { configuracao: { ...PADRAO, acertosDesafio: limite, reduzirTempo: true } } },
+    });
+    const tela = mount(RouterView, {
+      global: { plugins: [router], stubs: { FirstTeamDraw: true, MinigameDraw: true, MatchQuestion: true } },
+    });
+    listarQuestoes.mockResolvedValue({ items: [{ id: "q1", difficulty: 1 }, { id: "q2", difficulty: 2 }], total: 2 });
+    obterQuestao.mockImplementation(async (id) => ({ id }));
+    const abrirQuestao = async () => {
+      tela.getComponent(MinigameDraw).vm.$emit("selecionado");
+      await vi.advanceTimersByTimeAsync(1500);
+      return tela.getComponent(MatchQuestion);
+    };
+    const responder = async (questao, correta) => {
+      questao.vm.$emit("resultado", correta);
+      questao.vm.$emit("avancar");
+      await flushPromises();
+    };
+    try {
+      for (const letra of ["A", "B"]) {
+        const cartao = tela.get(`[aria-labelledby="equipe-${letra}"]`);
+        await cartao.get("input").setValue(`Aluno ${letra}`);
+        await cartao.get("form").trigger("submit");
+      }
+      await tela.get(".inscricao-comecar").trigger("click");
+      document.querySelector(".popup-acao-confirmar").click();
+      await flushPromises();
+      tela.getComponent(FirstTeamDraw).vm.$emit("concluido");
+      await flushPromises();
+      let ultimaQuestao;
+      for (let acertos = 0; acertos < limite; acertos++) {
+        const questao = await abrirQuestao();
+        expect(questao.props()).toMatchObject({ equipeAtiva: "A", suprema: false });
+        expect(questao.props("tempo")).toBe(Math.max(10, 20 - 2 * acertos));
+        ultimaQuestao = questao.props("questao").id;
+        questao.vm.$emit("resultado", true);
+        await flushPromises();
+        expect(questao.props("anunciarDesafio")).toBe(acertos + 1 === limite);
+        questao.vm.$emit("avancar");
+        await flushPromises();
+        if (acertos + 1 < limite) await responder(await abrirQuestao(), true);
+      }
+
+      expect(tela.findComponent(MatchResults).exists()).toBe(false);
+      const suprema = tela.getComponent(MatchQuestion);
+      expect(suprema.props()).toMatchObject({ equipeAtiva: "A", suprema: true });
+      expect(suprema.props("questao").id).not.toBe(ultimaQuestao);
+      await responder(suprema, acertou);
+      if (acertou) {
+        expect(tela.getComponent(MatchResults).props("classificacao")[0].letra).toBe("A");
+      } else {
+        expect(tela.findComponent(MatchResults).exists()).toBe(false);
+        await responder(await abrirQuestao(), false);
+        const questao = await abrirQuestao();
+        expect(questao.props()).toMatchObject({ equipeAtiva: "A", tempo: 20 });
+        expect(questao.props("equipes")[0]).toMatchObject({ vidas: 2, sequencia: 0 });
+      }
+    } finally {
+      tela.unmount();
+      aleatorio.mockRestore();
+      listarQuestoes.mockReset().mockResolvedValue({ items: [], total: 0 });
+      obterQuestao.mockReset();
+    }
   });
 
   it("draws the first team and minigame and opens a question from the local bank", async () => {
@@ -394,7 +640,9 @@ describe("initial views", () => {
       matriz = "matrix(1, 0, 0, 1, 0, 0)";
       await vi.waitFor(() => expect(game.get(".roleta-rotulo-ativo").text()).toBe("Equipe B"));
       expect(game.get(".sorteio-apontada h2").text()).toBe("Equipe B");
+      expect(tocar).toHaveBeenLastCalledWith("roleta-equipe");
       await game.get(".roleta-girando").trigger("animationend");
+      expect(tocar).toHaveBeenLastCalledWith("equipe-revelada");
     } finally {
       estilo.mockRestore();
     }
@@ -413,7 +661,7 @@ describe("initial views", () => {
     expect(game.get(".minigame-equipe-ativa .minigame-sequencia dd").text()).toBe("0");
     expect(game.find(".minigame-faixa-deslize").exists()).toBe(false);
     expect(game.find(".minigame-voltar").exists()).toBe(false);
-    listarQuestoes.mockResolvedValueOnce({ items: [{ id: "q1" }], total: 1 });
+    listarQuestoes.mockResolvedValueOnce({ items: [{ id: "q1", difficulty: 2 }], total: 1 });
     obterQuestao.mockResolvedValueOnce({
       id: "q1", minigame_name: "Identificação de função orgânica",
       statement: "Qual é a função?", explanation: "Contém uma carbonila.",
@@ -422,11 +670,27 @@ describe("initial views", () => {
         correct_alternative_id: "A",
       },
     });
-    await game.get(".minigame-faixa-girando").trigger("animationend");
+    const faixa = game.get(".minigame-faixa-girando");
+    const largura = faixa.element.children.length * 200;
+    let deslocamento = -400;
+    const estiloFaixa = vi.spyOn(window, "getComputedStyle").mockImplementation((elemento) =>
+      elemento === faixa.element
+        ? { width: `${largura}px`, transform: `matrix(1, 0, 0, 1, ${deslocamento}, 0)` }
+        : estiloReal(elemento),
+    );
+    try {
+      await faixa.trigger("animationstart");
+      deslocamento = -600;
+      await vi.waitFor(() => expect(tocar).toHaveBeenLastCalledWith("roleta-minigame"));
+      await faixa.trigger("animationend");
+      expect(tocar).toHaveBeenLastCalledWith("minigame-revelado");
+    } finally {
+      estiloFaixa.mockRestore();
+    }
     expect(game.find(".minigame-sorteado").exists()).toBe(true);
     expect(game.find(".questao-partida").exists()).toBe(false);
     await vi.waitFor(() => expect(game.find(".questao-alternativa:enabled").exists()).toBe(true), { timeout: 2600 });
-    expect(listarQuestoes).toHaveBeenLastCalledWith(expect.objectContaining({ difficulty: 1 }));
+    expect(listarQuestoes).toHaveBeenLastCalledWith({ minigame_type: expect.any(String), limite: 200, deslocamento: 0 });
     expect(game.get(".questao-equipe-ativa").text()).toContain("Equipe B");
     expect(game.get(".questao-tempo strong").text()).toBe("20 s");
     const cetona = game.findAll(".questao-alternativa").find((opcao) => opcao.text().includes("Cetona"));
@@ -455,12 +719,17 @@ describe("initial views", () => {
 
   it("checks the original answer order after shuffling the displayed cards", async () => {
     const aleatorio = vi.spyOn(Math, "random").mockReturnValue(0);
+    const registrarNoTerminal = vi.fn();
+    window.pywebview = { api: {
+      partidas_diagnostico_terminal_ativo: () => true,
+      partidas_registrar_questao_terminal: registrarNoTerminal,
+    } };
     const cards = [{ id: "A", content: "Álcool" }, { id: "B", content: "Cetona" }];
     const correctOrder = ["A", "B"];
     const tela = mount(MatchQuestion, { props: {
       equipes: [], equipeAtiva: "A", tempo: 20, ativo: true,
       questao: {
-        minigame_name: "Ordem das funções", statement: "Ordene as cartas",
+        minigame_name: "Ordem das funções", statement: "Ordene as cartas", difficulty_name: "Difícil",
         payload: { cards, correct_order: correctOrder },
       },
     } });
@@ -468,6 +737,11 @@ describe("initial views", () => {
       const opcoes = tela.findAll(".questao-alternativa");
       expect(opcoes[0].text()).toContain("Cetona");
       expect(opcoes[1].text()).toContain("Álcool");
+      await flushPromises();
+      expect(registrarNoTerminal).toHaveBeenCalledTimes(1);
+      expect(registrarNoTerminal).toHaveBeenCalledWith(
+        "Enunciado: Ordene as cartas\nDificuldade: Difícil\nMinigame: Ordem das funções\nAlternativas:\n1. Cetona\n2. Álcool\nResposta correta: 2 → 1",
+      );
       window.dispatchEvent(new KeyboardEvent("keydown", { key: "2" }));
       await opcoes[0].trigger("click");
       expect(tela.emitted("resultado")).toEqual([[true]]);
@@ -476,10 +750,45 @@ describe("initial views", () => {
     } finally {
       tela.unmount();
       aleatorio.mockRestore();
+      delete window.pywebview;
     }
   });
 
-  it("applies losses without stacking extra time and ends the feedback automatically", async () => {
+  it.each([20, 25])("builds up the ticking from halfway through a %is question", async (tempo) => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+    const parar = vi.fn();
+    vi.mocked(tocar).mockImplementation((efeito) => efeito === "aviso-tempo" ? parar : undefined);
+    const tela = mount(MatchQuestion, { props: {
+      equipes: [], equipeAtiva: "A", tempo, ativo: true,
+      questao: {
+        minigame_name: "Identificação", statement: "Escolha a alternativa",
+        payload: { alternatives: [{ id: "A", content: "Álcool" }], correct_alternative_id: "A" },
+      },
+    } });
+    const avisos = () => vi.mocked(tocar).mock.calls.filter(([efeito]) => efeito === "aviso-tempo");
+    try {
+      const primeiroAviso = (tempo - Math.floor(tempo / 2)) * 1000;
+      await vi.advanceTimersByTimeAsync(primeiroAviso - 100);
+      expect(avisos()).toHaveLength(0);
+
+      await vi.advanceTimersByTimeAsync(1100);
+      const ganhos = avisos().map(([, ganho]) => ganho);
+      expect(ganhos).toHaveLength(2);
+      expect(ganhos[0]).toBeGreaterThan(0);
+      expect(ganhos[1]).toBeGreaterThan(ganhos[0]);
+
+      await tela.get(".questao-alternativa").trigger("click");
+      expect(parar).toHaveBeenCalledTimes(2);
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(avisos()).toHaveLength(2);
+      expect(tocar).toHaveBeenLastCalledWith("resposta-acerto");
+    } finally {
+      tela.unmount();
+      vi.mocked(tocar).mockReset();
+    }
+  });
+
+  it("applies losses without deducting points and ends the feedback automatically", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
     const equipe = { letra: "A", pontos: 100, sequencia: 1, vidas: 3 };
     const tela = mount(MatchQuestion, { props: {
@@ -505,11 +814,49 @@ describe("initial views", () => {
     expect(tela.emitted("avancar")).toHaveLength(1);
     aplicarResultado(equipe, false);
     aplicarResultado(equipe, false);
-    expect(equipe).toMatchObject({ pontos: 100, sequencia: 0, vidas: 1, tempoExtra: true });
+    expect(equipe).toMatchObject({ pontos: 100, sequencia: 0, vidas: 1 });
     aplicarResultado(equipe, true);
     aplicarResultado(equipe, true);
-    expect(equipe).toMatchObject({ pontos: 320, sequencia: 2, vidas: 1, tempoExtra: false });
+    expect(equipe).toMatchObject({ pontos: 320, sequencia: 2, vidas: 1 });
     tela.unmount();
+  });
+
+  it("announces the supreme challenge after the justification and allows 5 seconds to read the rule", async () => {
+    vi.useFakeTimers();
+    vi.mocked(tocar).mockClear();
+    const tela = mount(MatchQuestion, { props: {
+      equipes: [], equipeAtiva: "C", tempo: 20, ativo: true, anunciarDesafio: true,
+      questao: {
+        minigame_name: "Identificação", statement: "Escolha a alternativa",
+        explanation: "Justificativa da questão.",
+        payload: { alternatives: [{ id: "A", label: "Certa" }], correct_alternative_id: "A" },
+      },
+    } });
+    try {
+      await tela.get(".questao-alternativa").trigger("click");
+      await vi.advanceTimersByTimeAsync(3560);
+      expect(tela.find(".anuncio-desafio").exists()).toBe(false);
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+      await vi.advanceTimersByTimeAsync(559);
+      expect(tela.find(".anuncio-desafio").exists()).toBe(false);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(tela.get(".anuncio-desafio h2").text()).toContain("DESAFIO SUPREMO");
+      expect(tela.get("svg.anuncio-desafio-fogo").attributes("aria-hidden")).toBe("true");
+      expect(tela.get(".questao-impacto").exists()).toBe(true);
+      expect(tela.find(".anuncio-desafio p").exists()).toBe(false);
+      await vi.advanceTimersByTimeAsync(839);
+      expect(tocar).not.toHaveBeenCalledWith("abertura-colisao");
+      await vi.advanceTimersByTimeAsync(1);
+      expect(tocar).toHaveBeenLastCalledWith("abertura-colisao");
+      await vi.advanceTimersByTimeAsync(240);
+      expect(tela.get(".anuncio-desafio p").text()).toBe("Se a equipe C acertar a próxima questão, vence a partida.");
+      await vi.advanceTimersByTimeAsync(4999);
+      expect(tela.emitted("avancar")).toBeUndefined();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(tela.emitted("avancar")).toHaveLength(1);
+    } finally {
+      tela.unmount();
+    }
   });
 
   it("keeps all six minigames unique per cycle and avoids consecutive matches after eliminations", () => {

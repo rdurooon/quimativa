@@ -5,8 +5,8 @@ Executar a partir da raiz do projeto:
 """
 
 import logging
-import os
 import sys
+from http.client import HTTPConnection, HTTPException
 from pathlib import Path
 
 # Permite também "python backend/app.py" (e o PyInstaller), que não
@@ -63,9 +63,24 @@ def calcular_centro(telas, largura_janela: int, altura_janela: int):
     return x, y, largura_util, altura_util
 
 
+def obter_pagina_vite() -> str | None:
+    host, porta, caminho = "127.0.0.1", 5173, "/home.html"
+    conexao = HTTPConnection(host, porta, timeout=0.5)
+    try:
+        conexao.request("HEAD", caminho)
+        resposta = conexao.getresponse()
+        if resposta.status == 200 and resposta.getheader("Content-Type", "").startswith("text/html"):
+            return f"http://{host}:{porta}{caminho}"
+    except (OSError, HTTPException):
+        return None
+    finally:
+        conexao.close()
+    return None
+
+
 def obter_pagina_inicial(modo_desenvolvimento: bool) -> str:
-    if modo_desenvolvimento:
-        return "http://127.0.0.1:5173/home.html"
+    if modo_desenvolvimento and (pagina_vite := obter_pagina_vite()):
+        return pagina_vite
 
     pagina_inicial = config.FRONTEND_DIR / "dist" / "home.html"
     if not pagina_inicial.is_file():
@@ -86,12 +101,7 @@ def main() -> None:
     fechar_partidas_interrompidas()
     carregar_questoes_base()
 
-    modo_desenvolvimento = os.environ.get("QUIMATIVA_DEV", "").lower() in {
-        "1",
-        "true",
-        "yes",
-    }
-    pagina_inicial = obter_pagina_inicial(modo_desenvolvimento)
+    pagina_inicial = obter_pagina_inicial(config.em_modo_desenvolvimento())
 
     largura_janela = 1280
     altura_janela = 720

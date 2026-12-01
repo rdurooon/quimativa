@@ -93,8 +93,11 @@ describe("CreateQuestionModal", () => {
     const pacote = document.querySelector(".campo-pacote");
     expect(pacote.selectedOptions[0].textContent).toBe("Nenhum");
     expect(
-      document.querySelector(".dificuldade-ativa").textContent.trim(),
+      document.querySelector(".opcao-ativa").textContent.trim(),
     ).toBe("Fácil");
+    expect(Array.from(document.querySelectorAll(".campo-opcoes .opcao"), (opcao) =>
+      opcao.style.getPropertyValue("--cor-opcao"),
+    )).toEqual(["var(--cor-principal)", "var(--cor-ambar)", "var(--cor-vermelho-escuro)"]);
     wrapper.unmount();
   });
 
@@ -114,7 +117,7 @@ describe("CreateQuestionModal", () => {
     await flushPromises();
     await irParaFormulario();
 
-    const media = [...document.querySelectorAll(".dificuldade input")][1];
+    const media = [...document.querySelectorAll(".campo-opcoes input")][1];
     media.checked = true;
     media.dispatchEvent(new Event("change"));
     await flushPromises();
@@ -127,7 +130,7 @@ describe("CreateQuestionModal", () => {
     botao("Continuar editando").click();
     await flushPromises();
     expect(
-      document.querySelector(".dificuldade-ativa").textContent.trim(),
+      document.querySelector(".opcao-ativa").textContent.trim(),
     ).toBe("Média");
 
     botao("Cancelar").click();
@@ -359,7 +362,7 @@ describe("CreateQuestionModal", () => {
       "Qual função?",
     );
     expect(
-      document.querySelector(".dificuldade-ativa").textContent.trim(),
+      document.querySelector(".opcao-ativa").textContent.trim(),
     ).toBe("Difícil");
 
     // Sem mudanças, Cancelar fecha direto.

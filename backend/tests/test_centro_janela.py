@@ -1,4 +1,5 @@
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 from backend import app
 from backend.app import calcular_centro
@@ -23,8 +24,15 @@ def test_calcular_centro_reduz_janela_maior_que_a_tela():
     assert (x, y, largura, altura) == (0, 0, 800, 600)
 
 
-def test_pagina_inicial_de_desenvolvimento_aponta_para_home():
+def test_pagina_inicial_de_desenvolvimento_aponta_para_home_quando_vite_responde(monkeypatch):
+    conexao = Mock()
+    conexao.getresponse.return_value.status = 200
+    conexao.getresponse.return_value.getheader.return_value = 'text/html; charset=utf-8'
+    monkeypatch.setattr(app, 'HTTPConnection', lambda *args, **kwargs: conexao)
+
     assert app.obter_pagina_inicial(True) == 'http://127.0.0.1:5173/home.html'
+    conexao.request.assert_called_once_with('HEAD', '/home.html')
+    conexao.close.assert_called_once()
 
 
 def test_pagina_inicial_de_producao_usa_frontend_absoluto(monkeypatch, tmp_path):
@@ -50,8 +58,15 @@ def test_pagina_inicial_de_producao_nao_depende_do_diretorio_atual(
     assert app.obter_pagina_inicial(False) == str(pagina)
 
 
-def test_janela_nativa_nao_configura_arraste_personalizado(monkeypatch):
+def test_janela_nativa_abre_build_com_vite_desligado_em_modo_dev(monkeypatch, tmp_path):
     chamadas = {}
+    pagina = tmp_path / 'dist' / 'home.html'
+    pagina.parent.mkdir()
+    pagina.write_text('<!doctype html>', encoding='utf-8')
+    monkeypatch.setattr(app.config, 'FRONTEND_DIR', tmp_path)
+    conexao = Mock()
+    conexao.request.side_effect = ConnectionRefusedError
+    monkeypatch.setattr(app, 'HTTPConnection', lambda *args, **kwargs: conexao)
 
     class Eventos:
         shown = None
@@ -72,8 +87,10 @@ def test_janela_nativa_nao_configura_arraste_personalizado(monkeypatch):
 
     app.main()
 
+    assert chamadas['url'] == str(pagina)
     assert 'frameless' not in chamadas
     assert 'easy_drag' not in chamadas
     assert 'draggable' not in chamadas
     assert chamadas['fullscreen'] is True
     assert chamadas['js_api'].janela_estado() == {'tela_cheia': True}
+    assert chamadas['js_api'].partidas_diagnostico_terminal_ativo() is True

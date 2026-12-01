@@ -3,6 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import AnimatedLogo from '../components/AnimatedLogo.vue';
 import PopupTemplate from '../components/PopupTemplate.vue';
+import { tocarAbertura, tocarClique } from '../services/audio';
 import { callDesktop } from '../services/desktop';
 import { initializeTransition } from '../services/transition';
 import '../../css/home.css';
@@ -37,6 +38,7 @@ function revelar() {
 async function iniciar() {
   if (!transition || iniciando) return;
   iniciando = true;
+  void tocarClique();
   await transition.cover();
   await router.push('/menu');
   await nextTick();
@@ -48,7 +50,19 @@ function confirmarSaida() {
 }
 
 function pedirSaida() {
+  void tocarClique();
   popupSaidaAberto.value = true;
+}
+
+const sonsAbertura = new Map([
+  ['golpe-relogio', 'abertura-colisao'],
+  ['volta', 'abertura-giro'],
+]);
+
+function sonorizarLogo(evento) {
+  if (parada.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const efeito = sonsAbertura.get(evento.animationName);
+  if (efeito) tocarAbertura(efeito);
 }
 
 onMounted(async () => {
@@ -74,7 +88,7 @@ onUnmounted(() => {
   <main class="home" :class="{ revelado, parada }">
     <button class="btn btn-fechar revela" type="button" aria-label="Fechar" @click="pedirSaida">Fechar</button>
     <section class="home-centro">
-      <div class="home-logo"><AnimatedLogo /></div>
+      <div class="home-logo" @animationstart="sonorizarLogo"><AnimatedLogo /></div>
       <svg class="home-logotipo revela r1" viewBox="0 0 405 65" role="img" aria-label="Quimativa">
         <text x="0" y="62" font-size="88" font-weight="800" textLength="405" lengthAdjust="spacingAndGlyphs">QUIMATIVA</text>
       </svg>

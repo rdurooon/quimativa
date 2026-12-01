@@ -3,11 +3,12 @@ import { Heart } from '@lucide/vue';
 
 defineProps({
   vidas: { type: Number, required: true },
+  estaticas: { type: Boolean, default: false },
 });
 </script>
 
 <template>
-  <div class="equipe-vidas" :class="{ 'ultima-vida': vidas === 1 }" role="img" :aria-label="`${vidas} ${vidas === 1 ? 'vida' : 'vidas'}`">
+  <div class="equipe-vidas" :class="{ 'ultima-vida': vidas === 1 && !estaticas }" role="img" :aria-label="`${vidas} ${vidas === 1 ? 'vida' : 'vidas'}`">
     <TransitionGroup name="coracao">
       <Heart v-for="vida in vidas" :key="vida" aria-hidden="true" />
     </TransitionGroup>

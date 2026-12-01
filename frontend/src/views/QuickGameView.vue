@@ -1,18 +1,23 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
-import { ArrowLeft, Flag, Plus, UsersRound, X } from '@lucide/vue';
+import { Flag, Plus, UsersRound, X } from '@lucide/vue';
 import { useRouter } from 'vue-router';
 import PopupTemplate from '../components/PopupTemplate.vue';
 import FirstTeamDraw from '../components/FirstTeamDraw.vue';
 import MinigameDraw from '../components/MinigameDraw.vue';
 import MatchQuestion from '../components/MatchQuestion.vue';
 import MatchResults from '../components/MatchResults.vue';
+import MatchSetupHeader from '../components/MatchSetupHeader.vue';
 import TeamRoster from '../components/TeamRoster.vue';
+import { tocarClique } from '../services/audio';
+import { PADRAO } from '../services/configuracaoPartida';
 import { GAME_TRANSITION, initializeTransition } from '../services/transition';
-import { aplicarResultado, minigameDoTurno, prepararCiclo, sortearQuestao } from '../services/partidaRapida';
+import { aplicarResultado, avancarOrdem, desbloqueouDesafio, minigameDoTurno, prepararCiclo, sortearQuestao, tempoDoTurno } from '../services/partidaRapida';
 
-const logo = new URL('../../assets/quimativa-logo.png', import.meta.url).href;
+const props = defineProps({ configurada: Boolean });
 const router = useRouter();
+const rascunho = props.configurada ? router.options.history.state?.configuracaoPartida : undefined;
+const configuracao = props.configurada ? rascunho?.configuracao : PADRAO;
 const letras = ['A', 'B', 'C', 'D'];
 const equipes = ref([{ letra: 'A', alunos: [] }, { letra: 'B', alunos: [] }]);
 const nomes = reactive({});
@@ -22,8 +27,13 @@ const partida = ref(null);
 const animacaoAtiva = ref(false);
 const etapa = computed(() => partida.value?.etapa ?? 'inscricao');
 const equipeDaVez = computed(() => partida.value?.ordem[partida.value.indice]);
-const classificacao = computed(() => [...(partida.value?.equipes ?? [])].sort((a, b) => b.pontos - a.pontos));
-const pronto = computed(() => equipes.value.every((equipe) => equipe.alunos.length));
+const classificacao = computed(() => {
+  const { equipes = [], vencedora } = partida.value ?? {};
+  return [...equipes].sort((a, b) =>
+    Number(b.letra === vencedora) - Number(a.letra === vencedora) || b.pontos - a.pontos,
+  );
+});
+const pronto = computed(() => Boolean(configuracao) && equipes.value.every((equipe) => equipe.alunos.length));
 let proximoId = 0;
 let transicao;
 let saindo = false;
@@ -32,20 +42,28 @@ let esperaMinigame;
 onBeforeUnmount(() => window.clearTimeout(esperaMinigame));
 
 onMounted(() => {
+  if (!configuracao) {
+    void router.replace('/game');
+    return;
+  }
   transicao = initializeTransition(GAME_TRANSITION);
 });
 
-async function voltar() {
+async function voltar(paraConfiguracao = false) {
   if (saindo) return;
   saindo = true;
+  void tocarClique();
   await transicao?.cover();
-  await router.push('/menu');
+  await router.push(paraConfiguracao
+    ? { path: '/game', state: { configuracaoPartida: rascunho ?? null } }
+    : '/menu');
   await nextTick();
   transicao?.reveal();
 }
 
 function adicionarEquipe(letra) {
   if (letras[equipes.value.length] !== letra) return;
+  void tocarClique();
   equipes.value.push({ letra, alunos: [] });
   aviso.value = '';
 }
@@ -66,6 +84,7 @@ function removerAluno(equipe, indice) {
 function removerEquipe(letra) {
   const indice = equipes.value.findIndex((equipe) => equipe.letra === letra);
   if (indice < 2) return;
+  void tocarClique();
 
   // Remover C também remove D, que depende de C para existir.
   const removidas = equipes.value.splice(indice);
@@ -90,16 +109,20 @@ function removerEquipe(letra) {
 
 function comecarPartida() {
   if (!pronto.value || partida.value) return;
+  void tocarClique();
   inscricaoConfirmada.value = false;
 
   const primeira = Math.floor(Math.random() * equipes.value.length);
   const inscritas = equipes.value.map(({ letra }) => letra);
+  const ordem = [...inscritas.slice(primeira), ...inscritas.slice(0, primeira)];
   partida.value = {
     etapa: 'equipe',
+    configuracao: Object.freeze({ ...configuracao }),
     equipes: equipes.value.map((equipe) => ({
-      ...equipe, pontos: 0, sequencia: 0, vidas: 3, tempoExtra: false, anteriores: [],
+      ...equipe, pontos: 0, sequencia: 0, vidas: configuracao.vidas, anteriores: [], saldoPorNivel: {},
     })),
-    ordem: [...inscritas.slice(primeira), ...inscritas.slice(0, primeira)],
+    ordem,
+    pendentes: ordem.slice(1),
     ciclo: prepararCiclo(null, inscritas.length),
     rodada: 0,
     indice: 0,
@@ -117,17 +140,22 @@ function aguardarMinigame() {
   esperaMinigame = window.setTimeout(carregarQuestao, 1500);
 }
 
-async function carregarQuestao() {
+async function carregarQuestao(desafio = false) {
   const jogo = partida.value;
   if (!jogo || jogo.carregando) return;
   const equipe = jogo.equipes.find(({ letra }) => letra === equipeDaVez.value);
   jogo.carregando = true;
+  jogo.carregandoDesafio = desafio;
   try {
-    const questao = await sortearQuestao(jogo.minigame, equipe.anteriores);
+    const questao = await sortearQuestao(jogo.minigame, equipe.anteriores, jogo.configuracao, {
+      questaoDoDesbloqueio: desafio ? jogo.questao.id : undefined,
+      saldoPorNivel: equipe.saldoPorNivel,
+    });
     if (partida.value !== jogo) return;
-    equipe.anteriores.push(questao.id);
-    jogo.tempo = equipe.tempoExtra ? 25 : 20;
+    jogo.tempo = tempoDoTurno(jogo.configuracao, equipe.sequencia);
     jogo.questao = questao;
+    jogo.questaoSuprema = desafio;
+    jogo.anunciarDesafio = false;
     jogo.etapa = 'questao';
   } catch (erro) {
     if (partida.value !== jogo) return;
@@ -139,30 +167,30 @@ async function carregarQuestao() {
 }
 
 function registrarResultado(acertou) {
-  const equipe = partida.value.equipes.find(({ letra }) => letra === equipeDaVez.value);
+  const jogo = partida.value;
+  const equipe = jogo.equipes.find(({ letra }) => letra === equipeDaVez.value);
+  if (!equipe.anteriores.includes(jogo.questao.id)) equipe.anteriores.push(jogo.questao.id);
   aplicarResultado(equipe, acertou);
+  jogo.anunciarDesafio = !jogo.questaoSuprema && desbloqueouDesafio(jogo.configuracao, equipe.sequencia);
+  if (jogo.questaoSuprema && acertou) jogo.vencedora = equipe.letra;
 }
 
 function avancarTurno() {
   const jogo = partida.value;
-  const ativas = new Set(jogo.equipes.filter(({ vidas }) => vidas > 0).map(({ letra }) => letra));
-  if (ativas.size <= 1) {
+  if (jogo.vencedora) {
     jogo.etapa = 'resultado';
     return;
   }
-  do {
-    jogo.indice = (jogo.indice + 1) % jogo.ordem.length;
-    if (jogo.indice === 0) {
-      jogo.rodada++;
-      if (jogo.rodada % jogo.ciclo.length === 0) {
-        jogo.ciclo = prepararCiclo(jogo.ciclo, jogo.ordem.length);
-      }
-    }
-  } while (!ativas.has(jogo.ordem[jogo.indice]));
-  selecionarMinigame();
+  if (jogo.anunciarDesafio) {
+    void carregarQuestao(true);
+    return;
+  }
+  if (avancarOrdem(jogo)) selecionarMinigame();
+  else jogo.etapa = 'resultado';
 }
 
 function voltarParaInscricao() {
+  void tocarClique();
   partida.value = null;
 }
 </script>
@@ -171,13 +199,12 @@ function voltarParaInscricao() {
   <div class="partida-rapida-fluxo">
     <Transition name="troca-partida" mode="out-in" @after-enter="animacaoAtiva = true" @before-leave="animacaoAtiva = false">
       <main v-if="etapa === 'inscricao'" key="inscricao" class="inscricao">
-        <header class="inscricao-cabecalho">
-          <img :src="logo" class="inscricao-logo" alt="" />
-          <h1><Flag aria-hidden="true" /> Iniciar partida rápida</h1>
-          <button class="inscricao-voltar" type="button" aria-label="Voltar ao menu" @click="voltar">
-            <ArrowLeft aria-hidden="true" /> Voltar
-          </button>
-        </header>
+        <MatchSetupHeader
+          :titulo="configurada ? 'Inscrição das equipes' : 'Iniciar partida rápida'"
+          :icone="Flag"
+          :voltar-para="configurada ? 'Voltar à configuração' : 'Voltar ao menu'"
+          @voltar="voltar(configurada)"
+        />
 
         <section class="inscricao-equipes" aria-label="Inscrição das equipes">
           <template v-for="(letra, indice) in letras" :key="letra">
@@ -225,7 +252,7 @@ function voltarParaInscricao() {
         </section>
 
         <footer class="inscricao-rodape">
-          <button class="btn inscricao-comecar" type="button" :disabled="!pronto" @click="inscricaoConfirmada = true">
+          <button class="btn inscricao-comecar" type="button" :disabled="!pronto" @click="tocarClique(); inscricaoConfirmada = true">
             Começar
           </button>
         </footer>
@@ -250,11 +277,13 @@ function voltarParaInscricao() {
       />
       <MatchQuestion
         v-else-if="etapa === 'questao'"
-        :key="`questao-${partida.rodada}-${partida.indice}`"
+        :key="`questao-${partida.rodada}-${partida.indice}-${partida.questaoSuprema}`"
         :questao="partida.questao"
         :equipes="partida.equipes"
         :equipe-ativa="equipeDaVez"
         :tempo="partida.tempo"
+        :suprema="partida.questaoSuprema"
+        :anunciar-desafio="partida.anunciarDesafio"
         :ativo="animacaoAtiva"
         @resultado="registrarResultado"
         @avancar="avancarTurno"
@@ -262,7 +291,7 @@ function voltarParaInscricao() {
       <main v-else-if="etapa === 'erro'" key="erro" class="partida-status">
         <h1>Não foi possível abrir a questão</h1>
         <p role="alert">{{ partida.erro }}</p>
-        <button class="btn" type="button" :disabled="partida.carregando" @click="carregarQuestao">Tentar novamente</button>
+        <button class="btn" type="button" :disabled="partida.carregando" @click="tocarClique(); carregarQuestao(partida.carregandoDesafio)">Tentar novamente</button>
         <button class="btn" type="button" @click="voltarParaInscricao">Voltar à inscrição</button>
       </main>
       <MatchResults
@@ -282,7 +311,7 @@ function voltarParaInscricao() {
       @close="inscricaoConfirmada = false"
     >
       <div class="popup-acoes">
-        <button class="popup-acao popup-acao-cancelar" type="button" @click="inscricaoConfirmada = false">
+        <button class="popup-acao popup-acao-cancelar" type="button" @click="tocarClique(); inscricaoConfirmada = false">
           Cancelar
         </button>
         <button class="popup-acao popup-acao-confirmar" type="button" @click="comecarPartida">
@@ -314,37 +343,6 @@ function voltarParaInscricao() {
   padding: clamp(14px, 2.3cqw, 32px);
   color: var(--cor-principal-escura);
 }
-
-.inscricao-cabecalho {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 12px;
-}
-
-.inscricao-logo { width: clamp(50px, 6cqw, 74px); opacity: .25; }
-.inscricao-cabecalho h1 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: clamp(1.25rem, 2.45cqw, 2rem);
-}
-.inscricao-cabecalho h1 svg { width: 1.45em; height: 1.45em; }
-.inscricao-voltar {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px clamp(10px, 2.5cqw, 34px);
-  border: 2px solid var(--cor-principal);
-  border-radius: 999px;
-  background: var(--cor-superficie);
-  color: inherit;
-  font: 700 1rem var(--fonte);
-  cursor: pointer;
-}
-.inscricao-voltar:hover { background: var(--cor-fundo); }
-.inscricao-voltar svg { width: 1.1em; height: 1.1em; }
 
 .inscricao-equipes {
   display: grid;
@@ -458,11 +456,5 @@ function voltarParaInscricao() {
   .inscricao-equipes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
   .equipe-icone { width: 42px; height: 42px; margin-block: 4px; }
   .equipe-adicionar span { margin-top: 10px; }
-}
-
-@container partida (max-width: 440px) {
-  .inscricao-cabecalho { grid-template-columns: 1fr auto; }
-  .inscricao-logo { display: none; }
-  .inscricao-cabecalho h1 svg { display: none; }
 }
 </style>

@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { UsersRound } from '@lucide/vue';
 import TeamLives from './TeamLives.vue';
 import TeamRoster from './TeamRoster.vue';
+import { tocar } from '../services/audio';
 
 const props = defineProps({
   equipes: { type: Array, required: true },
@@ -61,7 +62,9 @@ function acompanharSetor() {
     const abertura = 360 / setores.value.length;
     const relativo = angulo - setores.value[0].angulo + abertura / 2;
     const normalizado = ((relativo % 360) + 360) % 360;
-    equipeApontada.value = setores.value[Math.floor(normalizado / abertura)].letra;
+    const equipe = setores.value[Math.floor(normalizado / abertura)].letra;
+    if (equipeApontada.value && equipe !== equipeApontada.value) tocar('roleta-equipe');
+    equipeApontada.value = equipe;
   }
   quadro = window.requestAnimationFrame(acompanharSetor);
 }
@@ -79,6 +82,7 @@ function concluirSorteio() {
   window.cancelAnimationFrame(quadro);
   equipeApontada.value = props.primeiraEquipe;
   concluido.value = true;
+  tocar('equipe-revelada');
   proximaTela = window.setTimeout(() => emit('concluido'), movimentoReduzido.value ? 0 : 1000);
 }
 onBeforeUnmount(() => {

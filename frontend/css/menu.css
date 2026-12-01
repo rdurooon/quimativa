@@ -229,20 +229,6 @@
   transition: opacity 120ms ease;
 }
 
-.cartao-partida::after {
-  position: absolute;
-  top: 28%;
-  left: 50%;
-  color: var(--cor-ambar);
-  content: "✦   ✧   ·";
-  font-size: 1.25rem;
-  letter-spacing: 18px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.7);
-  transition: opacity 280ms var(--easing-suave), transform 280ms var(--easing-suave);
-}
-
 .cartao-partida:hover,
 .cartao-partida:focus-visible {
   box-shadow: 0 16px 38px rgba(30, 42, 37, 0.18), 0 0 24px rgba(0, 142, 21, 0.28);
@@ -258,12 +244,6 @@
 .cartao-partida:focus-visible::before {
   opacity: 1;
   animation: brilho-cartao 700ms var(--easing-suave) both;
-}
-
-.cartao-partida:hover::after,
-.cartao-partida:focus-visible::after {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
 }
 
 .cartao-partida:active { transform: scale(0.98); }

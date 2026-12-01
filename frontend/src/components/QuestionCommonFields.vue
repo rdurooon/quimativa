@@ -1,4 +1,7 @@
 <script setup>
+import { computed } from "vue";
+import OpcoesSegmentadas from "./OpcoesSegmentadas.vue";
+
 const pacote = defineModel("pacote", { default: null });
 const dificuldade = defineModel("dificuldade", { default: 1 });
 
@@ -6,11 +9,21 @@ const justificativa = defineModel("justificativa", { default: "" });
 
 const LIMITE_JUSTIFICATIVA = 2000;
 
-defineProps({
+const props = defineProps({
   pacotes: { type: Array, default: () => [] },
   difficulties: { type: Array, default: () => [] },
   erros: { type: Object, default: () => ({}) },
 });
+
+const coresDificuldade = {
+  1: { cor: "var(--cor-principal)" },
+  2: { cor: "var(--cor-ambar)", corTexto: "var(--cor-texto)" },
+  3: { cor: "var(--cor-vermelho-escuro)" },
+};
+const dificuldadesColoridas = computed(() => props.difficulties.map((item) => ({
+  ...item,
+  ...coresDificuldade[item.value],
+})));
 </script>
 
 <template>
@@ -40,26 +53,7 @@ defineProps({
       </select>
     </label>
 
-    <fieldset class="campo-linha">
-      <legend class="campo-rotulo">Dificuldade:</legend>
-      <div class="dificuldades" role="radiogroup">
-        <label
-          v-for="item in difficulties"
-          :key="item.value"
-          class="dificuldade"
-          :class="{ 'dificuldade-ativa': dificuldade === item.value }"
-        >
-          <input
-            v-model="dificuldade"
-            class="sr-only"
-            type="radio"
-            name="dificuldade"
-            :value="item.value"
-          />
-          {{ item.name }}
-        </label>
-      </div>
-    </fieldset>
+    <OpcoesSegmentadas v-model="dificuldade" rotulo="Dificuldade:" :opcoes="dificuldadesColoridas" />
   </div>
 </template>
 
@@ -135,35 +129,5 @@ defineProps({
 .campo-pacote:focus-visible {
   outline: none;
   border-color: var(--cor-principal);
-}
-
-.dificuldades {
-  display: flex;
-  overflow: hidden;
-  border: 3px solid #9ba5a0;
-  border-radius: 16px;
-}
-
-.dificuldade {
-  min-width: 136px;
-  padding: 8px 16px;
-  color: var(--cor-texto-secundario);
-  font-size: 1.2rem;
-  font-weight: 800;
-  text-align: center;
-  cursor: pointer;
-}
-
-.dificuldade + .dificuldade {
-  border-left: 3px solid #9ba5a0;
-}
-
-.dificuldade-ativa {
-  color: var(--cor-texto-claro);
-  background: var(--cor-principal);
-}
-
-.dificuldade:focus-within {
-  box-shadow: inset 0 0 0 3px rgba(0, 107, 16, 0.5);
 }
 </style>
