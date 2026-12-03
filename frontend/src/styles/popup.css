@@ -214,6 +214,31 @@
   font-size: clamp(1rem, 2.2cqh, 1.25rem);
 }
 
+/* Título fixo e conteúdo rolável, para popups sem campo de busca. */
+.popup-conteudo.popup-conteudo-rolavel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  padding: 22px 0 0;
+  text-align: left;
+}
+
+.popup-conteudo-rolavel > h1 {
+  padding: 0 84px 0 30px;
+}
+
+.popup-rolagem {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 14px;
+  min-height: 0;
+  padding: 8px 30px 24px;
+  overflow-y: auto;
+}
+
 .popup-acoes {
   display: flex;
   justify-content: center;

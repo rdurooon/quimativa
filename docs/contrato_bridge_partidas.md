@@ -66,10 +66,12 @@ Valores: `mode` = `quick` | `configured`; `status` = `in_progress` | `finished` 
       answer: 'A' },                                 // opcional: id ou lista de ids escolhidos
   ],
   rounds_played: 2,                                  // opcional (calculado pelos turnos)
+  winner: 'A',                                       // opcional: venceu o Desafio supremo
 }
 ```
 
 Colocação: mais pontos = 1º; empate em pontos divide a colocação (1º, 1º, 3º).
+Com `winner`, essa equipe fica sozinha em 1º, qualquer que seja a pontuação.
 Se qualquer item do resumo estiver errado, **nada é gravado** e a partida continua
 "em andamento" (pode corrigir e reenviar).
 

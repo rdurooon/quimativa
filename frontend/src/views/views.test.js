@@ -12,9 +12,17 @@ import QuickGameView from "./QuickGameView.vue";
 import PopupTemplate from "../components/PopupTemplate.vue";
 import { tocar, tocarAbertura, tocarClique } from "../services/audio";
 import { listarQuestoes, obterQuestao } from "../services/questoes";
+import { abandonarPartida, finalizarPartida, iniciarPartida } from "../services/partidas";
 import { aplicarResultado, minigameDoTurno, prepararCiclo } from "../services/partidaRapida";
 import { PADRAO } from "../services/configuracaoPartida";
 vi.mock("../services/audio", () => ({ tocarAbertura: vi.fn(), tocarClique: vi.fn(), tocar: vi.fn() }));
+
+vi.mock("../services/partidas", () => ({
+  iniciarPartida: vi.fn().mockResolvedValue({ id: "p1" }),
+  finalizarPartida: vi.fn().mockResolvedValue({}),
+  abandonarPartida: vi.fn().mockResolvedValue({}),
+  listarPartidas: vi.fn().mockResolvedValue({ items: [], total: 0 }),
+}));
 
 vi.mock("../services/questoes", () => ({
   obterMetadados: vi
@@ -580,12 +588,28 @@ describe("initial views", () => {
       await responder(suprema, acertou);
       if (acertou) {
         expect(tela.getComponent(MatchResults).props("classificacao")[0].letra).toBe("A");
+        expect(iniciarPartida).toHaveBeenLastCalledWith(expect.objectContaining({
+          mode: "configured",
+          teams: [{ name: "A", members_count: 1 }, { name: "B", members_count: 1 }],
+        }));
+        const [id, resumo] = finalizarPartida.mock.lastCall;
+        expect(id).toBe("p1");
+        expect(resumo.winner).toBe("A");
+        expect(resumo.teams[0]).toMatchObject({ name: "A", best_streak: limite + 1, lives: 3 });
+        expect(resumo.turns).toHaveLength(2 * limite);
+        expect(resumo.turns[0]).toMatchObject({ round: 1, team: "A", points: 100, time_limit: 20 });
+        abandonarPartida.mockClear();
+        tela.unmount();
+        expect(abandonarPartida).not.toHaveBeenCalled();
       } else {
         expect(tela.findComponent(MatchResults).exists()).toBe(false);
         await responder(await abrirQuestao(), false);
         const questao = await abrirQuestao();
         expect(questao.props()).toMatchObject({ equipeAtiva: "A", tempo: 20 });
         expect(questao.props("equipes")[0]).toMatchObject({ vidas: 2, sequencia: 0 });
+        tela.unmount();
+        await flushPromises();
+        expect(abandonarPartida).toHaveBeenLastCalledWith("p1", expect.objectContaining({ winner: null }));
       }
     } finally {
       tela.unmount();
@@ -744,7 +768,7 @@ describe("initial views", () => {
       );
       window.dispatchEvent(new KeyboardEvent("keydown", { key: "2" }));
       await opcoes[0].trigger("click");
-      expect(tela.emitted("resultado")).toEqual([[true]]);
+      expect(tela.emitted("resultado")).toEqual([[true, { result: "correct", answer: ["A", "B"], time_spent_ms: expect.any(Number) }]]);
       expect(cards.map(({ id }) => id)).toEqual(["A", "B"]);
       expect(correctOrder).toEqual(["A", "B"]);
     } finally {
@@ -800,7 +824,7 @@ describe("initial views", () => {
       },
     } });
     await vi.advanceTimersByTimeAsync(20000);
-    expect(tela.emitted("resultado")).toEqual([[false]]);
+    expect(tela.emitted("resultado")).toEqual([[false, expect.objectContaining({ result: "timeout" })]]);
     expect(tela.findAll(".opcao-correta")).toHaveLength(2);
     await vi.advanceTimersByTimeAsync(3000);
     expect(tela.get(".questao-justificativa").text()).toContain("Estas duas cartas");

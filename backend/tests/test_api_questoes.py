@@ -45,6 +45,8 @@ def test_fluxo_completo_pela_bridge(api):
 
     assert api.questoes_obter(qid)['dados']['statement'] == 'Qual molécula corresponde à função álcool?'
     assert api.questoes_listar({'source_type': 'local'})['dados']['total'] == 1
+    do_pacote = api.questoes_listar({'package_id': 'base'})['dados']['items']
+    assert do_pacote and all(q['package']['id'] == 'base' for q in do_pacote)
 
     novo = dados()
     novo['statement'] = 'Editada'

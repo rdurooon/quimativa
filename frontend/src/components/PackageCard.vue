@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { Check, Trash2 } from "@lucide/vue";
+import { Check, Eye, Trash2 } from "@lucide/vue";
 
 const props = defineProps({
   pacote: { type: Object, required: true },
@@ -8,7 +8,7 @@ const props = defineProps({
   difficulties: { type: Array, default: () => [] },
 });
 
-defineEmits(["remover"]);
+defineEmits(["abrir", "remover"]);
 
 // Troca os valores do pacote (ex.: 'identification', 1) pelos nomes vindos de questoes_metadados().
 function comNomes(valores, catalogo) {
@@ -61,6 +61,15 @@ const podeRemover = computed(() => props.pacote.permissions?.delete === true);
     </div>
 
     <div class="pacote-acoes">
+      <button
+        v-if="minigamesPresentes.length"
+        class="pacote-ver"
+        type="button"
+        @click="$emit('abrir', pacote)"
+      >
+        <Eye aria-hidden="true" />
+        Ver questões
+      </button>
       <span v-if="jaInstalado" class="pacote-instalado">
         <Check aria-hidden="true" />
         Já instalado
@@ -161,6 +170,7 @@ ul {
   gap: 14px;
 }
 
+.pacote-ver,
 .pacote-instalado,
 .pacote-remover {
   display: inline-flex;
@@ -186,11 +196,24 @@ ul {
   cursor: pointer;
 }
 
+.pacote-ver {
+  border-color: var(--cor-principal);
+  color: var(--cor-principal);
+  background: var(--cor-superficie);
+  cursor: pointer;
+}
+
+.pacote-ver:hover,
+.pacote-ver:focus-visible {
+  background: rgba(0, 142, 21, 0.08);
+}
+
 .pacote-remover:hover,
 .pacote-remover:focus-visible {
   background: rgba(209, 26, 26, 0.08);
 }
 
+.pacote-ver svg,
 .pacote-instalado svg,
 .pacote-remover svg {
   width: 28px;

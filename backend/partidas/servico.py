@@ -76,11 +76,14 @@ def _foto_da_questao(q: Question) -> dict:
     }
 
 
-def _calcular_colocacao(equipes: list[MatchTeam]) -> None:
-    """1º = mais pontos. Empate em pontos divide a colocação (1, 1, 3...)."""
-    ordenadas = sorted(equipes, key=lambda e: e.points, reverse=True)
+def _calcular_colocacao(equipes: list[MatchTeam], vencedora: str | None = None) -> None:
+    """1º = vencedora direta ou mais pontos. Empate em pontos divide a colocação (1, 1, 3...)."""
+    def chave(e: MatchTeam) -> tuple[bool, int]:
+        return vencedora is not None and normalizar(e.name) == normalizar(vencedora), e.points
+
+    ordenadas = sorted(equipes, key=chave, reverse=True)
     for indice, equipe in enumerate(ordenadas):
-        if indice and equipe.points == ordenadas[indice - 1].points:
+        if indice and chave(equipe) == chave(ordenadas[indice - 1]):
             equipe.placement = ordenadas[indice - 1].placement
         else:
             equipe.placement = indice + 1
@@ -89,6 +92,10 @@ def _calcular_colocacao(equipes: list[MatchTeam]) -> None:
 def _aplicar_resumo(s, partida: Match, resumo: ResumoPartida, *, exigir_todas: bool) -> None:
     equipes = {normalizar(e.name): e for e in partida.teams}
     problemas = []
+
+    if resumo.winner is not None and normalizar(resumo.winner) not in equipes:
+        problemas.append({'campo': 'resumo.winner',
+                          'mensagem': f'Equipe "{resumo.winner}" não participa desta partida'})
 
     nomes_resumo = set()
     for indice, item in enumerate(resumo.teams):
@@ -251,7 +258,7 @@ def finalizar_partida(partida_id: str, resumo: dict) -> dict:
         _exigir_em_andamento(partida)
         with s.no_autoflush:  # monta equipes e turnos antes de gravar
             _aplicar_resumo(s, partida, entrada, exigir_todas=True)
-        _calcular_colocacao(partida.teams)
+        _calcular_colocacao(partida.teams, entrada.winner)
         partida.status = MatchStatus.FINISHED
         partida.finished_at = agora_utc()
         s.flush()

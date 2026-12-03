@@ -116,6 +116,41 @@ describe("QuestionBankPopup", () => {
     wrapper.unmount();
   });
 
+  it("abre as questões do pacote, pré-visualiza uma delas e volta ao banco", async () => {
+    listarQuestoes.mockResolvedValue({ items: [questaoBase], total: 1 });
+    obterQuestao.mockResolvedValue({
+      ...questaoBase,
+      explanation: "Tem o grupo éster.",
+      payload: {
+        molecules: [{ id: "M1", asset_id: "a1" }, { id: "M2", asset_id: "a2" }],
+        correct_molecule_id: "M2",
+      },
+      assets: { a1: { data_uri: "data:1" }, a2: { data_uri: "data:2" } },
+    });
+    const wrapper = mount(QuestionBankPopup, { props: { open: true } });
+    await flushPromises();
+
+    document.querySelector(".pacote-ver").click();
+    await flushPromises();
+    expect(listarQuestoes).toHaveBeenLastCalledWith({
+      limite: 50,
+      deslocamento: 0,
+      package_id: "base",
+    });
+    expect(document.querySelector(".pacote")).toBeNull();
+
+    document.querySelector(".questao-visualizar").click();
+    await flushPromises();
+    expect(document.querySelector(".previa-opcao-correta img").src).toBe("data:2");
+    expect(textoDaPagina()).toContain("Tem o grupo éster.");
+
+    document.querySelector(".banco-criar").click();
+    await flushPromises();
+    expect(listarQuestoes).toHaveBeenLastCalledWith({ limite: 50, deslocamento: 0 });
+    expect(document.querySelectorAll(".pacote")).toHaveLength(2);
+    wrapper.unmount();
+  });
+
   it("confirma antes de remover e recarrega a lista", async () => {
     removerPacote.mockResolvedValue({ id: "rev" });
     const wrapper = mount(QuestionBankPopup, { props: { open: true } });

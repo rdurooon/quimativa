@@ -7,6 +7,7 @@ import MatchFit from './MatchFit.vue';
 import { embaralhar } from '../services/partidaRapida';
 import { tocar } from '../services/audio';
 import { callDesktop } from '../services/desktop';
+import { gabaritoDaQuestao, opcoesDaQuestao } from '../utils/questao';
 import { destacarRegiao } from '../utils/svgDestaque';
 
 const props = defineProps({
@@ -49,13 +50,12 @@ const sonsResultado = {
   erro: 'resposta-erro',
   tempo: 'tempo-esgotado',
 };
+const resultadosHistorico = { acerto: 'correct', erro: 'wrong', tempo: 'timeout' };
 
 const payload = props.questao.payload;
-const opcoes = embaralhar(payload.alternatives ?? payload.cards ?? payload.molecules);
+const opcoes = embaralhar(opcoesDaQuestao(payload));
 const ordenacao = Boolean(payload.correct_order);
-const gabarito = payload.correct_pair ?? payload.correct_order ?? [
-  payload.correct_alternative_id ?? payload.correct_card_id ?? payload.correct_molecule_id,
-];
+const gabarito = gabaritoDaQuestao(payload);
 const imagem = (id) => props.questao.assets?.[id]?.data_uri;
 const estrutura = computed(() => destacarRegiao(imagem(payload.molecule_asset_id), payload.highlight?.region_id));
 
@@ -87,7 +87,11 @@ function finalizar(tipo) {
   pararAviso = undefined;
   resultado.value = tipo;
   tocar(sonsResultado[tipo]);
-  emit('resultado', tipo === 'acerto');
+  emit('resultado', tipo === 'acerto', {
+    result: resultadosHistorico[tipo],
+    answer: [...marcadas.value],
+    time_spent_ms: Math.round(Math.min(props.tempo * 1000, performance.now() - limite + props.tempo * 1000)),
+  });
   espera = window.setTimeout(() => {
     justificativa.value = true;
     espera = window.setTimeout(() => {

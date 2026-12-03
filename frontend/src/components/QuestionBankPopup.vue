@@ -1,11 +1,12 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { Plus } from "@lucide/vue";
+import { ArrowLeft, Plus } from "@lucide/vue";
 import PopupTemplate from "./PopupTemplate.vue";
 import PackageCard from "./PackageCard.vue";
 import QuestionCard from "./QuestionCard.vue";
 import CreatePackageModal from "./CreatePackageModal.vue";
 import CreateQuestionModal from "./CreateQuestionModal.vue";
+import QuestionPreviewModal from "./QuestionPreviewModal.vue";
 import { useBibliotecaImagens } from "../composables/useBibliotecaImagens";
 import {
   listarPacotes,
@@ -27,6 +28,8 @@ const emit = defineEmits(["close"]);
 
 const busca = ref("");
 const pacotes = ref([]);
+// Com um pacote aberto, a lista mostra só as questões dele.
+const pacoteAberto = ref(null);
 const metadados = ref({ minigames: [], difficulties: [] });
 const carregando = ref(false);
 const erro = ref("");
@@ -40,8 +43,10 @@ const criandoPacote = ref(false);
 const criandoQuestao = ref(false);
 // Questão completa aberta para edição; null quando o modal está criando.
 const questaoEditada = ref(null);
-const abrindoEdicao = ref(false);
-const erroEdicao = ref("");
+const questaoVisualizada = ref(null);
+const visualizando = ref(false);
+const abrindoQuestao = ref(false);
+const erroAbertura = ref("");
 
 const pacoteParaRemover = ref(null);
 const questaoParaRemover = ref(null);
@@ -77,6 +82,7 @@ function normalizar(texto) {
 }
 
 const pacotesFiltrados = computed(() => {
+  if (pacoteAberto.value) return [];
   const termo = normalizar(busca.value);
   if (!termo) return pacotes.value;
   return pacotes.value.filter((pacote) =>
@@ -108,8 +114,11 @@ async function carregarPacotes() {
   }
 }
 
+let ultimoPedido = 0;
+
 // A busca de questões é feita pelo backend (enunciado ou nome do minijogo).
 async function carregarQuestoes({ continuar = false } = {}) {
+  const pedido = ++ultimoPedido;
   carregandoQuestoes.value = true;
   erroQuestoes.value = "";
   const filtros = {
@@ -117,22 +126,34 @@ async function carregarQuestoes({ continuar = false } = {}) {
     deslocamento: continuar ? questoes.value.length : 0,
   };
   if (busca.value.trim()) filtros.busca = busca.value.trim();
+  if (pacoteAberto.value) filtros.package_id = pacoteAberto.value.id;
   try {
     const resultado = await listarQuestoes(filtros);
+    // Uma resposta atrasada não pode misturar questões de outro pacote ou busca.
+    if (pedido !== ultimoPedido) return;
     questoes.value = continuar
       ? [...questoes.value, ...resultado.items]
       : resultado.items;
     totalQuestoes.value = resultado.total;
   } catch (falha) {
-    erroQuestoes.value = falha.message;
+    if (pedido === ultimoPedido) erroQuestoes.value = falha.message;
   } finally {
-    carregandoQuestoes.value = false;
+    if (pedido === ultimoPedido) carregandoQuestoes.value = false;
   }
 }
 
 function carregar() {
   biblioteca.carregar();
   return Promise.all([carregarPacotes(), carregarQuestoes()]);
+}
+
+function abrirPacote(pacote) {
+  pacoteAberto.value = pacote;
+  busca.value = "";
+  erroAbertura.value = "";
+  questoes.value = [];
+  totalQuestoes.value = 0;
+  return carregarQuestoes();
 }
 
 async function aoCriarPacote() {
@@ -145,20 +166,27 @@ function novaQuestao() {
   criandoQuestao.value = true;
 }
 
-// A listagem não traz o payload nem as imagens; a edição busca a questão completa.
-async function editarQuestao(questao) {
-  if (abrindoEdicao.value) return;
-  abrindoEdicao.value = true;
-  erroEdicao.value = "";
+// A listagem não traz o payload nem as imagens; editar e visualizar buscam a questão completa.
+async function abrirQuestao(questao, completa, aberta) {
+  if (abrindoQuestao.value) return;
+  abrindoQuestao.value = true;
+  erroAbertura.value = "";
   try {
-    questaoEditada.value = await obterQuestao(questao.id);
-    criandoQuestao.value = true;
+    const dados = await obterQuestao(questao.id);
+    if (!props.open) return;
+    completa.value = dados;
+    aberta.value = true;
   } catch (falha) {
-    erroEdicao.value = falha.message;
+    erroAbertura.value = falha.message;
   } finally {
-    abrindoEdicao.value = false;
+    abrindoQuestao.value = false;
   }
 }
+
+const editarQuestao = (questao) =>
+  abrirQuestao(questao, questaoEditada, criandoQuestao);
+const visualizarQuestao = (questao) =>
+  abrirQuestao(questao, questaoVisualizada, visualizando);
 
 function fecharQuestao() {
   criandoQuestao.value = false;
@@ -221,6 +249,7 @@ watch(
   (aberto) => {
     if (aberto) {
       busca.value = "";
+      pacoteAberto.value = null;
       carregar();
     } else {
       // Os modais filhos só existem com o Banco aberto; sem isso, reabrir o Banco os deixaria por baixo.
@@ -228,7 +257,8 @@ watch(
       criandoPacote.value = false;
       criandoQuestao.value = false;
       questaoEditada.value = null;
-      erroEdicao.value = "";
+      visualizando.value = false;
+      erroAbertura.value = "";
       pacoteParaRemover.value = null;
       questaoParaRemover.value = null;
     }
@@ -244,10 +274,21 @@ watch(
     title="Banco de questões"
     hide-title
     content-class="popup-conteudo-lista"
-    search-placeholder="Pesquisar questão/pacote..."
+    :search-placeholder="
+      pacoteAberto
+        ? 'Pesquisar questão no pacote...'
+        : 'Pesquisar questão/pacote...'
+    "
     @close="emit('close')"
   >
-    <div class="banco-acoes">
+    <div v-if="pacoteAberto" class="banco-acoes">
+      <button class="banco-criar" type="button" @click="abrirPacote(null)">
+        <ArrowLeft aria-hidden="true" />
+        Voltar ao banco
+      </button>
+      <h2 class="banco-pacote">{{ pacoteAberto.name }}</h2>
+    </div>
+    <div v-else class="banco-acoes">
       <button class="banco-criar" type="button" @click="novaQuestao">
         <Plus aria-hidden="true" />
         Criar questão
@@ -278,18 +319,20 @@ watch(
         :pacote="pacote"
         :minigames="metadados.minigames"
         :difficulties="metadados.difficulties"
+        @abrir="abrirPacote"
         @remover="pedirRemocaoPacote"
       />
 
-      <h2 v-if="questoes.length" class="banco-secao">Questões</h2>
-      <p v-if="erroEdicao" class="banco-erro" role="alert">
-        Não foi possível abrir a questão para edição. {{ erroEdicao }}
+      <h2 v-if="questoes.length && !pacoteAberto" class="banco-secao">Questões</h2>
+      <p v-if="erroAbertura" class="banco-erro" role="alert">
+        Não foi possível abrir a questão. {{ erroAbertura }}
       </p>
       <QuestionCard
         v-for="questao in questoes"
         :key="questao.id"
         :questao="questao"
         :imagem="miniaturas.get(questao.preview_asset?.id) ?? ''"
+        @visualizar="visualizarQuestao"
         @editar="editarQuestao"
         @remover="pedirRemocaoQuestao"
       />
@@ -317,9 +360,13 @@ watch(
       </button>
       <p v-else class="banco-aviso">
         {{
-          listaVazia
-            ? "Nenhuma questão ou pacote encontrado"
-            : "Fim da lista de questões/pacotes"
+          pacoteAberto
+            ? listaVazia
+              ? "Nenhuma questão encontrada neste pacote"
+              : "Fim das questões do pacote"
+            : listaVazia
+              ? "Nenhuma questão ou pacote encontrado"
+              : "Fim da lista de questões/pacotes"
         }}
       </p>
     </template>
@@ -339,6 +386,12 @@ watch(
     :difficulties="metadados.difficulties"
     @close="fecharQuestao"
     @salvo="aoSalvarQuestao"
+  />
+
+  <QuestionPreviewModal
+    :open="visualizando"
+    :questao="questaoVisualizada"
+    @close="visualizando = false"
   />
 
   <PopupTemplate
@@ -400,6 +453,13 @@ watch(
   width: 26px;
   height: 26px;
   stroke-width: 4;
+}
+
+.banco-pacote {
+  align-self: center;
+  min-width: 0;
+  color: var(--cor-principal);
+  overflow-wrap: anywhere;
 }
 
 .banco-secao {

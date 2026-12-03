@@ -51,6 +51,7 @@ class ResumoPartida(Esquema):
     teams: list[EquipeResumo] = []
     turns: Annotated[list[TurnoResumo], Field(max_length=MAX_TURNOS)] = []
     rounds_played: Annotated[int, Field(ge=0)] | None = None
+    winner: NomeEquipe | None = None  # vitória direta (Desafio supremo), independente dos pontos
 
     @model_validator(mode='after')
     def _equipes_unicas(self):

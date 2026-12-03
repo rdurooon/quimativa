@@ -64,6 +64,7 @@ class FiltrosQuestoes(Esquema):
     minigame_type: MinigameType | None = None
     difficulty: Difficulty | None = None
     source_type: SourceType | None = None
+    package_id: TextoCurto | None = None
     tag: TextoCurto | None = None
     busca: TextoCurto | None = None
     limite: int = Field(default=50, ge=1, le=200)
@@ -273,6 +274,7 @@ def listar_questoes(filtros: dict | None = None) -> dict:
             minigame_type=f.minigame_type.value if f.minigame_type else None,
             difficulty=int(f.difficulty) if f.difficulty else None,
             source_type=f.source_type.value if f.source_type else None,
+            package_id=f.package_id,
             tag=f.tag,
             busca=f.busca,
             limite=f.limite,

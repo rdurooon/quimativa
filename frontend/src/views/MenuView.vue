@@ -7,6 +7,7 @@ import { tocarClique } from "../services/audio";
 import { alternarTelaCheia, alterandoTelaCheia, erroTelaCheia, telaCheia } from "../services/fullscreen";
 import { GAME_TRANSITION, initializeTransition } from "../services/transition";
 import PopupTemplate from "../components/PopupTemplate.vue";
+import MatchHistoryPopup from "../components/MatchHistoryPopup.vue";
 import QuestionBankPopup from "../components/QuestionBankPopup.vue";
 import "../../css/menu.css";
 
@@ -143,9 +144,8 @@ onMounted(() => {
       :open="popupAtivo === 'questions'"
       @close="fecharPopup"
     />
-    <PopupTemplate
+    <MatchHistoryPopup
       :open="popupAtivo === 'history'"
-      title="Histórico de partidas"
       @close="fecharPopup"
     />
     <PopupTemplate

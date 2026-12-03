@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "assets": [
     {
       "id": "pedro-0475261d37585d4a9bae51f7",
@@ -937,7 +937,7 @@
           "C2"
         ]
       },
-      "explanation": "A Carta 1 indica a função álcool, que corresponde à estrutura do etanol (CCO) na Carta 2.",
+      "explanation": "O etanol (CCO) pertence à função álcool.",
       "tags": [
         "ID_ASSOC_001",
         "Funções orgânicas — Álcool"
@@ -976,7 +976,7 @@
           "C3"
         ]
       },
-      "explanation": "A propanona (CC(=O)C, Carta 3) possui carbonila entre carbonos, pertencendo à função cetona (Carta 1).",
+      "explanation": "A propanona (CC(=O)C) possui carbonila entre carbonos, pertencendo à função cetona.",
       "tags": [
         "ID_ASSOC_002",
         "Funções orgânicas — Cetona"
@@ -1054,7 +1054,7 @@
           "C2"
         ]
       },
-      "explanation": "A Carta 1 mostra o fenol (Oc1ccccc1), correspondente à função fenol na Carta 2.",
+      "explanation": "O fenol (Oc1ccccc1) pertence à função fenol.",
       "tags": [
         "ID_ASSOC_004",
         "Funções orgânicas — Fenol"
@@ -1093,7 +1093,7 @@
           "C4"
         ]
       },
-      "explanation": "A carta 4 mostra a estrutura de Ácido etanoico, que corresponde à função ácido carboxílico da carta 3. O butano é um hidrocarboneto.",
+      "explanation": "A estrutura de ácido etanoico corresponde à função ácido carboxílico. O butano é um hidrocarboneto.",
       "tags": [
         "ID_ASSOC_005",
         "Funções orgânicas — Éster"
@@ -1132,7 +1132,7 @@
           "C3"
         ]
       },
-      "explanation": "A carta 3 mostra a estrutura de Etanamida, que corresponde à função amida da carta 2. O butano é um hidrocarboneto.",
+      "explanation": "A estrutura de etanamida corresponde à função amida. O butano é um hidrocarboneto.",
       "tags": [
         "ID_ASSOC_006",
         "Funções orgânicas — Amida"
@@ -1171,7 +1171,7 @@
           "C2"
         ]
       },
-      "explanation": "A carta 1 mostra a estrutura de Metoxietano, que corresponde à função éter da carta 2. O butano é um hidrocarboneto.",
+      "explanation": "A estrutura de metoxietano corresponde à função éter. O butano é um hidrocarboneto.",
       "tags": [
         "ID_ASSOC_007",
         "Funções orgânicas — Éter"
@@ -1210,7 +1210,7 @@
           "C2"
         ]
       },
-      "explanation": "A carta 1 mostra a estrutura de Propanal, que corresponde à função aldeído da carta 2. O butano é um hidrocarboneto.",
+      "explanation": "A estrutura de propanal corresponde à função aldeído. O butano é um hidrocarboneto.",
       "tags": [
         "ID_ASSOC_008",
         "Funções orgânicas — Aldeído"
@@ -1249,7 +1249,7 @@
           "C2"
         ]
       },
-      "explanation": "A carta 2 mostra a estrutura de Etanamina, que corresponde à função amina da carta 1. O butano é um hidrocarboneto.",
+      "explanation": "A estrutura de etanamina corresponde à função amina. O butano é um hidrocarboneto.",
       "tags": [
         "ID_ASSOC_009",
         "Funções orgânicas — Amina"
@@ -1288,7 +1288,7 @@
           "C4"
         ]
       },
-      "explanation": "A carta 4 mostra a estrutura de Etanoato de metila, que corresponde à função éster da carta 3. O butano é um hidrocarboneto.",
+      "explanation": "A estrutura de etanoato de metila corresponde à função éster. O butano é um hidrocarboneto.",
       "tags": [
         "ID_ASSOC_010",
         "Funções orgânicas — Ácido carboxílico"
@@ -2129,7 +2129,7 @@
           "M3"
         ]
       },
-      "explanation": "Álcool = 2 (CCO), Cetona = 1 (CC(=O)C), Ácido carboxílico = 4 (CC(=O)O), Aldeído = 3 (CC=O).",
+      "explanation": "Álcool: etanol; Cetona: propanona; Ácido carboxílico: ácido etanoico; Aldeído: etanal.",
       "tags": [
         "ID_ORD_001",
         "Sequência de funções oxigenadas"
@@ -2170,7 +2170,7 @@
           "M1"
         ]
       },
-      "explanation": "Aldeído = 2, Álcool = 4, Cetona = 3, Ácido carboxílico = 1.",
+      "explanation": "Aldeído: etanal; Álcool: metanol; Cetona: propanona; Ácido carboxílico: ácido etanoico.",
       "tags": [
         "ID_ORD_002",
         "Sequência de funções oxigenadas"
@@ -2211,7 +2211,7 @@
           "M3"
         ]
       },
-      "explanation": "Ácido carboxílico = 4, Álcool = 1, Aldeído = 2, Cetona = 3.",
+      "explanation": "Ácido carboxílico: ácido etanoico; Álcool: etanol; Aldeído: propanal; Cetona: butan-2-ona.",
       "tags": [
         "ID_ORD_003",
         "Sequência de funções oxigenadas"
@@ -2252,7 +2252,7 @@
           "M1"
         ]
       },
-      "explanation": "Cetona = 2, Ácido carboxílico = 4, Álcool = 3, Aldeído = 1.",
+      "explanation": "Cetona: propanona; Ácido carboxílico: ácido propanoico; Álcool: propan-1-ol; Aldeído: etanal.",
       "tags": [
         "ID_ORD_004",
         "Sequência de funções oxigenadas"
@@ -2293,7 +2293,7 @@
           "M1"
         ]
       },
-      "explanation": "Éter = 2, Éster = 4, Álcool = 3, Fenol = 1.",
+      "explanation": "Éter: metoxietano; Éster: etanoato de metila; Álcool: etanol; Fenol: fenol.",
       "tags": [
         "ID_ORD_005",
         "Sequência com éter, éster, álcool e fenol"
@@ -2334,7 +2334,7 @@
           "M1"
         ]
       },
-      "explanation": "Amina = 2, Amida = 4, Éter = 3, Cetona = 1.",
+      "explanation": "Amina: etanamina; Amida: etanamida; Éter: metoximetano; Cetona: propanona.",
       "tags": [
         "ID_ORD_006",
         "Sequência com funções nitrogenadas e oxigenadas"
@@ -2375,7 +2375,7 @@
           "M1"
         ]
       },
-      "explanation": "Fenol = 2, Ácido carboxílico = 3, Éster = 4, Aldeído = 1.",
+      "explanation": "Fenol: fenol; Ácido carboxílico: ácido etanoico; Éster: etanoato de metila; Aldeído: etanal.",
       "tags": [
         "ID_ORD_007",
         "Sequência de funções oxigenadas"
@@ -2416,7 +2416,7 @@
           "M1"
         ]
       },
-      "explanation": "Éster = 2, Amida = 3, Amina = 4, Álcool = 1.",
+      "explanation": "Éster: etanoato de etila; Amida: etanamida; Amina: etanamina; Álcool: etanol.",
       "tags": [
         "ID_ORD_008",
         "Sequência com distinções frequentes de prova"
@@ -2457,7 +2457,7 @@
           "M1"
         ]
       },
-      "explanation": "Aldeído = 2, Cetona = 4, Éter = 3, Ácido carboxílico = 1.",
+      "explanation": "Aldeído: propanal; Cetona: butan-2-ona; Éter: metoxietano; Ácido carboxílico: ácido propanoico.",
       "tags": [
         "ID_ORD_009",
         "Sequência com carbonilas e éter"
@@ -2498,7 +2498,7 @@
           "M1"
         ]
       },
-      "explanation": "Amida = 2, Éster = 4, Fenol = 3, Amina = 1.",
+      "explanation": "Amida: etanamida; Éster: etanoato de metila; Fenol: fenol; Amina: etanamina.",
       "tags": [
         "ID_ORD_010",
         "Sequência mista de funções orgânicas"

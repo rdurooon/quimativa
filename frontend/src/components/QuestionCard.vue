@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { FileQuestionMark, Pencil, Trash2 } from "@lucide/vue";
+import { Eye, FileQuestionMark, Pencil, Trash2 } from "@lucide/vue";
 
 const props = defineProps({
   questao: { type: Object, required: true },
@@ -8,7 +8,7 @@ const props = defineProps({
   imagem: { type: String, default: "" },
 });
 
-defineEmits(["editar", "remover"]);
+defineEmits(["visualizar", "editar", "remover"]);
 
 const podeEditar = computed(() => props.questao.permissions?.edit === true);
 const podeRemover = computed(() => props.questao.permissions?.delete === true);
@@ -36,6 +36,15 @@ const podeRemover = computed(() => props.questao.permissions?.delete === true);
     </div>
 
     <div class="questao-acoes">
+      <button
+        class="questao-visualizar"
+        type="button"
+        :aria-label="`Visualizar a questão ${questao.statement}`"
+        @click="$emit('visualizar', questao)"
+      >
+        <Eye aria-hidden="true" />
+        Visualizar
+      </button>
       <button
         v-if="podeEditar"
         class="questao-editar"
@@ -148,10 +157,11 @@ const podeRemover = computed(() => props.questao.permissions?.delete === true);
 }
 
 .questao-acoes {
-  display: grid;
+  display: flex;
   gap: 8px;
 }
 
+.questao-visualizar,
 .questao-editar,
 .questao-remover {
   display: inline-flex;
@@ -169,6 +179,7 @@ const podeRemover = computed(() => props.questao.permissions?.delete === true);
   cursor: pointer;
 }
 
+.questao-visualizar,
 .questao-editar {
   border-color: var(--cor-principal);
   color: var(--cor-principal);
@@ -179,11 +190,14 @@ const podeRemover = computed(() => props.questao.permissions?.delete === true);
   background: rgba(209, 26, 26, 0.08);
 }
 
+.questao-visualizar:hover,
+.questao-visualizar:focus-visible,
 .questao-editar:hover,
 .questao-editar:focus-visible {
   background: rgba(0, 142, 21, 0.08);
 }
 
+.questao-visualizar svg,
 .questao-editar svg,
 .questao-remover svg {
   width: 22px;

@@ -106,6 +106,15 @@ def test_finalizar_partida_grava_resumo_colocacao_e_turnos():
     assert p['turns'][4]['question'] is None and p['turns'][4]['result_name'] == 'Tempo esgotado'
 
 
+def test_vencedora_do_desafio_supremo_fica_em_primeiro_mesmo_com_menos_pontos():
+    partida = servico.finalizar_partida(iniciar()['id'], {**resumo_final(), 'winner': 'B'})
+    assert partida['winners'] == ['B']
+    assert {e['name']: e['placement'] for e in partida['teams']} == {'B': 1, 'A': 2, 'C': 2}
+
+    with pytest.raises(DadosInvalidos):
+        servico.finalizar_partida(iniciar()['id'], {**resumo_final(), 'winner': 'Z'})
+
+
 def test_finalizar_exige_todas_as_equipes():
     resumo = resumo_final()
     resumo['teams'].pop()

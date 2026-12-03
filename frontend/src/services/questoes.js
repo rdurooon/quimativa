@@ -1,13 +1,6 @@
-import { callDesktop } from "./desktop";
+import { chamar } from "./bridge";
 
-export class ErroBridge extends Error {
-  constructor(erro) {
-    super(erro?.mensagem ?? "Não foi possível concluir a operação.");
-    this.name = "ErroBridge";
-    this.codigo = erro?.codigo ?? "erro_interno";
-    this.detalhes = Array.isArray(erro?.detalhes) ? erro.detalhes : [];
-  }
-}
+export { ErroBridge } from "./bridge";
 
 export function errosPorCampo(erro) {
   const mapa = {};
@@ -15,20 +8,6 @@ export function errosPorCampo(erro) {
     if (campo && !(campo in mapa)) mapa[campo] = mensagem;
   }
   return mapa;
-}
-
-async function chamar(metodo, ...args) {
-  let resposta;
-  try {
-    resposta = await callDesktop(metodo, ...args);
-  } catch (falha) {
-    throw new ErroBridge({
-      codigo: "bridge_indisponivel",
-      mensagem: falha.message,
-    });
-  }
-  if (!resposta?.ok) throw new ErroBridge(resposta?.erro);
-  return resposta.dados;
 }
 
 export const obterMetadados = () => chamar("questoes_metadados");

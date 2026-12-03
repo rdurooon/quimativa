@@ -174,6 +174,7 @@ def listar_questoes(
     minigame_type: str | None = None,
     difficulty: int | None = None,
     source_type: str | None = None,
+    package_id: str | None = None,
     tag: str | None = None,
     busca: str | None = None,
     limite: int = 50,
@@ -187,6 +188,8 @@ def listar_questoes(
         consulta = consulta.where(Question.difficulty == difficulty)
     if source_type is not None:
         consulta = consulta.where(Question.source_type == source_type)
+    if package_id is not None:
+        consulta = consulta.where(Question.package_id == package_id)
     if tag is not None:
         encontrada = buscar_tag(s, tag)
         if encontrada is None:

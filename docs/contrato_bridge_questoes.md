@@ -85,7 +85,7 @@ canônica dos enums (vazios em pacote sem questões); os nomes vêm de
 `questoes_metadados()`. A lista retorna primeiro o pacote fixo e depois os
 locais por nome normalizado. Não há edição/renomeação de pacote na bridge.
 
-**Filtros** (todos opcionais): `minigame_type`, `difficulty` (1–3), `source_type`, `tag` (ignora maiúsculas), `busca` (trecho do enunciado ou do nome do minijogo; ignora acentos e maiúsculas), `limite` (1–200, padrão 50), `deslocamento` (padrão 0). Ordem: mais recentes primeiro.
+**Filtros** (todos opcionais): `minigame_type`, `difficulty` (1–3), `source_type`, `package_id` (só as questões do pacote), `tag` (ignora maiúsculas), `busca` (trecho do enunciado ou do nome do minijogo; ignora acentos e maiúsculas), `limite` (1–200, padrão 50), `deslocamento` (padrão 0). Ordem: mais recentes primeiro.
 
 **Dados da questão** (criar/atualizar):
 

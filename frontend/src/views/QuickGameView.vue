@@ -11,6 +11,7 @@ import MatchSetupHeader from '../components/MatchSetupHeader.vue';
 import TeamRoster from '../components/TeamRoster.vue';
 import { tocarClique } from '../services/audio';
 import { PADRAO } from '../services/configuracaoPartida';
+import { abandonarPartida, finalizarPartida, iniciarPartida } from '../services/partidas';
 import { GAME_TRANSITION, initializeTransition } from '../services/transition';
 import { aplicarResultado, avancarOrdem, desbloqueouDesafio, minigameDoTurno, prepararCiclo, sortearQuestao, tempoDoTurno } from '../services/partidaRapida';
 
@@ -39,7 +40,10 @@ let transicao;
 let saindo = false;
 let esperaMinigame;
 
-onBeforeUnmount(() => window.clearTimeout(esperaMinigame));
+onBeforeUnmount(() => {
+  window.clearTimeout(esperaMinigame);
+  void gravarHistorico(abandonarPartida);
+});
 
 onMounted(() => {
   if (!configuracao) {
@@ -107,6 +111,43 @@ function removerEquipe(letra) {
   aviso.value = alunos.length ? `${mensagem} Alunos redistribuídos.` : mensagem;
 }
 
+// O histórico nunca trava o jogo: falhas só vão para o console.
+async function iniciarHistorico(jogo) {
+  try {
+    return await iniciarPartida({
+      mode: props.configurada ? 'configured' : 'quick',
+      settings: { ...jogo.configuracao },
+      teams: jogo.ordem.map((letra) => ({
+        name: letra,
+        members_count: jogo.equipes.find((equipe) => equipe.letra === letra).alunos.length,
+      })),
+    });
+  } catch (erro) {
+    console.error('Não foi possível registrar a partida no histórico.', erro);
+    return null;
+  }
+}
+
+async function gravarHistorico(gravar) {
+  const jogo = partida.value;
+  if (!jogo || jogo.historicoGravado) return;
+  jogo.historicoGravado = true;
+  const resumo = {
+    teams: jogo.equipes.map(({ letra, pontos, vidas, melhorSequencia }) => ({
+      name: letra, points: pontos, lives: vidas, best_streak: melhorSequencia,
+    })),
+    turns: jogo.turnos,
+    winner: jogo.vencedora ?? null,
+  };
+  const registro = await jogo.historico;
+  if (!registro) return;
+  try {
+    await gravar(registro.id, resumo);
+  } catch (erro) {
+    console.error('Não foi possível salvar a partida no histórico.', erro);
+  }
+}
+
 function comecarPartida() {
   if (!pronto.value || partida.value) return;
   void tocarClique();
@@ -119,14 +160,16 @@ function comecarPartida() {
     etapa: 'equipe',
     configuracao: Object.freeze({ ...configuracao }),
     equipes: equipes.value.map((equipe) => ({
-      ...equipe, pontos: 0, sequencia: 0, vidas: configuracao.vidas, anteriores: [], saldoPorNivel: {},
+      ...equipe, pontos: 0, sequencia: 0, melhorSequencia: 0, vidas: configuracao.vidas, anteriores: [], saldoPorNivel: {},
     })),
     ordem,
     pendentes: ordem.slice(1),
     ciclo: prepararCiclo(null, inscritas.length),
     rodada: 0,
     indice: 0,
+    turnos: [],
   };
+  partida.value.historico = iniciarHistorico(partida.value);
 }
 
 function selecionarMinigame() {
@@ -166,19 +209,35 @@ async function carregarQuestao(desafio = false) {
   }
 }
 
-function registrarResultado(acertou) {
+function registrarResultado(acertou, detalhes) {
   const jogo = partida.value;
   const equipe = jogo.equipes.find(({ letra }) => letra === equipeDaVez.value);
   if (!equipe.anteriores.includes(jogo.questao.id)) equipe.anteriores.push(jogo.questao.id);
+  const pontosAntes = equipe.pontos;
   aplicarResultado(equipe, acertou);
+  equipe.melhorSequencia = Math.max(equipe.melhorSequencia, equipe.sequencia);
+  jogo.turnos.push({
+    round: jogo.rodada + 1,
+    team: equipe.letra,
+    minigame_type: jogo.minigame,
+    question_id: jogo.questao.id,
+    points: equipe.pontos - pontosAntes,
+    time_limit: jogo.tempo,
+    ...detalhes,
+  });
   jogo.anunciarDesafio = !jogo.questaoSuprema && desbloqueouDesafio(jogo.configuracao, equipe.sequencia);
   if (jogo.questaoSuprema && acertou) jogo.vencedora = equipe.letra;
+}
+
+function mostrarResultado() {
+  void gravarHistorico(finalizarPartida);
+  partida.value.etapa = 'resultado';
 }
 
 function avancarTurno() {
   const jogo = partida.value;
   if (jogo.vencedora) {
-    jogo.etapa = 'resultado';
+    mostrarResultado();
     return;
   }
   if (jogo.anunciarDesafio) {
@@ -186,11 +245,12 @@ function avancarTurno() {
     return;
   }
   if (avancarOrdem(jogo)) selecionarMinigame();
-  else jogo.etapa = 'resultado';
+  else mostrarResultado();
 }
 
 function voltarParaInscricao() {
   void tocarClique();
+  void gravarHistorico(abandonarPartida);
   partida.value = null;
 }
 </script>
