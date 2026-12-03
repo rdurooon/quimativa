@@ -13,6 +13,12 @@ class MatchStatus(StrEnum):
     ABANDONED = 'abandoned'
 
 
+class EndReason(StrEnum):
+    COMPLETED = 'completed'
+    VOLUNTARY = 'voluntary'
+    INTERRUPTED = 'interrupted'
+
+
 class TurnResult(StrEnum):
     CORRECT = 'correct'
     WRONG = 'wrong'

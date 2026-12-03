@@ -5,11 +5,13 @@
       <component :is="Component" :key="route.path" />
     </RouterView>
   </div>
+  <MatchHistoryNotice />
 </template>
 
 <script setup>
 import { onBeforeUnmount, onMounted } from 'vue';
 import TransitionOverlay from './components/TransitionOverlay.vue';
+import MatchHistoryNotice from './components/MatchHistoryNotice.vue';
 import { iniciarControlesTelaCheia } from './services/fullscreen';
 
 let pararControles;

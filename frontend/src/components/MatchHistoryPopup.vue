@@ -3,10 +3,10 @@ import { computed, ref, watch } from "vue";
 import { Eye, Trash2, Trophy } from "@lucide/vue";
 import PopupTemplate from "./PopupTemplate.vue";
 import QuestionPreviewModal from "./QuestionPreviewModal.vue";
-import { useBibliotecaImagens } from "../composables/useBibliotecaImagens";
 import {
   listarPartidas,
   obterPartida,
+  obterQuestaoDoTurno,
   removerPartida,
 } from "../services/partidas";
 
@@ -26,26 +26,20 @@ const erro = ref("");
 const detalhes = ref(null);
 const vendoDetalhes = ref(false);
 const erroDetalhes = ref("");
+let pedidoDetalhes = 0;
+let pedidoLista = 0;
 
 const turnoAberto = ref(null);
 const vendoQuestao = ref(false);
+const questaoDoTurno = ref(null);
+const erroQuestao = ref("");
+const questoesDosTurnos = new Map();
+let pedidoQuestao = 0;
 
 const partidaParaRemover = ref(null);
 const removendo = ref(false);
 const erroRemocao = ref("");
 
-const biblioteca = useBibliotecaImagens();
-// O histórico guarda a questão sem as imagens; elas vêm da biblioteca.
-const questaoDoTurno = computed(
-  () =>
-    turnoAberto.value && {
-      ...turnoAberto.value.question,
-      minigame_name: turnoAberto.value.minigame_name,
-      assets: Object.fromEntries(
-        biblioteca.imagens.value.map((imagem) => [imagem.id, imagem]),
-      ),
-    },
-);
 const respostaDoTurno = computed(() =>
   [turnoAberto.value?.answer ?? []].flat(),
 );
@@ -69,6 +63,7 @@ function vencedores({ winners }) {
 }
 
 async function carregar({ continuar = false } = {}) {
+  const pedido = ++pedidoLista;
   carregando.value = true;
   erro.value = "";
   try {
@@ -76,37 +71,66 @@ async function carregar({ continuar = false } = {}) {
       limite: POR_PAGINA,
       deslocamento: continuar ? partidas.value.length : 0,
     });
+    if (pedido !== pedidoLista) return;
     partidas.value = continuar
       ? [...partidas.value, ...resultado.items]
       : resultado.items;
     total.value = resultado.total;
   } catch (falha) {
-    erro.value = falha.message;
+    if (pedido === pedidoLista) erro.value = falha.message;
   } finally {
-    carregando.value = false;
+    if (pedido === pedidoLista) carregando.value = false;
   }
 }
 
 async function abrirDetalhes(partida) {
+  const pedido = ++pedidoDetalhes;
   erroDetalhes.value = "";
   try {
     const completa = await obterPartida(partida.id);
-    if (!props.open) return;
+    if (pedido !== pedidoDetalhes || !props.open) return;
+    pedidoQuestao++;
+    vendoQuestao.value = false;
+    questoesDosTurnos.clear();
     detalhes.value = completa;
     vendoDetalhes.value = true;
-    // Recarrega porque uma imagem pode ter sido importada ou apagada.
-    biblioteca.carregar(true);
+    erroQuestao.value = "";
   } catch (falha) {
-    erroDetalhes.value = falha.message;
+    if (pedido === pedidoDetalhes) erroDetalhes.value = falha.message;
   }
 }
 
-function abrirQuestao(turno) {
-  turnoAberto.value = turno;
-  vendoQuestao.value = true;
+async function abrirQuestao(turno) {
+  const pedido = ++pedidoQuestao;
+  const numero = turno.turn_number;
+  erroQuestao.value = "";
+  let consulta = questoesDosTurnos.get(numero);
+  try {
+    if (!consulta) {
+      consulta = obterQuestaoDoTurno(detalhes.value.id, numero);
+      questoesDosTurnos.set(numero, consulta);
+    }
+    const questao = await consulta;
+    if (pedido !== pedidoQuestao || !vendoDetalhes.value) return;
+    questaoDoTurno.value = { ...questao, minigame_name: turno.minigame_name };
+    turnoAberto.value = turno;
+    vendoQuestao.value = true;
+  } catch (falha) {
+    if (questoesDosTurnos.get(numero) === consulta) questoesDosTurnos.delete(numero);
+    if (pedido === pedidoQuestao) erroQuestao.value = falha.message;
+  }
+}
+
+function fecharDetalhes() {
+  pedidoDetalhes++;
+  pedidoQuestao++;
+  vendoDetalhes.value = false;
+  vendoQuestao.value = false;
+  questoesDosTurnos.clear();
 }
 
 function pedirRemocao(partida) {
+  pedidoDetalhes++;
   erroRemocao.value = "";
   partidaParaRemover.value = partida;
 }
@@ -136,8 +160,8 @@ watch(
       erroDetalhes.value = "";
       carregar();
     } else {
-      vendoDetalhes.value = false;
-      vendoQuestao.value = false;
+      pedidoLista++;
+      fecharDetalhes();
       partidaParaRemover.value = null;
     }
   },
@@ -230,10 +254,13 @@ watch(
     :open="vendoDetalhes"
     title="Detalhes da partida"
     content-class="popup-conteudo-rolavel"
-    @close="vendoDetalhes = false"
+    @close="fecharDetalhes"
   >
     <div v-if="detalhes" class="popup-rolagem" tabindex="0">
       <p>{{ dataDaPartida(detalhes) }} · {{ detalhes.status_name }}</p>
+      <p v-if="erroQuestao" class="historico-erro" role="alert">
+        Não foi possível abrir a questão. {{ erroQuestao }}
+      </p>
       <table class="historico-tabela">
         <caption>Equipes</caption>
         <thead>

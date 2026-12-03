@@ -26,6 +26,10 @@ class PartidasAPI:
         return servico.iniciar_partida(dados)
 
     @endpoint
+    def partidas_registrar_turno(self, partida_id, turno):
+        return servico.registrar_turno(partida_id, turno)
+
+    @endpoint
     def partidas_finalizar(self, partida_id, resumo):
         return servico.finalizar_partida(partida_id, resumo)
 
@@ -40,6 +44,10 @@ class PartidasAPI:
     @endpoint
     def partidas_obter(self, partida_id):
         return servico.obter_partida(partida_id)
+
+    @endpoint
+    def partidas_obter_questao_turno(self, partida_id, numero):
+        return servico.obter_questao_do_turno(partida_id, numero)
 
     @endpoint
     def partidas_remover(self, partida_id):

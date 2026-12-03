@@ -4,6 +4,7 @@ import { flushPromises, mount } from "@vue/test-utils";
 vi.mock("../services/partidas", () => ({
   listarPartidas: vi.fn(),
   obterPartida: vi.fn(),
+  obterQuestaoDoTurno: vi.fn(),
   removerPartida: vi.fn(),
 }));
 vi.mock("../services/questoes", () => ({
@@ -14,8 +15,10 @@ vi.mock("../services/questoes", () => ({
 import {
   listarPartidas,
   obterPartida,
+  obterQuestaoDoTurno,
   removerPartida,
 } from "../services/partidas";
+import { listarAssets } from "../services/questoes";
 import MatchHistoryPopup from "./MatchHistoryPopup.vue";
 
 const partida = {
@@ -59,6 +62,7 @@ describe("MatchHistoryPopup", () => {
   beforeEach(() => {
     listarPartidas.mockReset().mockResolvedValue({ items: [partida], total: 1 });
     obterPartida.mockReset().mockResolvedValue({ ...partida, turns: [turno] });
+    obterQuestaoDoTurno.mockReset().mockResolvedValue({ ...turno.question, assets: {} });
     removerPartida.mockReset().mockResolvedValue({ id: "p1" });
   });
   afterEach(() => {
@@ -82,6 +86,53 @@ describe("MatchHistoryPopup", () => {
     const errada = document.querySelector(".previa-opcao-errada").textContent;
     expect(errada).toContain("Álcool");
     expect(errada).toContain("Resposta da equipe");
+    expect(obterQuestaoDoTurno).toHaveBeenCalledTimes(1);
+    expect(obterQuestaoDoTurno).toHaveBeenCalledWith("p1", 1);
+    expect(listarAssets).not.toHaveBeenCalled();
+  });
+
+  it("ignora detalhes que chegam fora de ordem ou depois de fechar o histórico", async () => {
+    const outra = { ...partida, id: "p2", teams: [{ ...partida.teams[0], name: "Segunda" }] };
+    listarPartidas.mockResolvedValue({ items: [partida, outra], total: 2 });
+    let resolver;
+    obterPartida.mockReturnValueOnce(new Promise((resolve) => { resolver = resolve; }));
+    obterPartida.mockResolvedValueOnce({ ...outra, turns: [] });
+    wrapper = mount(MatchHistoryPopup, { props: { open: true } });
+    await flushPromises();
+    const botoes = document.querySelectorAll(".historico-ver");
+    botoes[0].click();
+    botoes[1].click();
+    await flushPromises();
+    resolver({ ...partida, turns: [turno] });
+    await flushPromises();
+    expect(document.querySelector(".historico-tabela").textContent).toContain("Segunda");
+    expect(document.querySelector(".historico-questao")).toBeNull();
+    await wrapper.setProps({ open: false });
+    expect(document.querySelector(".historico-tabela")).toBeNull();
+  });
+
+  it("reutiliza o snapshot carregado e exibe seus SVGs sem buscar a biblioteca", async () => {
+    const svg = "data:image/svg+xml;base64,PHN2Zy8+";
+    obterQuestaoDoTurno.mockResolvedValue({
+      ...turno.question, explanation: "Explicação arquivada", assets: { img: { data_uri: svg } },
+      payload: { ...turno.question.payload, molecule_asset_id: "img" },
+    });
+    wrapper = mount(MatchHistoryPopup, { props: { open: true } });
+    await flushPromises();
+    botao("Ver detalhes").click();
+    await flushPromises();
+    const abrir = document.querySelector(".historico-questao");
+    abrir.click();
+    await flushPromises();
+    expect(document.querySelector(".previa-molecula").getAttribute("src")).toBe(svg);
+    expect(document.querySelector(".previa-justificativa").textContent).toContain("Explicação arquivada");
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await flushPromises();
+    abrir.click();
+    await flushPromises();
+    expect(document.querySelector(".previa-molecula")).not.toBeNull();
+    expect(obterQuestaoDoTurno).toHaveBeenCalledTimes(1);
+    expect(listarAssets).not.toHaveBeenCalled();
   });
 
   it("só remove depois da confirmação", async () => {

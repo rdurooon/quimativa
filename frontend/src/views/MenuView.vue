@@ -38,7 +38,7 @@ async function navigate(path) {
 }
 
 function abrirPopup(nome) {
-  if (nome !== "history") void tocarClique();
+  void tocarClique();
   popupAtivo.value = nome;
 }
 

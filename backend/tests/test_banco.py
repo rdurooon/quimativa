@@ -72,6 +72,36 @@ def test_migracoes_sobem_e_descem():
         engine.dispose()
 
 
+def test_atualiza_revisao_0006_com_historico_existente(pasta_dados):
+    config.garantir_diretorios()
+    url = config.obter_url_banco()
+    cfg = _config_alembic(url)
+    command.upgrade(cfg, '0006')
+
+    caminho = config.obter_caminho_banco()
+    with sqlite3.connect(caminho) as c:
+        c.execute("INSERT INTO matches VALUES ('p1', 'quick', 'finished', '{}', 1, "
+                  "'2026-12-01 12:00:00', '2026-12-01 12:03:00')")
+        c.execute("INSERT INTO match_teams VALUES ('e1', 'p1', 'A', 1, 2, 100, 3, 1, 1)")
+        c.execute("INSERT INTO match_turns VALUES (1, 'p1', 'e1', 1, 1, 'identification', NULL, "
+                  "?, 'correct', 100, 20, 2000, ?)", ('{"statement":"Legada"}', '["A"]'))
+
+    assert inicializar_banco() == '0007'
+    assert list(pasta_dados.glob('*.backup-0006.db'))
+    from backend.partidas.servico import obter_partida
+
+    partida = obter_partida('p1')
+    assert partida['duration_seconds'] == 180 and partida['end_reason'] is None
+    assert partida['teams'][0]['points'] == 100 and partida['teams'][0]['current_streak'] is None
+    assert partida['turns'][0]['question'] == {'statement': 'Legada'}
+    assert partida['turns'][0]['answer'] == ['A']
+    conexao.fechar_conexoes()
+    command.downgrade(cfg, '0006')
+    with sqlite3.connect(caminho) as c:
+        assert c.execute('SELECT question_snapshot FROM match_turns').fetchone()[0] == '{"statement":"Legada"}'
+        assert c.execute('PRAGMA foreign_key_check').fetchall() == []
+
+
 def test_modelos_e_migracoes_estao_sincronizados():
     """Falha se alguém criar/alterar um modelo e esquecer de gerar a migração."""
     inicializar_banco()

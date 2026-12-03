@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import App from '../App.vue';
 import router from './index';
 
@@ -24,6 +24,8 @@ describe('router', () => {
       ok: true,
       dados: {
         id,
+        difficulty: 3,
+        source_type: 'base',
         minigame_name: 'Minigame',
         statement: 'Escolha a alternativa correta',
         explanation: 'Justificativa da questão.',
@@ -33,7 +35,14 @@ describe('router', () => {
         },
       },
     }));
-    vi.stubGlobal('pywebview', { api: { janela_estado: () => ({ tela_cheia: false }), questoes_listar: listar, questoes_obter: obter } });
+    const iniciar = vi.fn(({ id }) => ({ ok: true, dados: { id } }));
+    const registrar = vi.fn((_id, turno) => ({ ok: true, dados: { turn_number: turno.turn_number } }));
+    const abandonar = vi.fn(() => ({ ok: true, dados: { status: 'abandoned' } }));
+    vi.stubGlobal('pywebview', { api: {
+      janela_estado: () => ({ tela_cheia: false }), questoes_listar: listar, questoes_obter: obter,
+      partidas_diagnostico_terminal_ativo: () => false,
+      partidas_iniciar: iniciar, partidas_registrar_turno: registrar, partidas_abandonar: abandonar,
+    } });
     const media = vi.spyOn(window, 'matchMedia').mockImplementation(() => ({ matches: true }));
     const aleatorio = vi.spyOn(Math, 'random').mockReturnValue(.99);
     await router.replace('/game/teams');
@@ -97,8 +106,16 @@ describe('router', () => {
       expect(tempoMaximo()).toBe('9');
 
       await router.push('/game/quick');
+      await flushPromises();
       expect(app.get('h1').text()).toBe('Iniciar partida rápida');
       expect(app.get('.inscricao-comecar').element.disabled).toBe(true);
+      const [{ id }] = iniciar.mock.lastCall;
+      expect(registrar.mock.calls.map(([partidaId, turno]) => [partidaId, turno.turn_number, turno.result]))
+        .toEqual([[id, 1, 'correct'], [id, 2, 'timeout'], [id, 3, 'correct']]);
+      expect(registrar.mock.calls[0][1]).toMatchObject({
+        answer: ['A'], question: { explanation: 'Justificativa da questão.' }, option_order: ['A', 'B'],
+      });
+      expect(abandonar).toHaveBeenCalledWith(id, { turn_count: 3, winner: null });
     } finally {
       app.unmount();
       aleatorio.mockRestore();

@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, Index, LargeBinary, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.database.base import Base, agora_utc, novo_id
@@ -38,6 +38,7 @@ class Match(Base):
     rounds_played: Mapped[int | None]
     started_at: Mapped[datetime] = mapped_column(DateTime, index=True, default=agora_utc)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime)
+    end_reason: Mapped[str | None] = mapped_column(String(20))
 
     teams: Mapped[list[MatchTeam]] = relationship(
         back_populates='match', cascade='all, delete-orphan', passive_deletes=True,
@@ -58,6 +59,7 @@ class MatchTurn(Base):
         CheckConstraint(f'minigame_type IN ({_valores_sql(MinigameType)})', name='minigame_type_valido'),
         CheckConstraint(f'result IN ({_valores_sql(TurnResult)})', name='result_valido'),
         UniqueConstraint('match_id', 'turn_number'),
+        Index('ix_match_turns_match_round', 'match_id', 'round_number'),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -76,6 +78,18 @@ class MatchTurn(Base):
     time_limit: Mapped[int | None]      # segundos disponíveis
     time_spent_ms: Mapped[int | None]   # tempo usado
     answer: Mapped[Any | None] = mapped_column(JSON)  # opção(ões) escolhida(s)
+    request_digest: Mapped[str | None] = mapped_column(String(64))
+    is_supreme: Mapped[bool | None]
 
     match: Mapped[Match] = relationship(back_populates='turns')
     team: Mapped[MatchTeam] = relationship(back_populates='turns')
+
+
+class MatchSnapshotAsset(Base):
+    """Um SVG por checksum em cada partida, independente da biblioteca de questões."""
+
+    __tablename__ = 'match_snapshot_assets'
+
+    match_id: Mapped[str] = mapped_column(String(36), ForeignKey('matches.id', ondelete='CASCADE'), primary_key=True)
+    checksum: Mapped[str] = mapped_column(String(64), primary_key=True)
+    content: Mapped[bytes] = mapped_column(LargeBinary)

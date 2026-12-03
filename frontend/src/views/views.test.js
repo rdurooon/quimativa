@@ -12,15 +12,16 @@ import QuickGameView from "./QuickGameView.vue";
 import PopupTemplate from "../components/PopupTemplate.vue";
 import { tocar, tocarAbertura, tocarClique } from "../services/audio";
 import { listarQuestoes, obterQuestao } from "../services/questoes";
-import { abandonarPartida, finalizarPartida, iniciarPartida } from "../services/partidas";
+import { abandonarPartida, finalizarPartida, iniciarPartida, registrarTurno } from "../services/partidas";
 import { aplicarResultado, minigameDoTurno, prepararCiclo } from "../services/partidaRapida";
 import { PADRAO } from "../services/configuracaoPartida";
 vi.mock("../services/audio", () => ({ tocarAbertura: vi.fn(), tocarClique: vi.fn(), tocar: vi.fn() }));
 
 vi.mock("../services/partidas", () => ({
-  iniciarPartida: vi.fn().mockResolvedValue({ id: "p1" }),
-  finalizarPartida: vi.fn().mockResolvedValue({}),
-  abandonarPartida: vi.fn().mockResolvedValue({}),
+  iniciarPartida: vi.fn(async ({ id }) => ({ id })),
+  registrarTurno: vi.fn(async (_id, turno) => ({ turn_number: turno.turn_number })),
+  finalizarPartida: vi.fn().mockResolvedValue({ status: "finished" }),
+  abandonarPartida: vi.fn().mockResolvedValue({ status: "abandoned" }),
   listarPartidas: vi.fn().mockResolvedValue({ items: [], total: 0 }),
 }));
 
@@ -184,8 +185,10 @@ describe("initial views", () => {
     expect(wrapper.findAll(".menu-opcao").map((botao) => botao.text())).toEqual([
       "Banco de questões", "Histórico de partidas", "Configurações",
     ]);
+    vi.mocked(tocarClique).mockClear();
     await wrapper.findAll(".menu-opcao")[1].trigger("click");
     expect(document.querySelector('[role="dialog"] h1')?.textContent).toBe("Histórico de partidas");
+    expect(tocarClique).toHaveBeenCalledTimes(1);
     expect(router.currentRoute.value.path).toBe("/menu");
     wrapper.unmount();
   });
@@ -536,6 +539,7 @@ describe("initial views", () => {
   it.each([[5, false], [10, true], [15, true]])("opens the supreme question after %i correct answers (success: %s)", async (limite, acertou) => {
     vi.useFakeTimers();
     const aleatorio = vi.spyOn(Math, "random").mockReturnValue(0);
+    registrarTurno.mockClear();
     const router = createTestRouter();
     await router.push({
       path: "/game/teams",
@@ -552,7 +556,7 @@ describe("initial views", () => {
       return tela.getComponent(MatchQuestion);
     };
     const responder = async (questao, correta) => {
-      questao.vm.$emit("resultado", correta);
+      questao.vm.$emit("resultado", correta, { result: correta ? "correct" : "wrong" });
       questao.vm.$emit("avancar");
       await flushPromises();
     };
@@ -573,7 +577,8 @@ describe("initial views", () => {
         expect(questao.props()).toMatchObject({ equipeAtiva: "A", suprema: false });
         expect(questao.props("tempo")).toBe(Math.max(10, 20 - 2 * acertos));
         ultimaQuestao = questao.props("questao").id;
-        questao.vm.$emit("resultado", true);
+        questao.vm.$emit("resultado", true, { result: "correct" });
+        questao.vm.$emit("resultado", true, { result: "correct" }); // resultado duplicado do componente
         await flushPromises();
         expect(questao.props("anunciarDesafio")).toBe(acertos + 1 === limite);
         questao.vm.$emit("avancar");
@@ -593,11 +598,15 @@ describe("initial views", () => {
           teams: [{ name: "A", members_count: 1 }, { name: "B", members_count: 1 }],
         }));
         const [id, resumo] = finalizarPartida.mock.lastCall;
-        expect(id).toBe("p1");
-        expect(resumo.winner).toBe("A");
-        expect(resumo.teams[0]).toMatchObject({ name: "A", best_streak: limite + 1, lives: 3 });
-        expect(resumo.turns).toHaveLength(2 * limite);
-        expect(resumo.turns[0]).toMatchObject({ round: 1, team: "A", points: 100, time_limit: 20 });
+        expect(id).toBe(iniciarPartida.mock.lastCall[0].id);
+        expect(resumo).toEqual({ turn_count: 2 * limite, winner: "A" });
+        expect(registrarTurno).toHaveBeenCalledTimes(2 * limite);
+        expect(registrarTurno.mock.calls[0][1]).toMatchObject({
+          turn_number: 1, round: 1, team: "A", points: 100, time_limit: 20,
+        });
+        expect(registrarTurno.mock.lastCall[1]).toMatchObject({
+          is_supreme: true, points: 100 + 10 * (limite + 1), team: "A",
+        });
         abandonarPartida.mockClear();
         tela.unmount();
         expect(abandonarPartida).not.toHaveBeenCalled();
@@ -609,7 +618,8 @@ describe("initial views", () => {
         expect(questao.props("equipes")[0]).toMatchObject({ vidas: 2, sequencia: 0 });
         tela.unmount();
         await flushPromises();
-        expect(abandonarPartida).toHaveBeenLastCalledWith("p1", expect.objectContaining({ winner: null }));
+        expect(abandonarPartida).toHaveBeenLastCalledWith(iniciarPartida.mock.lastCall[0].id,
+          expect.objectContaining({ winner: null }));
       }
     } finally {
       tela.unmount();
@@ -768,7 +778,9 @@ describe("initial views", () => {
       );
       window.dispatchEvent(new KeyboardEvent("keydown", { key: "2" }));
       await opcoes[0].trigger("click");
-      expect(tela.emitted("resultado")).toEqual([[true, { result: "correct", answer: ["A", "B"], time_spent_ms: expect.any(Number) }]]);
+      expect(tela.emitted("resultado")).toEqual([[true, {
+        result: "correct", answer: ["A", "B"], option_order: ["B", "A"], time_spent_ms: expect.any(Number),
+      }]]);
       expect(cards.map(({ id }) => id)).toEqual(["A", "B"]);
       expect(correctOrder).toEqual(["A", "B"]);
     } finally {

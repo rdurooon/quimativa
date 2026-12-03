@@ -11,9 +11,10 @@ import MatchSetupHeader from '../components/MatchSetupHeader.vue';
 import TeamRoster from '../components/TeamRoster.vue';
 import { tocarClique } from '../services/audio';
 import { PADRAO } from '../services/configuracaoPartida';
-import { abandonarPartida, finalizarPartida, iniciarPartida } from '../services/partidas';
+import { criarHistorico } from '../services/historicoPartida';
 import { GAME_TRANSITION, initializeTransition } from '../services/transition';
 import { aplicarResultado, avancarOrdem, desbloqueouDesafio, minigameDoTurno, prepararCiclo, sortearQuestao, tempoDoTurno } from '../services/partidaRapida';
+import { opcoesDaQuestao } from '../utils/questao';
 
 const props = defineProps({ configurada: Boolean });
 const router = useRouter();
@@ -42,7 +43,7 @@ let esperaMinigame;
 
 onBeforeUnmount(() => {
   window.clearTimeout(esperaMinigame);
-  void gravarHistorico(abandonarPartida);
+  void partida.value?.historico.encerrar();
 });
 
 onMounted(() => {
@@ -111,41 +112,15 @@ function removerEquipe(letra) {
   aviso.value = alunos.length ? `${mensagem} Alunos redistribuídos.` : mensagem;
 }
 
-// O histórico nunca trava o jogo: falhas só vão para o console.
-async function iniciarHistorico(jogo) {
-  try {
-    return await iniciarPartida({
-      mode: props.configurada ? 'configured' : 'quick',
-      settings: { ...jogo.configuracao },
-      teams: jogo.ordem.map((letra) => ({
-        name: letra,
-        members_count: jogo.equipes.find((equipe) => equipe.letra === letra).alunos.length,
-      })),
-    });
-  } catch (erro) {
-    console.error('Não foi possível registrar a partida no histórico.', erro);
-    return null;
-  }
-}
-
-async function gravarHistorico(gravar) {
-  const jogo = partida.value;
-  if (!jogo || jogo.historicoGravado) return;
-  jogo.historicoGravado = true;
-  const resumo = {
-    teams: jogo.equipes.map(({ letra, pontos, vidas, melhorSequencia }) => ({
-      name: letra, points: pontos, lives: vidas, best_streak: melhorSequencia,
-    })),
-    turns: jogo.turnos,
-    winner: jogo.vencedora ?? null,
-  };
-  const registro = await jogo.historico;
-  if (!registro) return;
-  try {
-    await gravar(registro.id, resumo);
-  } catch (erro) {
-    console.error('Não foi possível salvar a partida no histórico.', erro);
-  }
+function copiarQuestao({ statement, explanation, difficulty, source_type, package: pacote, payload, assets }) {
+  // A bridge devolve JSON. A cópia fica isolada da questão que o minijogo recebe.
+  const usados = new Set([payload?.molecule_asset_id, ...opcoesDaQuestao(payload ?? {}).map((opcao) => opcao.asset_id)]);
+  return JSON.parse(JSON.stringify({
+    statement, explanation, difficulty, source_type, package: pacote, payload,
+    assets: Object.fromEntries(Object.entries(assets ?? {})
+      .filter(([id]) => usados.has(id))
+      .map(([id, { name, data_uri }]) => [id, { name, data_uri }])),
+  }));
 }
 
 function comecarPartida() {
@@ -156,20 +131,28 @@ function comecarPartida() {
   const primeira = Math.floor(Math.random() * equipes.value.length);
   const inscritas = equipes.value.map(({ letra }) => letra);
   const ordem = [...inscritas.slice(primeira), ...inscritas.slice(0, primeira)];
+  const historico = criarHistorico({
+    mode: props.configurada ? 'configured' : 'quick',
+    settings: { ...configuracao },
+    teams: ordem.map((letra) => ({
+      name: letra,
+      members_count: equipes.value.find((equipe) => equipe.letra === letra).alunos.length,
+    })),
+  });
   partida.value = {
     etapa: 'equipe',
     configuracao: Object.freeze({ ...configuracao }),
     equipes: equipes.value.map((equipe) => ({
-      ...equipe, pontos: 0, sequencia: 0, melhorSequencia: 0, vidas: configuracao.vidas, anteriores: [], saldoPorNivel: {},
+      ...equipe, pontos: 0, sequencia: 0, vidas: configuracao.vidas, anteriores: [], saldoPorNivel: {},
     })),
     ordem,
     pendentes: ordem.slice(1),
     ciclo: prepararCiclo(null, inscritas.length),
     rodada: 0,
     indice: 0,
-    turnos: [],
+    historico,
   };
-  partida.value.historico = iniciarHistorico(partida.value);
+  void historico.tentar();
 }
 
 function selecionarMinigame() {
@@ -197,6 +180,8 @@ async function carregarQuestao(desafio = false) {
     if (partida.value !== jogo) return;
     jogo.tempo = tempoDoTurno(jogo.configuracao, equipe.sequencia);
     jogo.questao = questao;
+    jogo.questaoHistorico = copiarQuestao(questao);
+    jogo.turnoRespondido = false;
     jogo.questaoSuprema = desafio;
     jogo.anunciarDesafio = false;
     jogo.etapa = 'questao';
@@ -211,16 +196,19 @@ async function carregarQuestao(desafio = false) {
 
 function registrarResultado(acertou, detalhes) {
   const jogo = partida.value;
+  if (jogo.turnoRespondido) return;
+  jogo.turnoRespondido = true;
   const equipe = jogo.equipes.find(({ letra }) => letra === equipeDaVez.value);
   if (!equipe.anteriores.includes(jogo.questao.id)) equipe.anteriores.push(jogo.questao.id);
   const pontosAntes = equipe.pontos;
   aplicarResultado(equipe, acertou);
-  equipe.melhorSequencia = Math.max(equipe.melhorSequencia, equipe.sequencia);
-  jogo.turnos.push({
+  void jogo.historico.registrar({
     round: jogo.rodada + 1,
     team: equipe.letra,
     minigame_type: jogo.minigame,
     question_id: jogo.questao.id,
+    question: jogo.questaoHistorico,
+    is_supreme: jogo.questaoSuprema,
     points: equipe.pontos - pontosAntes,
     time_limit: jogo.tempo,
     ...detalhes,
@@ -230,7 +218,7 @@ function registrarResultado(acertou, detalhes) {
 }
 
 function mostrarResultado() {
-  void gravarHistorico(finalizarPartida);
+  void partida.value.historico.encerrar({ finalizar: true, winner: partida.value.vencedora ?? null });
   partida.value.etapa = 'resultado';
 }
 
@@ -250,7 +238,7 @@ function avancarTurno() {
 
 function voltarParaInscricao() {
   void tocarClique();
-  void gravarHistorico(abandonarPartida);
+  void partida.value?.historico.encerrar();
   partida.value = null;
 }
 </script>

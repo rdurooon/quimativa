@@ -24,6 +24,7 @@ class MatchTeam(Base):
     points: Mapped[int] = mapped_column(default=0)
     lives: Mapped[int | None]
     best_streak: Mapped[int] = mapped_column(default=0)
+    current_streak: Mapped[int | None]
     placement: Mapped[int | None]                   # colocação final (só partidas finalizadas)
 
     match: Mapped[Match] = relationship(back_populates='teams')

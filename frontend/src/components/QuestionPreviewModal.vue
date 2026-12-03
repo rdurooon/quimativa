@@ -16,7 +16,7 @@ const props = defineProps({
 defineEmits(["close"]);
 
 const payload = computed(() => props.questao?.payload ?? {});
-const imagem = (id) => props.questao.assets?.[id]?.data_uri;
+const imagem = (id) => props.questao?.assets?.[id]?.data_uri;
 const estrutura = computed(() =>
   destacarRegiao(
     imagem(payload.value.molecule_asset_id),
@@ -25,14 +25,14 @@ const estrutura = computed(() =>
 );
 const dificuldade = computed(
   () =>
-    props.questao.difficulty_name ??
-    DIFICULDADES.find(({ value }) => value === props.questao.difficulty)?.name,
+    props.questao?.difficulty_name ??
+    DIFICULDADES.find(({ value }) => value === props.questao?.difficulty)?.name,
 );
 
 const opcoes = computed(() => {
   const gabarito = gabaritoDaQuestao(payload.value);
   const ordenacao = Boolean(payload.value.correct_order);
-  return opcoesDaQuestao(payload.value).map((opcao) => {
+  return opcoesDaQuestao(payload.value, props.questao?.option_order).map((opcao) => {
     const certa = gabarito.indexOf(opcao.id);
     const escolhida = props.resposta?.indexOf(opcao.id) ?? -1;
     return {

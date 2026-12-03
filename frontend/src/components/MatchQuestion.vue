@@ -90,6 +90,7 @@ function finalizar(tipo) {
   emit('resultado', tipo === 'acerto', {
     result: resultadosHistorico[tipo],
     answer: [...marcadas.value],
+    option_order: opcoes.map(({ id }) => id),
     time_spent_ms: Math.round(Math.min(props.tempo * 1000, performance.now() - limite + props.tempo * 1000)),
   });
   espera = window.setTimeout(() => {
