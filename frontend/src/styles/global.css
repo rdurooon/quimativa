@@ -41,7 +41,7 @@ body {
   background: var(--cor-fundo);
 }
 
-.btn {
+:where(.btn) {
   padding: 12px 24px;
   font-family: inherit;
   font-size: 1rem;
@@ -56,9 +56,20 @@ body {
     transform var(--duracao-interacao) var(--easing-suave);
 }
 
-.btn:hover { background: var(--cor-principal-escura); }
+:where(.btn:hover) { background: var(--cor-principal-escura); }
 
 :focus-visible {
   outline: 3px solid var(--cor-ambar);
   outline-offset: 4px;
+}
+
+:root[data-contraste="alto"] :focus-visible {
+  outline: 3px solid #0034a0;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+:root[data-contraste="alto"] img[src*="quimativa-logo"] {
+  filter: grayscale(1) contrast(1.45);
+  opacity: .78;
 }

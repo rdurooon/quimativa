@@ -205,7 +205,7 @@ ul {
 
 .pacote-ver:hover,
 .pacote-ver:focus-visible {
-  background: rgba(0, 142, 21, 0.08);
+  background: color-mix(in srgb, var(--cor-principal) 8%, transparent);
 }
 
 .pacote-remover:hover,

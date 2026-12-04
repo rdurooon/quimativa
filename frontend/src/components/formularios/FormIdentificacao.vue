@@ -246,7 +246,7 @@ watch(
 }
 
 .form-correta:focus-within {
-  box-shadow: 0 0 0 3px rgba(0, 142, 21, 0.25);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-principal) 25%, transparent);
 }
 
 .form-alternativa-correta {
@@ -256,7 +256,7 @@ watch(
 .form-alternativa-correta .form-correta {
   border-color: var(--cor-principal);
   color: var(--cor-principal);
-  background: rgba(0, 142, 21, 0.08);
+  background: color-mix(in srgb, var(--cor-principal) 8%, transparent);
 }
 
 .form-campo-invalido {

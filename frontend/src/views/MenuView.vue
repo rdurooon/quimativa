@@ -3,12 +3,15 @@ import { nextTick, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { History, Maximize, Minimize, SlidersHorizontal, Zap } from "@lucide/vue";
 import { callDesktop } from "../services/desktop";
+import { aguardarSalvamentoPreferencias } from "../services/preferencias";
 import { tocarClique } from "../services/audio";
 import { alternarTelaCheia, alterandoTelaCheia, erroTelaCheia, telaCheia } from "../services/fullscreen";
 import { GAME_TRANSITION, initializeTransition } from "../services/transition";
 import PopupTemplate from "../components/PopupTemplate.vue";
 import MatchHistoryPopup from "../components/MatchHistoryPopup.vue";
 import QuestionBankPopup from "../components/QuestionBankPopup.vue";
+import SettingsPopup from "../components/SettingsPopup.vue";
+import MenuTutorial from "../components/MenuTutorial.vue";
 import "../../css/menu.css";
 
 const router = useRouter();
@@ -17,8 +20,56 @@ const logoUrl = new URL("../../assets/quimativa-logo.png", import.meta.url)
 let transition;
 let navegando = false;
 const popupAtivo = ref("");
+const erroNavegacao = ref("");
+const etapaTutorial = ref("");
+const menu = ref(null);
+const botaoTutorial = ref(null);
+let rolagemAntesDoTutorial = 0;
+let finalizandoTutorial = false;
+const itensTutorial = {
+  questions: { titulo: "Banco de questões", descricao: "Consulte e crie questões de química orgânica." },
+  history: { titulo: "Histórico de partidas", descricao: "Reveja placares e respostas de partidas anteriores." },
+  settings: { titulo: "Configurações", descricao: "Ajuste áudio, exibição e acessibilidade." },
+  quick: { titulo: "Iniciar partida rápida", descricao: "Inscreva as equipes e use as regras padrão." },
+  game: { titulo: "Configurar partida", descricao: "Defina dificuldade, tempo e vidas." },
+};
 
-function confirmarSaida() {
+function abrirTutorial() {
+  void tocarClique();
+  rolagemAntesDoTutorial = menu.value.scrollTop;
+  etapaTutorial.value = "introducao";
+}
+
+async function avancarTutorial() {
+  if (finalizandoTutorial || !etapaTutorial.value) return;
+  void tocarClique();
+  if (etapaTutorial.value === "introducao") {
+    etapaTutorial.value = "menu";
+    return;
+  }
+  finalizandoTutorial = true;
+  try {
+    await transition?.cover();
+  } finally {
+    await fecharTutorial();
+    await transition?.reveal();
+    finalizandoTutorial = false;
+  }
+}
+
+function cancelarTutorial() {
+  if (!finalizandoTutorial) void fecharTutorial();
+}
+
+async function fecharTutorial() {
+  etapaTutorial.value = "";
+  await nextTick();
+  if (menu.value) menu.value.scrollTop = rolagemAntesDoTutorial;
+  botaoTutorial.value?.focus({ preventScroll: true });
+}
+
+async function confirmarSaida() {
+  await aguardarSalvamentoPreferencias();
   callDesktop("sair").catch(() => window.close());
 }
 
@@ -30,11 +81,19 @@ function pedirSaida() {
 async function navigate(path) {
   if (navegando) return;
   navegando = true;
+  erroNavegacao.value = "";
   void tocarClique();
-  await transition?.cover();
-  await router.push(path);
-  await nextTick();
-  transition?.reveal();
+  try {
+    await transition?.cover();
+    await router.push(path);
+    await nextTick();
+  } catch (erro) {
+    console.error(erro);
+    erroNavegacao.value = "Não foi possível abrir a partida. Tente novamente.";
+  } finally {
+    await transition?.reveal();
+    navegando = false;
+  }
 }
 
 function abrirPopup(nome) {
@@ -52,8 +111,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="menu">
-    <header class="menu-cabecalho">
+  <main ref="menu" class="menu" :class="{ 'menu-tutorial-aberto': etapaTutorial, 'menu-em-tutorial': etapaTutorial === 'menu' }">
+    <header class="menu-cabecalho" :inert="etapaTutorial ? true : null">
       <div class="menu-marca">
         <img :src="logoUrl" alt="" />
         <span>QUIMATIVA</span>
@@ -73,8 +132,9 @@ onMounted(() => {
       </div>
     </header>
     <p v-if="erroTelaCheia" class="menu-erro-janela" role="alert">{{ erroTelaCheia }}</p>
+    <p v-if="erroNavegacao" class="menu-erro-janela" role="alert">{{ erroNavegacao }}</p>
 
-    <div class="menu-conteudo">
+    <div class="menu-conteudo" :inert="etapaTutorial ? true : null">
       <aside class="menu-lateral" aria-label="Opções do menu">
         <div class="menu-opcoes">
           <button
@@ -88,11 +148,19 @@ onMounted(() => {
                 d="M9 10v14c0 3 7 6 15 6s15-3 15-6V10M9 24v14c0 3 7 6 15 6s15-3 15-6V24"
               />
             </svg>
-            <span>Banco de questões</span>
+            <span class="menu-rotulo">{{ itensTutorial.questions.titulo }}</span>
+            <span v-if="etapaTutorial === 'menu'" class="menu-tutorial-texto">
+              <strong>{{ itensTutorial.questions.titulo }}</strong>
+              <small class="menu-tutorial-descricao">{{ itensTutorial.questions.descricao }}</small>
+            </span>
           </button>
           <button class="menu-opcao" type="button" @click="abrirPopup('history')">
             <History aria-hidden="true" />
-            <span>Histórico de partidas</span>
+            <span class="menu-rotulo">{{ itensTutorial.history.titulo }}</span>
+            <span v-if="etapaTutorial === 'menu'" class="menu-tutorial-texto">
+              <strong>{{ itensTutorial.history.titulo }}</strong>
+              <small class="menu-tutorial-descricao">{{ itensTutorial.history.descricao }}</small>
+            </span>
           </button>
           <button
             class="menu-opcao"
@@ -105,10 +173,14 @@ onMounted(() => {
               />
               <circle cx="24" cy="26" r="7" />
             </svg>
-            <span>Configurações</span>
+            <span class="menu-rotulo">{{ itensTutorial.settings.titulo }}</span>
+            <span v-if="etapaTutorial === 'menu'" class="menu-tutorial-texto">
+              <strong>{{ itensTutorial.settings.titulo }}</strong>
+              <small class="menu-tutorial-descricao">{{ itensTutorial.settings.descricao }}</small>
+            </span>
           </button>
         </div>
-        <button class="menu-tutorial" type="button">
+        <button ref="botaoTutorial" class="menu-tutorial" type="button" @click="abrirTutorial">
           <svg viewBox="0 0 48 48" aria-hidden="true">
             <path d="m8 11 11-5 10 5 11-5v31l-11 5-10-5-11 5Z" />
             <path d="M19 6v31M29 11v31M13 28l5-5 4 3 7-9 5 4" />
@@ -125,8 +197,11 @@ onMounted(() => {
           @click="navigate('/game/quick')"
         >
           <span class="cartao-icone"><Zap aria-hidden="true" /></span>
-          <span class="cartao-titulo">Iniciar partida rápida</span>
-          <span class="cartao-descricao">Jogue com as regras padrão.</span>
+          <span class="cartao-titulo">{{ itensTutorial.quick.titulo }}</span>
+          <span class="cartao-descricao">
+            <span class="cartao-resumo">Jogue com as regras padrão.</span>
+            <span v-if="etapaTutorial === 'menu'" class="cartao-tutorial-texto">{{ itensTutorial.quick.descricao }}</span>
+          </span>
         </button>
         <button
           class="cartao-partida partida-configurada"
@@ -134,11 +209,23 @@ onMounted(() => {
           @click="navigate('/game')"
         >
           <span class="cartao-icone"><SlidersHorizontal aria-hidden="true" /></span>
-          <span class="cartao-titulo">Configurar partida</span>
-          <span class="cartao-descricao">Personalize as regras antes de jogar.</span>
+          <span class="cartao-titulo">{{ itensTutorial.game.titulo }}</span>
+          <span class="cartao-descricao">
+            <span class="cartao-resumo">Personalize as regras antes de jogar.</span>
+            <span v-if="etapaTutorial === 'menu'" class="cartao-tutorial-texto">{{ itensTutorial.game.descricao }}</span>
+          </span>
         </button>
       </section>
     </div>
+
+    <MenuTutorial
+      :etapa="etapaTutorial"
+      :logo="logoUrl"
+      :itens="itensTutorial"
+      @avancar="avancarTutorial"
+      @fechar="cancelarTutorial"
+      @rolar="menu.scrollTop += $event"
+    />
 
     <QuestionBankPopup
       :open="popupAtivo === 'questions'"
@@ -148,10 +235,8 @@ onMounted(() => {
       :open="popupAtivo === 'history'"
       @close="fecharPopup"
     />
-    <PopupTemplate
+    <SettingsPopup
       :open="popupAtivo === 'settings'"
-      title="Configurações"
-      description="Estrutura reservada para uma próxima etapa."
       @close="fecharPopup"
     />
     <PopupTemplate

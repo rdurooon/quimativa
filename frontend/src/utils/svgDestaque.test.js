@@ -23,4 +23,8 @@ describe("destacarRegiao", () => {
   it("sem região devolve a imagem original", () => {
     expect(destacarRegiao(dataUri, "")).toBe(dataUri);
   });
+
+  it("aplica o azul do tema de alto contraste ao destaque", () => {
+    expect(conteudo(destacarRegiao(dataUri, "grupo-oh", true))).toContain("stroke: #0049a7");
+  });
 });

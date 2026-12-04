@@ -1,4 +1,5 @@
 <script setup>
+import { aguardarSalvamentoPreferencias, reduzirMovimento } from '../services/preferencias';
 import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import AnimatedLogo from '../components/AnimatedLogo.vue';
@@ -45,8 +46,17 @@ async function iniciar() {
   transition.reveal();
 }
 
-function confirmarSaida() {
+async function confirmarSaida() {
+  await aguardarSalvamentoPreferencias();
   callDesktop('sair').catch(() => window.close());
+}
+
+function iniciarPorTeclado(evento) {
+  if (evento.defaultPrevented || evento.repeat || evento.altKey || evento.ctrlKey || evento.metaKey) return;
+  if (popupSaidaAberto.value || iniciando || !['Enter', ' '].includes(evento.key)) return;
+  if (evento.target instanceof Element && evento.target.closest('button, a, input, select, textarea, [contenteditable]')) return;
+  evento.preventDefault();
+  void iniciar();
 }
 
 function pedirSaida() {
@@ -60,14 +70,15 @@ const sonsAbertura = new Map([
 ]);
 
 function sonorizarLogo(evento) {
-  if (parada.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (parada.value || reduzirMovimento()) return;
   const efeito = sonsAbertura.get(evento.animationName);
   if (efeito) tocarAbertura(efeito);
 }
 
 onMounted(async () => {
   transition = initializeTransition();
-  parada.value = getIntroDisplayed();
+  window.addEventListener('keydown', iniciarPorTeclado);
+  parada.value = getIntroDisplayed() || reduzirMovimento();
   await nextTick();
   logoMark = document.querySelector('.m2');
   if (parada.value) {
@@ -79,6 +90,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
+  window.removeEventListener('keydown', iniciarPorTeclado);
   logoMark?.removeEventListener('animationend', revelar);
   window.clearTimeout(revealTimer);
 });
@@ -86,13 +98,13 @@ onUnmounted(() => {
 
 <template>
   <main class="home" :class="{ revelado, parada }">
-    <button class="btn btn-fechar revela" type="button" aria-label="Fechar" @click="pedirSaida">Fechar</button>
+    <button class="btn btn-fechar revela" type="button" aria-label="Fechar" :tabindex="revelado ? 0 : -1" @click="pedirSaida">Fechar</button>
     <section class="home-centro">
       <div class="home-logo" @animationstart="sonorizarLogo"><AnimatedLogo /></div>
       <svg class="home-logotipo revela r1" viewBox="0 0 405 65" role="img" aria-label="Quimativa">
         <text x="0" y="62" font-size="88" font-weight="800" textLength="405" lengthAdjust="spacingAndGlyphs">QUIMATIVA</text>
       </svg>
-      <button class="btn btn-iniciar revela r2" type="button" @click="iniciar">INICIAR</button>
+      <button class="btn btn-iniciar revela r2" type="button" :tabindex="revelado ? 0 : -1" @click="iniciar()">INICIAR</button>
     </section>
     <p class="home-equipe revela r3">Equipe Quimativa</p>
   </main>

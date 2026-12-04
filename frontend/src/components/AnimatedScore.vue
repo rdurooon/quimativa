@@ -1,4 +1,5 @@
 <script setup>
+import { reduzirMovimento } from '../services/preferencias';
 import { onBeforeUnmount, ref, watch } from 'vue';
 
 const props = defineProps({
@@ -9,7 +10,7 @@ let quadro;
 
 watch(() => props.valor, (destino, anterior) => {
   window.cancelAnimationFrame(quadro);
-  if (destino <= anterior || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (destino <= anterior || reduzirMovimento()) {
     exibido.value = destino;
     return;
   }
@@ -42,7 +43,5 @@ onBeforeUnmount(() => window.cancelAnimationFrame(quadro));
   from { opacity: .45; transform: translateY(.75em); }
   to { opacity: 1; transform: translateY(0); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .contador-deslizando { animation: none; }
-}
+:root[data-movimento="reduzido"] .contador-deslizando { animation: none; }
 </style>

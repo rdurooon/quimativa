@@ -92,7 +92,5 @@ defineProps({
   box-shadow: inset 0 0 0 2px var(--cor-superficie), inset 0 0 0 4px var(--cor-principal-escura);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .opcao { transition: none; }
-}
+:root[data-movimento="reduzido"] .opcao { transition: none; }
 </style>

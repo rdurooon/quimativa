@@ -9,6 +9,17 @@
   </head>
   <body>
     <div id="app"></div>
+    <div id="estado-inicial" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#f3f6f4;color:#103c20;font:1rem system-ui">
+      <p role="status">Carregando Quimativa…</p>
+      <div id="inicio-falhou" hidden>
+        <p>O aplicativo não concluiu a inicialização.</p>
+        <button type="button" id="recarregar-app">Tentar novamente</button>
+      </div>
+    </div>
+    <script>
+      document.getElementById('recarregar-app').addEventListener('click', () => location.reload());
+      setTimeout(() => document.getElementById('inicio-falhou')?.removeAttribute('hidden'), 9000);
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

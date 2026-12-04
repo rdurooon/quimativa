@@ -1,6 +1,6 @@
 /* ==========================================================
    Tela inicial (home.html)
-   Usa as variáveis e o botão .btn de css/global.css
+   Usa as variáveis do tema e a base compartilhada dos botões.
    ========================================================== */
 
 .home {
@@ -63,7 +63,7 @@
   height: clamp(58px, 8.8cqh, 76px);
   padding: 0;
   border-radius: 3cqh;
-  font-size: clamp(2rem, 5cqh, 3rem);
+  font-size: calc(clamp(2rem, 5cqh, 3rem) * var(--escala-legibilidade, 1));
   font-weight: 700;
   line-height: 1;
 }
@@ -82,7 +82,7 @@
   border-radius: 999px;
   background: var(--cor-fundo);
   color: var(--cor-principal);
-  font-size: clamp(1.05rem, 2.6cqh, 1.45rem);
+  font-size: calc(clamp(1.05rem, 2.6cqh, 1.45rem) * var(--escala-legibilidade, 1));
   font-weight: 700;
   transition: background var(--duracao-interacao) var(--easing-suave),
     color var(--duracao-interacao) var(--easing-suave),
@@ -100,7 +100,7 @@
   left: 1cqw;
   bottom: 1.6cqh;
   color: var(--cor-principal);
-  font-size: clamp(1rem, 2.6cqh, 1.25rem);
+  font-size: calc(clamp(1rem, 2.6cqh, 1.25rem) * var(--escala-legibilidade, 1));
   font-weight: 600;
 }
 
@@ -207,8 +207,8 @@
 .m2 { animation-delay: 2.4s; }
 @keyframes marca { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .cena * { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
-  .revela { transition-duration: 0.01ms;   animation-duration: 0.01ms !important;
-  animation-delay: 0s !important; }
+:root[data-movimento="reduzido"] .cena * { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+
+:root[data-movimento="reduzido"] .revela { transition-duration: 0.01ms;   animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
 }

@@ -88,19 +88,17 @@
   to { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .transicao-camada {
-    animation: none !important;
-  }
-
-  .transicao-entrada .transicao-camada,
-  .transicao-coberta .transicao-camada {
-    transform: translateY(0);
-  }
-
-  .transicao-revelando .transicao-camada {
-    transform: translateY(128%);
-  }
-
-  .transicao-quimica { animation: none; }
+:root[data-movimento="reduzido"] .transicao-camada {
+  animation: none !important;
 }
+
+:root[data-movimento="reduzido"] .transicao-entrada .transicao-camada,
+:root[data-movimento="reduzido"] .transicao-coberta .transicao-camada {
+  transform: translateY(0);
+}
+
+:root[data-movimento="reduzido"] .transicao-revelando .transicao-camada {
+  transform: translateY(128%);
+}
+
+:root[data-movimento="reduzido"] .transicao-quimica { animation: none; }

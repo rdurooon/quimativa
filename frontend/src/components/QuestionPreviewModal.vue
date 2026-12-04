@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import PopupTemplate from "./PopupTemplate.vue";
 import { DIFICULDADES } from "../services/configuracaoPartida";
+import { preferencias } from "../services/preferencias";
 import { destacarRegiao } from "../utils/svgDestaque";
 import { gabaritoDaQuestao, opcoesDaQuestao } from "../utils/questao";
 
@@ -21,6 +22,7 @@ const estrutura = computed(() =>
   destacarRegiao(
     imagem(payload.value.molecule_asset_id),
     payload.value.highlight?.region_id,
+    preferencias.altoContraste,
   ),
 );
 const dificuldade = computed(
@@ -65,6 +67,7 @@ const opcoes = computed(() => {
       <img
         v-if="estrutura"
         class="previa-molecula"
+        :class="{ 'previa-molecula-destacada': payload.highlight?.region_id }"
         :src="estrutura"
         alt="Estrutura molecular da questão"
       />
@@ -205,5 +208,10 @@ const opcoes = computed(() => {
 
 .previa-justificativa h3 {
   color: var(--cor-principal);
+}
+
+:root[data-contraste="alto"] .previa-molecula:not(.previa-molecula-destacada),
+:root[data-contraste="alto"] .previa-opcao img {
+  filter: grayscale(1) contrast(1.55);
 }
 </style>

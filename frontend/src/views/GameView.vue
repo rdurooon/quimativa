@@ -17,11 +17,12 @@ const predefinicao = ref(rascunho?.predefinicao ?? 'padrao');
 const tempoPersonalizado = ref(rascunho?.tempoPersonalizado ?? false);
 const acertosPersonalizados = ref(rascunho?.acertosPersonalizados ?? false);
 const navegando = ref(false);
+const erroNavegacao = ref('');
 let transicao;
 
 const predefinicoes = [
   { value: 'padrao', name: 'Padrão', cor: 'var(--cor-azul-petroleo)' },
-  { value: 'iniciante', name: 'Iniciante', cor: '#a8e3ae', corTexto: 'var(--cor-texto)' },
+  { value: 'iniciante', name: 'Iniciante', cor: 'var(--cor-liquido-claro)', corTexto: 'var(--cor-texto)' },
   { value: 'desafiador', name: 'Desafiador', cor: 'var(--cor-vermelho-escuro)' },
   { value: PERSONALIZADO, name: 'Personalizado', cor: 'var(--cor-principal)' },
 ];
@@ -116,23 +117,31 @@ function atualizarDegrade(evento) {
 async function navegar(path) {
   if (navegando.value) return;
   navegando.value = true;
+  erroNavegacao.value = '';
   void tocarClique();
-  await transicao?.cover();
-  const destino = { path };
-  if (path === '/game/teams') {
-    destino.state = {
-      configuracaoPartida: {
-        configuracao: { ...configuracao.value },
-        predefinicao: predefinicao.value,
-        tempoPersonalizado: tempoPersonalizado.value,
-        acertosPersonalizados: acertosPersonalizados.value,
-      },
-    };
-    await router.replace({ path: '/game', state: destino.state, force: true });
+  try {
+    await transicao?.cover();
+    const destino = { path };
+    if (path === '/game/teams') {
+      destino.state = {
+        configuracaoPartida: {
+          configuracao: { ...configuracao.value },
+          predefinicao: predefinicao.value,
+          tempoPersonalizado: tempoPersonalizado.value,
+          acertosPersonalizados: acertosPersonalizados.value,
+        },
+      };
+      await router.replace({ path: '/game', state: destino.state, force: true });
+    }
+    await router.push(destino);
+    await nextTick();
+  } catch (erro) {
+    console.error(erro);
+    erroNavegacao.value = 'Não foi possível avançar. Tente novamente.';
+  } finally {
+    await transicao?.reveal();
+    navegando.value = false;
   }
-  await router.push(destino);
-  await nextTick();
-  transicao?.reveal();
 }
 
 const selecionarTempo = (valor) => selecionarValor('tempo', tempoPersonalizado, valor);
@@ -175,6 +184,7 @@ const selecionarAcertos = (valor) => selecionarValor('acertosDesafio', acertosPe
     </div>
 
     <footer>
+      <p v-if="erroNavegacao" class="configuracao-erro" role="alert">{{ erroNavegacao }}</p>
       <button class="btn" type="button" :disabled="navegando" @click="navegar('/game/teams')">Prosseguir</button>
     </footer>
   </main>
@@ -226,6 +236,7 @@ const selecionarAcertos = (valor) => selecionarValor('acertosDesafio', acertosPe
 }
 .configuracoes :deep(.equipe-vidas) { color: inherit; }
 footer { text-align: center; }
+.configuracao-erro { color: var(--cor-vermelho-escuro); margin-bottom: 8px; }
 footer .btn {
   width: min(100%, 460px);
   border-radius: 18px;

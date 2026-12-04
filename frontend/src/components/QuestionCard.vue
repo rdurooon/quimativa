@@ -194,7 +194,7 @@ const podeRemover = computed(() => props.questao.permissions?.delete === true);
 .questao-visualizar:focus-visible,
 .questao-editar:hover,
 .questao-editar:focus-visible {
-  background: rgba(0, 142, 21, 0.08);
+  background: color-mix(in srgb, var(--cor-principal) 8%, transparent);
 }
 
 .questao-visualizar svg,

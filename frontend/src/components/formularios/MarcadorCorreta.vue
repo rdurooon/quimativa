@@ -48,7 +48,7 @@ defineEmits(["alternar"]);
 
 .marcador:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 142, 21, 0.3);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-principal) 30%, transparent);
 }
 
 .marcador-ativo {

@@ -124,7 +124,7 @@ watch(
 
 .pacote-form-campo:focus {
   outline: none;
-  box-shadow: 0 0 0 4px rgba(0, 142, 21, 0.16);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-principal) 16%, transparent);
 }
 
 .pacote-form-campo-erro {

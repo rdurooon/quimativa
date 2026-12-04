@@ -7,6 +7,7 @@ import MatchFit from './MatchFit.vue';
 import { embaralhar } from '../services/partidaRapida';
 import { tocar } from '../services/audio';
 import { callDesktop } from '../services/desktop';
+import { preferencias, reduzirMovimento } from '../services/preferencias';
 import { gabaritoDaQuestao, opcoesDaQuestao } from '../utils/questao';
 import { destacarRegiao } from '../utils/svgDestaque';
 
@@ -34,7 +35,8 @@ const textoDesafio = ref(false);
 const cursor = ref(null);
 const areaDica = ref(null);
 const dica = ref(null);
-const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const movimentoReduzido = reduzirMovimento();
+const justificativaManual = preferencias.justificativa === 'manual';
 const duracaoSanfona = movimentoReduzido ? 0 : 380;
 const duracaoTexto = movimentoReduzido ? 0 : 180;
 const duracaoQueda = movimentoReduzido ? 0 : 460;
@@ -57,7 +59,7 @@ const opcoes = embaralhar(opcoesDaQuestao(payload));
 const ordenacao = Boolean(payload.correct_order);
 const gabarito = gabaritoDaQuestao(payload);
 const imagem = (id) => props.questao.assets?.[id]?.data_uri;
-const estrutura = computed(() => destacarRegiao(imagem(payload.molecule_asset_id), payload.highlight?.region_id));
+const estrutura = computed(() => destacarRegiao(imagem(payload.molecule_asset_id), payload.highlight?.region_id, preferencias.altoContraste));
 
 async function registrarQuestaoNoTerminal() {
   if (!await callDesktop('partidas_diagnostico_terminal_ativo')) return;
@@ -97,6 +99,7 @@ function finalizar(tipo) {
     justificativa.value = true;
     espera = window.setTimeout(() => {
       justificativaAtiva.value = true;
+      if (justificativaManual) return;
       const fim = performance.now() + 10000;
       cronometro = window.setInterval(() => {
         justificativaSegundos.value = Math.max(0, Math.ceil((fim - performance.now()) / 1000));
@@ -287,7 +290,7 @@ onBeforeUnmount(() => {
 
     <MatchFit class="questao-desafio-area">
     <section class="questao-desafio" aria-label="Questão">
-      <img v-if="estrutura" class="questao-molecula" :src="estrutura" alt="Estrutura molecular da questão" />
+      <img v-if="estrutura" class="questao-molecula" :class="{ 'questao-molecula-destacada': payload.highlight?.region_id }" :src="estrutura" alt="Estrutura molecular da questão" />
       <h2>{{ questao.statement }}</h2>
       <div class="questao-alternativas" :class="{ 'questao-cartas': !estrutura }">
         <button
@@ -334,7 +337,16 @@ onBeforeUnmount(() => {
       <MatchFit class="justificativa-conteudo">
         <h2 id="turno-justificativa">Justificativa</h2>
         <p>{{ questao.explanation || 'Esta questão não tem justificativa cadastrada.' }}</p>
-        <div class="justificativa-relogio">
+        <button
+          v-if="justificativaManual"
+          class="justificativa-continuar"
+          type="button"
+          :disabled="!justificativaAtiva"
+          @click="encerrarJustificativa"
+        >
+          Clique na tela para continuar
+        </button>
+        <div v-else class="justificativa-relogio">
           <svg viewBox="0 0 80 80" aria-hidden="true">
             <circle class="justificativa-anel-base" cx="40" cy="40" r="35" />
             <circle
@@ -359,7 +371,7 @@ onBeforeUnmount(() => {
       <p v-if="textoDesafio">Se a equipe {{ equipeAtiva }} acertar a próxima questão, vence a partida.</p>
     </section>
     <Teleport to="body">
-      <div v-if="justificativaAtiva" ref="areaDica" class="justificativa-dica-area">
+      <div v-if="justificativaAtiva && !justificativaManual" ref="areaDica" class="justificativa-dica-area">
         <span ref="dica" class="justificativa-dica" role="tooltip">Clique para pular</span>
       </div>
     </Teleport>
@@ -380,9 +392,9 @@ onBeforeUnmount(() => {
 .questao-marca { position: absolute; top: 20px; left: 24px; width: 6cqw; max-width: 74px; opacity: .25; }
 .questao-filtro-svg { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 .questao-cabecalho { grid-column: 2; text-align: center; }
-.questao-cabecalho h1 { font-size: clamp(1.25rem, 2.55cqw, 2rem); }
-.questao-tempo { display: grid; text-align: right; color: var(--cor-principal-escura); font-size: 1.2rem; }
-.questao-barra { width: 100%; height: 18px; border: 2px solid #45574b; border-radius: 12px; overflow: hidden; background: white; }
+.questao-cabecalho h1 { font-size: calc(clamp(1.25rem, 2.55cqw, 2rem) * var(--escala-legibilidade)); }
+.questao-tempo { display: grid; text-align: right; color: var(--cor-principal-escura); font-size: calc(1.2rem * var(--escala-legibilidade)); }
+.questao-barra { width: 100%; height: 18px; border: 2px solid var(--cor-controle); border-radius: 12px; overflow: hidden; background: white; }
 .questao-preenchimento {
   height: 100%;
   background: var(--cor-principal);
@@ -392,21 +404,21 @@ onBeforeUnmount(() => {
 }
 .questao-tempo-correndo { animation: esvaziar-barra var(--tempo) linear both; }
 .questao-tempo-pausado { animation-play-state: paused; }
-.tempo-curto .questao-preenchimento { background: #dfad15; }
-.tempo-critico .questao-preenchimento { background: #ba2727; }
+.tempo-curto .questao-preenchimento { background: var(--cor-aviso); }
+.tempo-critico .questao-preenchimento { background: var(--cor-erro); }
 @keyframes esvaziar-barra {
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
 }
 .questao-placar-area { grid-column: 1; grid-row: 1 / -1; margin-top: clamp(38px, 7cqh, 64px); }
 .questao-placar { display: grid; gap: 14px; }
-.questao-placar h2 { font-size: clamp(1rem, 1.55cqw, 1.28rem); }
-.questao-turno { padding: 11px 14px; border-radius: 16px; background: #07551a; color: white; }
-.questao-equipe-ativa { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: clamp(1.2rem, 2.1cqw, 1.85rem); font-weight: 700; }
+.questao-placar h2 { font-size: calc(clamp(1rem, 1.55cqw, 1.28rem) * var(--escala-legibilidade)); }
+.questao-turno { padding: 11px 14px; border-radius: 16px; background: var(--cor-turno); color: white; }
+.questao-equipe-ativa { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: calc(clamp(1.2rem, 2.1cqw, 1.85rem) * var(--escala-legibilidade)); font-weight: 700; }
 .questao-equipe-ativa svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 .questao-pontuacao { display: grid; gap: 6px; }
 .questao-equipe { display: grid; gap: 3px; padding: 6px 10px; border: 1px solid var(--cor-linha); border-radius: 12px; background: var(--cor-superficie); }
-.questao-equipe-atual { border-color: var(--cor-principal); background: #e9f5eb; }
+.questao-equipe-atual { border-color: var(--cor-principal); background: var(--cor-estado-suave); }
 .questao-equipe-eliminada { border-color: #8a908d; background: #ebedec; color: #3c4340; }
 .questao-status-eliminada {
   border-radius: 999px;
@@ -417,35 +429,41 @@ onBeforeUnmount(() => {
 .questao-equipe-eliminada :deep(.equipe-vidas) { color: #59615d; }
 .questao-equipe-pontos,
 .questao-equipe-detalhes { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
-.questao-equipe-pontos b { font-size: clamp(1rem, 1.65cqw, 1.45rem); }
-.questao-equipe-pontos strong { font-size: clamp(1.35rem, 2.4cqw, 2rem); line-height: 1; }
-.questao-equipe-detalhes { min-height: 23px; font-size: clamp(.8rem, 1.2cqw, 1rem); font-weight: 700; }
+.questao-equipe-pontos b { font-size: calc(clamp(1rem, 1.65cqw, 1.45rem) * var(--escala-legibilidade)); }
+.questao-equipe-pontos strong { font-size: calc(clamp(1.35rem, 2.4cqw, 2rem) * var(--escala-legibilidade)); line-height: 1; }
+.questao-equipe-detalhes { min-height: 23px; font-size: calc(clamp(.8rem, 1.2cqw, 1rem) * var(--escala-legibilidade)); font-weight: 700; }
 .questao-desafio-area { grid-column: 2; grid-row: 2; }
 .questao-desafio { text-align: center; display: flex; align-items: center; flex-direction: column; gap: 12px; overflow-wrap: anywhere; }
-.questao-desafio h2 { font-size: clamp(1.15rem, 2.3cqw, 1.85rem); color: var(--cor-texto); }
+.questao-desafio h2 { font-size: calc(clamp(1.15rem, 2.3cqw, 1.85rem) * var(--escala-legibilidade)); color: var(--cor-texto); }
 .questao-molecula { width: min(58%, 460px); height: clamp(65px, 23cqh, 180px); object-fit: contain; }
 .questao-alternativas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
 .questao-alternativa {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 5px; min-height: clamp(64px, 10cqh, 94px); padding: 8px 36px;
+  gap: 5px; min-height: clamp(64px, 10cqh, 94px); padding: 8px calc(36px * var(--escala-legibilidade));
   border: 3px solid var(--cor-principal); border-radius: 20px; background: var(--cor-superficie);
-  color: var(--cor-texto); font: 700 clamp(1rem, 2.15cqw, 1.9rem)/1.18 var(--fonte); cursor: pointer;
+  color: var(--cor-texto); font: 700 calc(clamp(1rem, 2.15cqw, 1.9rem) * var(--escala-legibilidade))/1.18 var(--fonte); cursor: pointer;
 }
 .questao-alternativa:disabled { opacity: 1; cursor: default; }
-.questao-alternativa:hover:not(:disabled), .opcao-marcada { background: #e0f2e4; }
+.questao-alternativa:hover:not(:disabled), .opcao-marcada { background: var(--cor-estado-suave); }
 .questao-alternativa img { width: 100%; height: clamp(65px, 14cqh, 115px); object-fit: contain; }
-.questao-cartas .questao-alternativa { min-height: clamp(100px, 19cqh, 155px); font-size: clamp(1rem, 1.8cqw, 1.5rem); }
+.questao-cartas .questao-alternativa { min-height: clamp(100px, 19cqh, 155px); font-size: calc(clamp(1rem, 1.8cqw, 1.5rem) * var(--escala-legibilidade)); }
 .questao-numero, .questao-ordem {
   position: absolute; top: 8px; left: 8px; border-radius: 50%; min-width: 1.55em; padding: 2px;
-  background: #e3f2e6; color: #084b18; font-size: clamp(.85rem, 1.55cqw, 1.15rem);
+  background: var(--cor-estado-suave); color: var(--cor-estado-texto); font-size: calc(clamp(.85rem, 1.55cqw, 1.15rem) * var(--escala-legibilidade));
 }
 .questao-ordem { left: auto; right: 8px; }
-.opcao-correta { background: #08751b; color: white; }
-.opcao-errada { border-color: #ba2727; background: #ba2727; color: white; }
+.opcao-correta { background: var(--cor-acerto); color: white; }
+.opcao-errada { border-color: var(--cor-erro); background: var(--cor-erro); color: white; }
+:root[data-contraste="alto"] .opcao-correta { border: 3px double white; }
+:root[data-contraste="alto"] .opcao-errada { border: 3px dashed white; }
 .opcao-correta img, .opcao-errada img { filter: url(#questao-molecula-branca); }
+:root[data-contraste="alto"] .questao-molecula:not(.questao-molecula-destacada),
+:root[data-contraste="alto"] .questao-alternativa:not(.opcao-correta, .opcao-errada) img {
+  filter: grayscale(1) contrast(1.55);
+}
 .opcao-correta .questao-numero, .opcao-correta .questao-ordem,
 .opcao-errada .questao-numero, .opcao-errada .questao-ordem { background: #fff3; color: white; }
-.questao-resultado { min-height: 1.3em; font-weight: 700; }
+.questao-resultado { min-height: 1.3em; font-size: calc(1rem * var(--escala-legibilidade)); font-weight: 700; }
 .questao-resultado span { display: inline-block; animation: mostrar-resultado 300ms ease-out both; }
 @keyframes mostrar-resultado {
   from { opacity: 0; transform: translateY(7px) scale(.95); }
@@ -454,11 +472,11 @@ onBeforeUnmount(() => {
 .questao-confetes { position: absolute; inset: 0; pointer-events: none; }
 .questao-confetes i {
   position: absolute; left: calc(var(--peca) * 5.8%); top: -13px; width: 7px; height: 10px;
-  background: #f3bf26; animation: confete 1300ms ease-out both;
+  background: var(--cor-ambar); animation: confete 1300ms ease-out both;
   animation-delay: var(--atraso);
 }
-.questao-confetes i:nth-child(3n) { background: #42cddd; }
-.questao-confetes i:nth-child(3n + 1) { background: #f27b93; }
+.questao-confetes i:nth-child(3n) { background: var(--cor-decoracao); }
+.questao-confetes i:nth-child(3n + 1) { background: var(--cor-realce); }
 @keyframes confete {
   from { transform: translateY(-15px) rotate(0); }
   to { opacity: 0; transform: translateY(135px) rotate(270deg); }
@@ -467,8 +485,8 @@ onBeforeUnmount(() => {
   position: absolute; inset: 50% 0 auto; transform: translateY(-50%); z-index: 1;
   padding: clamp(24px, 5cqh, 44px) 8%;
   height: min(76cqh, 510px);
-  border-block: 5px solid #101612;
-  background: #152019eb; color: white; text-align: center;
+  border-block: 5px solid var(--cor-principal-escura);
+  background: var(--cor-explicacao); color: white; text-align: center;
   animation: abrir-sanfona var(--sanfona) cubic-bezier(.2, .75, .3, 1) both;
 }
 .justificativa-conteudo {
@@ -488,8 +506,8 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
   padding: 3px 6px;
   border-radius: 4px;
-  background: #18221de0;
-  color: #d9e2dc;
+  background: var(--cor-explicacao);
+  color: var(--cor-texto-claro);
   font: 500 .75rem/1.3 var(--fonte);
   white-space: nowrap;
 }
@@ -502,8 +520,8 @@ onBeforeUnmount(() => {
 @keyframes fechar-sanfona { from { clip-path: inset(0); } to { clip-path: inset(50% 0); } }
 @keyframes revelar-texto { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ocultar-texto { from { opacity: 1; } to { opacity: 0; } }
-.questao-justificativa h2 { font-size: clamp(1.6rem, 4.5cqw, 3.5rem); }
-.questao-justificativa p { max-width: 950px; font-size: clamp(1.1rem, 2.7cqw, 2rem); overflow-wrap: anywhere; }
+.questao-justificativa h2 { font-size: calc(clamp(1.6rem, 4.5cqw, 3.5rem) * var(--escala-legibilidade)); }
+.questao-justificativa p { max-width: 950px; font-size: calc(clamp(1.1rem, 2.7cqw, 2rem) * var(--escala-legibilidade)); overflow-wrap: anywhere; }
 .anuncio-desafio {
   display: grid;
   grid-template-rows: auto minmax(2.8em, auto);
@@ -544,13 +562,28 @@ onBeforeUnmount(() => {
   from { transform: rotate(-8deg) scale(.92, 1.05); }
   to { transform: rotate(8deg) scale(1.06, .94); }
 }
-.justificativa-relogio { position: relative; width: 82px; aspect-ratio: 1; display: grid; place-items: center; }
+.justificativa-relogio { position: relative; width: calc(82px * var(--escala-legibilidade)); aspect-ratio: 1; display: grid; place-items: center; }
 .justificativa-relogio svg { position: absolute; inset: 0; width: 100%; transform: rotate(-90deg); fill: none; stroke-width: 5; }
-.justificativa-relogio strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.justificativa-relogio strong { font-size: calc(1.5rem * var(--escala-legibilidade)); font-variant-numeric: tabular-nums; }
 .justificativa-anel-base { stroke: #ffffff38; }
 .justificativa-anel { stroke: white; stroke-dasharray: 100 100; stroke-dashoffset: var(--restante); }
 .justificativa-anel-correndo { animation: esvaziar-anel 10s linear both; }
 @keyframes esvaziar-anel { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+.justificativa-continuar {
+  min-height: 44px;
+  padding: 8px 18px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 700 calc(1.05rem * var(--escala-legibilidade))/1.3 var(--fonte);
+  cursor: pointer;
+  animation: realcar-continuacao 2.4s ease-in-out infinite;
+}
+.justificativa-continuar:hover,
+.justificativa-continuar:focus-visible { animation: none; }
+:root[data-movimento="reduzido"] .justificativa-continuar { animation: none; }
+@keyframes realcar-continuacao { 50% { opacity: .68; } }
 @container partida (max-width: 780px) {
   .questao-partida { grid-template-columns: minmax(160px, 26%) minmax(0, 1fr); }
 }
@@ -561,10 +594,16 @@ onBeforeUnmount(() => {
   .questao-alternativa { padding-inline: 18px; }
   .questao-marca { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .questao-tempo-correndo, .justificativa-anel-correndo,
-  .questao-resultado span, .questao-justificativa, .justificativa-conteudo { animation: none; }
-  .questao-impacto, .anuncio-desafio h2, .anuncio-desafio p, .anuncio-desafio-fogo { animation: none; }
-  .questao-confetes { display: none; }
-}
+:root[data-movimento="reduzido"] .questao-tempo-correndo,
+:root[data-movimento="reduzido"] .justificativa-anel-correndo,
+:root[data-movimento="reduzido"] .questao-resultado span,
+:root[data-movimento="reduzido"] .questao-justificativa,
+:root[data-movimento="reduzido"] .justificativa-conteudo { animation: none; }
+
+:root[data-movimento="reduzido"] .questao-impacto,
+:root[data-movimento="reduzido"] .anuncio-desafio h2,
+:root[data-movimento="reduzido"] .anuncio-desafio p,
+:root[data-movimento="reduzido"] .anuncio-desafio-fogo { animation: none; }
+
+:root[data-movimento="reduzido"] .questao-confetes { display: none; }
 </style>

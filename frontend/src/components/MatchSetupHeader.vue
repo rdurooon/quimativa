@@ -32,7 +32,7 @@ defineEmits(['voltar']);
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: clamp(1.25rem, 2.45cqw, 2rem);
+  font-size: calc(clamp(1.25rem, 2.45cqw, 2rem) * var(--escala-legibilidade));
 }
 .inscricao-cabecalho h1 svg { width: 1.45em; height: 1.45em; }
 .inscricao-voltar {
@@ -45,7 +45,7 @@ defineEmits(['voltar']);
   border-radius: 999px;
   background: var(--cor-superficie);
   color: inherit;
-  font: 700 1rem var(--fonte);
+  font: 700 calc(1rem * var(--escala-legibilidade)) var(--fonte);
   cursor: pointer;
 }
 .inscricao-voltar:hover { background: var(--cor-fundo); }

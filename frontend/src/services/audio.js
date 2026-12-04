@@ -1,4 +1,5 @@
 import { callDesktop } from './desktop';
+import { preferencias } from './preferencias';
 
 const arquivos = import.meta.glob('../assets/sons/*.{wav,ogg}', {
   eager: true,
@@ -6,22 +7,22 @@ const arquivos = import.meta.glob('../assets/sons/*.{wav,ogg}', {
   import: 'default',
 });
 
-const efeitos = [
-  'pergunta-pronta',
-  'aviso-tempo',
-  'tempo-esgotado',
-  'resposta-acerto',
-  'resposta-erro',
-  'equipe-revelada',
-  'minigame-revelado',
-  'roleta-equipe',
-  'roleta-minigame',
-  'clique',
-  'selecao-parcial',
-  'abertura-colisao',
-  'abertura-giro',
-  'resultado-final',
-];
+const categorias = {
+  'aviso-tempo': 'somCronometro',
+  'clique': 'somNavegacao',
+  'selecao-parcial': 'somNavegacao',
+  'equipe-revelada': 'somSorteio',
+  'minigame-revelado': 'somSorteio',
+  'roleta-equipe': 'somSorteio',
+  'roleta-minigame': 'somSorteio',
+  'pergunta-pronta': 'somRespostas',
+  'tempo-esgotado': 'somRespostas',
+  'resposta-acerto': 'somRespostas',
+  'resposta-erro': 'somRespostas',
+  'abertura-colisao': 'somResultados',
+  'abertura-giro': 'somAbertura',
+  'resultado-final': 'somResultados',
+};
 
 const buffers = new Map();
 const carregamentos = new Map();
@@ -42,7 +43,7 @@ export function carregarAudio() {
   if (contexto || !Object.keys(arquivos).length || !window.AudioContext) return;
   try {
     contexto = new window.AudioContext();
-    for (const efeito of efeitos) {
+    for (const efeito of Object.keys(categorias)) {
       const caminho = `../assets/sons/${efeito}`;
       const url = arquivos[`${caminho}.wav`] ?? arquivos[`${caminho}.ogg`];
       if (url) carregamentos.set(efeito, carregarEfeito(efeito, url));
@@ -63,23 +64,34 @@ export async function tocarClique() {
 }
 
 export function tocarAbertura(efeito) {
+  if (!preferencias.somAbertura || !preferencias.volume) return;
   if (typeof window.pywebview?.api?.tocar_som_abertura === 'function') {
-    void callDesktop('tocar_som_abertura', efeito)
-      .then((reproduzido) => { if (!reproduzido) tocar(efeito); })
-      .catch(() => tocar(efeito));
+    void callDesktop('tocar_som_abertura', efeito, preferencias.volume)
+      .then((reproduzido) => { if (!reproduzido) reproduzir(efeito); })
+      .catch(() => reproduzir(efeito));
     return;
   }
-  tocar(efeito);
+  reproduzir(efeito);
 }
 
 export function tocar(efeito, ganho = 1) {
+  if (!preferencias[categorias[efeito]]) return;
+  return reproduzir(efeito, ganho);
+}
+
+export async function testarSom() {
+  await Promise.all([prepararAudio(), carregamentos.get('resposta-acerto')]);
+  reproduzir('resposta-acerto');
+}
+
+function reproduzir(efeito, ganho = 1) {
   const buffer = buffers.get(efeito);
-  if (!buffer || contexto?.state !== 'running') return;
+  if (!preferencias.volume || !buffer || contexto?.state !== 'running') return;
 
   const fonte = contexto.createBufferSource();
   const nivel = contexto.createGain();
   fonte.buffer = buffer;
-  nivel.gain.value = ganho;
+  nivel.gain.value = ganho * preferencias.volume / 100;
   fonte.connect(nivel).connect(contexto.destination);
   fonte.onended = () => {
     fonte.disconnect();

@@ -127,9 +127,9 @@ onBeforeUnmount(() => observador?.disconnect());
   from { transform: translate(0, -50%); }
   to { transform: translate(-50%, -50%); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .faixa { overflow: auto; }
-  .faixa .lista-equipe-grade { position: static; clip-path: none; }
-  .faixa .lista-equipe-faixa { visibility: hidden; animation: none; }
-}
+:root[data-movimento="reduzido"] .faixa { overflow: auto; }
+
+:root[data-movimento="reduzido"] .faixa .lista-equipe-grade { position: static; clip-path: none; }
+
+:root[data-movimento="reduzido"] .faixa .lista-equipe-faixa { visibility: hidden; animation: none; }
 </style>

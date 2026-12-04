@@ -1,9 +1,11 @@
 <script setup>
+import { reduzirMovimento } from '../services/preferencias';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { UsersRound } from '@lucide/vue';
 import TeamLives from './TeamLives.vue';
 import TeamRoster from './TeamRoster.vue';
 import { tocar } from '../services/audio';
+import { sortearEmEtapas } from '../services/sorteioEmEtapas';
 
 const props = defineProps({
   equipes: { type: Array, required: true },
@@ -21,6 +23,7 @@ const centro = 200;
 const raio = 190;
 let quadro;
 let proximaTela;
+let pararEtapas;
 
 function ponto(angulo, raio) {
   const radianos = angulo * Math.PI / 180;
@@ -71,10 +74,18 @@ function acompanharSetor() {
 
 watch(() => props.ativo, (ativo) => {
   window.cancelAnimationFrame(quadro);
-  if (!ativo) return;
-  movimentoReduzido.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (movimentoReduzido.value) concluirSorteio();
-  else quadro = window.requestAnimationFrame(acompanharSetor);
+  pararEtapas?.();
+  if (!ativo || concluido.value) return;
+  movimentoReduzido.value = reduzirMovimento();
+  if (movimentoReduzido.value) {
+    const quantidade = setores.value.length;
+    const alvo = setores.value.findIndex(({ letra }) => letra === props.primeiraEquipe);
+    pararEtapas = sortearEmEtapas(alvo, (indice) => {
+      const setor = setores.value[(indice % quantidade + quantidade) % quantidade];
+      if (equipeApontada.value) tocar('roleta-equipe');
+      equipeApontada.value = setor.letra;
+    }, concluirSorteio);
+  } else quadro = window.requestAnimationFrame(acompanharSetor);
 }, { immediate: true, flush: 'post' });
 
 function concluirSorteio() {
@@ -83,10 +94,11 @@ function concluirSorteio() {
   equipeApontada.value = props.primeiraEquipe;
   concluido.value = true;
   tocar('equipe-revelada');
-  proximaTela = window.setTimeout(() => emit('concluido'), movimentoReduzido.value ? 0 : 1000);
+  proximaTela = window.setTimeout(() => emit('concluido'), 1000);
 }
 onBeforeUnmount(() => {
   window.cancelAnimationFrame(quadro);
+  pararEtapas?.();
   window.clearTimeout(proximaTela);
 });
 </script>
@@ -95,7 +107,7 @@ onBeforeUnmount(() => {
   <main class="sorteio">
     <header class="sorteio-cabecalho">
       <img :src="logo" alt="" />
-      <h1>Selecionando equipe<span v-if="!concluido">…</span></h1>
+      <h1 aria-live="polite">{{ concluido ? `Equipe ${primeiraEquipe} começa` : 'Selecionando equipe…' }}</h1>
     </header>
 
     <div class="sorteio-conteudo">
@@ -137,11 +149,11 @@ onBeforeUnmount(() => {
           :class="{ 'roleta-rotulo-ativo': setor.letra === equipeApontada }"
         >Equipe {{ setor.letra }}</text>
         <g
+          v-if="!movimentoReduzido"
           ref="ponteiro"
           class="roleta-ponteiro"
           :class="{
             'roleta-girando': ativo && !movimentoReduzido,
-            'roleta-sem-movimento': concluido && movimentoReduzido,
           }"
           :style="{ '--angulo-final': anguloFinal }"
           @animationend.self="concluirSorteio"
@@ -177,7 +189,7 @@ onBeforeUnmount(() => {
   align-items: center;
 }
 .sorteio-cabecalho img { width: clamp(50px, 6cqw, 74px); opacity: .25; }
-.sorteio-cabecalho h1 { font-size: clamp(1.35rem, 3cqw, 2.2rem); }
+.sorteio-cabecalho h1 { font-size: calc(clamp(1.35rem, 3cqw, 2.2rem) * var(--escala-legibilidade)); }
 .sorteio-conteudo {
   width: min(100%, 1140px);
   height: 100%;
@@ -206,20 +218,20 @@ onBeforeUnmount(() => {
   background: var(--cor-superficie);
 }
 .sorteio-vencedora {
-  box-shadow: 0 0 0 3px #79bf83, 0 0 16px #008e1580;
+  box-shadow: 0 0 0 3px var(--cor-realce), 0 0 16px color-mix(in srgb, var(--cor-principal) 50%, transparent);
   animation: destacar-equipe 700ms ease-out;
 }
 .sorteio-apontada {
-  box-shadow: 0 0 0 2px #79bf83;
+  box-shadow: 0 0 0 2px var(--cor-realce);
   animation: piscar-equipe 300ms ease-out;
 }
 @keyframes piscar-equipe {
-  from { background: #dff2e2; box-shadow: 0 0 0 3px #79bf83, 0 0 18px #008e1552; }
+  from { background: var(--cor-estado-suave); box-shadow: 0 0 0 3px var(--cor-realce), 0 0 18px color-mix(in srgb, var(--cor-principal) 32%, transparent); }
   to { background: var(--cor-superficie); }
 }
 @keyframes destacar-equipe {
   0% { transform: scale(.98); }
-  35% { transform: scale(1.025); box-shadow: 0 0 0 5px #79bf83, 0 0 28px #008e1580; }
+  35% { transform: scale(1.025); box-shadow: 0 0 0 5px var(--cor-realce), 0 0 28px color-mix(in srgb, var(--cor-principal) 50%, transparent); }
   100% { transform: scale(1); }
 }
 .sorteio-icone {
@@ -234,10 +246,10 @@ onBeforeUnmount(() => {
   height: clamp(64px, 14cqh, 106px);
   margin-bottom: 8px;
 }
-.sorteio-equipe h2 { font-size: clamp(1.1rem, 2cqw, 1.65rem); }
+.sorteio-equipe h2 { font-size: calc(clamp(1.1rem, 2cqw, 1.65rem) * var(--escala-legibilidade)); }
 .sorteio-equipe p { margin: 6px 0; font-weight: 700; }
 .sorteio-equipe :deep(.lista-equipe) { color: var(--cor-texto); }
-.sorteio-duas-equipes :deep(.lista-equipe) { font-size: clamp(1rem, 1.85cqw, 1.45rem); }
+.sorteio-duas-equipes :deep(.lista-equipe) { font-size: calc(clamp(1rem, 1.85cqw, 1.45rem) * var(--escala-legibilidade)); }
 .sorteio-roleta {
   width: 100%;
   max-width: min(430px, 68cqh);
@@ -250,7 +262,7 @@ onBeforeUnmount(() => {
 .roleta-contorno { fill: none; stroke: currentColor; stroke-width: 7; }
 .roleta-onda {
   fill: none;
-  stroke: #31b84b;
+  stroke: var(--cor-decoracao);
   stroke-width: 4;
   transform-box: view-box;
   transform-origin: center;
@@ -264,7 +276,7 @@ onBeforeUnmount(() => {
   fill: var(--cor-ambar);
   animation: particula-roleta 900ms ease-out both;
 }
-.roleta-celebracao g:nth-child(odd) .roleta-particula { fill: #31b84b; animation-delay: 60ms; }
+.roleta-celebracao g:nth-child(odd) .roleta-particula { fill: var(--cor-decoracao); animation-delay: 60ms; }
 @keyframes particula-roleta {
   0% { opacity: 0; transform: translateY(24px) scaleY(.8); }
   22% { opacity: 1; }
@@ -292,18 +304,16 @@ onBeforeUnmount(() => {
 .roleta-girando { animation: sortear-equipe 5s cubic-bezier(.13, .65, .16, 1) both; }
 .roleta-ponteiro-contorno { stroke: var(--cor-principal-escura); stroke-width: 11; }
 .roleta-setor-ativo ~ .roleta-ponteiro { stroke: var(--cor-texto-claro); }
-.roleta-sem-movimento { transform: rotate(var(--angulo-final)); }
 @keyframes sortear-equipe {
   to { transform: rotate(var(--angulo-final)); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sorteio-vencedora,
-  .sorteio-apontada,
-  .roleta-onda,
-  .roleta-particula { animation: none; }
-  .roleta-celebracao { display: none; }
-}
+:root[data-movimento="reduzido"] .sorteio-vencedora,
+:root[data-movimento="reduzido"] .sorteio-apontada,
+:root[data-movimento="reduzido"] .roleta-onda,
+:root[data-movimento="reduzido"] .roleta-particula { animation: none; }
+
+:root[data-movimento="reduzido"] .roleta-celebracao { display: none; }
 
 @container partida (max-width: 760px) {
   .sorteio-conteudo { gap: 12px; }

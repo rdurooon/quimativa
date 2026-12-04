@@ -5,6 +5,7 @@ from threading import Lock
 
 from sqlalchemy.exc import SQLAlchemyError
 
+from backend.api.preferencias import ler_preferencias
 from backend.database.conexao import sessao
 from backend.database.metadados import definir_metadado, obter_metadado
 
@@ -13,6 +14,9 @@ log = logging.getLogger(__name__)
 
 
 def ler_tela_cheia() -> bool:
+    modo = ler_preferencias()["janela"]
+    if modo != "lembrar":
+        return modo == "tela-cheia"
     with sessao() as banco:
         return obter_metadado(banco, CHAVE_TELA_CHEIA) == "1"
 
@@ -25,6 +29,19 @@ class JanelaAPI:
 
     def _vincular_janela(self, janela):
         self._janela = janela
+        janela.events.closing += self._salvar_tela_cheia
+
+    def _salvar_tela_cheia(self):
+        self._gravar_tela_cheia()
+
+    def _gravar_tela_cheia(self):
+        try:
+            with sessao() as banco:
+                definir_metadado(banco, CHAVE_TELA_CHEIA, "1" if self._tela_cheia else "0")
+        except SQLAlchemyError:
+            log.exception("Falha ao salvar o estado de tela cheia.")
+            return False
+        return True
 
     def janela_estado(self):
         with self._trava_janela:
@@ -38,12 +55,6 @@ class JanelaAPI:
             # No Windows o PyWebView usa o monitor que contém a janela.
             self._janela.toggle_fullscreen()
             self._tela_cheia = not self._tela_cheia
-            salva = True
-            try:
-                with sessao() as banco:
-                    definir_metadado(banco, CHAVE_TELA_CHEIA, "1" if self._tela_cheia else "0")
-            except SQLAlchemyError:
-                log.exception("Falha ao salvar a preferência de tela cheia.")
-                salva = False
+            salva = self._gravar_tela_cheia()
 
             return {"tela_cheia": self._tela_cheia, "salva": salva}

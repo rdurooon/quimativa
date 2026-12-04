@@ -1,10 +1,12 @@
 <script setup>
+import { reduzirMovimento } from '../services/preferencias';
 import { onBeforeUnmount, ref, watch } from 'vue';
 import { CircleHelp, Flame, FlaskConical, GitCompareArrows, Layers, ListOrdered, ScanSearch, Trophy, UsersRound } from '@lucide/vue';
 import TeamLives from './TeamLives.vue';
 import TeamRoster from './TeamRoster.vue';
 import { MINIGAMES } from '../services/partidaRapida';
 import { tocar } from '../services/audio';
+import { sortearEmEtapas } from '../services/sorteioEmEtapas';
 
 const props = defineProps({
   equipes: { type: Array, required: true },
@@ -26,14 +28,23 @@ const simularDeslize = Math.random() < 0.18;
 const faixa = Array.from({ length: indiceFinal + 4 }, (_, indice) => minigames[indice % quantidade]);
 const escolhido = faixa[indiceFinal];
 const concluido = ref(false);
+const movimentoReduzido = ref(false);
+const etapa = ref(null);
 const faixaAnimada = ref(null);
 let quadro;
 let indiceApontado;
+let pararEtapas;
 
 watch(() => props.ativo, (ativo) => {
-  if (!ativo) window.cancelAnimationFrame(quadro);
-  else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    concluirSorteio();
+  pararAcompanhamento();
+  pararEtapas?.();
+  if (!ativo || concluido.value) return;
+  movimentoReduzido.value = reduzirMovimento();
+  if (movimentoReduzido.value) {
+    pararEtapas = sortearEmEtapas(indiceFinal, (indice) => {
+      if (etapa.value !== null) tocar('roleta-minigame');
+      etapa.value = indice;
+    }, concluirSorteio);
   }
 }, { immediate: true });
 
@@ -70,7 +81,10 @@ function concluirSorteio() {
   emit('selecionado', escolhido.id);
 }
 
-onBeforeUnmount(pararAcompanhamento);
+onBeforeUnmount(() => {
+  pararAcompanhamento();
+  pararEtapas?.();
+});
 </script>
 
 <template>
@@ -117,7 +131,7 @@ onBeforeUnmount(pararAcompanhamento);
           ref="faixaAnimada"
           class="minigame-faixa"
           :class="{
-            'minigame-faixa-girando': ativo && !concluido,
+            'minigame-faixa-girando': ativo && !concluido && !movimentoReduzido,
             'minigame-faixa-deslize': simularDeslize,
             'minigame-faixa-parada': concluido,
           }"
@@ -126,7 +140,7 @@ onBeforeUnmount(pararAcompanhamento);
             '--inicio': `${-200 / faixa.length}%`,
             '--quase': `${-100 * (indiceFinal - 1) / faixa.length}%`,
             '--fim': `${-100 * indiceFinal / faixa.length}%`,
-            transform: concluido ? 'translateX(var(--fim))' : undefined,
+            transform: concluido ? 'translateX(var(--fim))' : etapa !== null ? `translateX(${-100 * etapa / faixa.length}%)` : undefined,
           }"
           @animationstart.self="iniciarAcompanhamento"
           @animationend.self="concluirSorteio"
@@ -136,7 +150,7 @@ onBeforeUnmount(pararAcompanhamento);
             v-for="(minigame, indice) in faixa"
             :key="indice"
             class="minigame-item"
-            :class="{ 'minigame-sorteado': concluido && indice === indiceFinal }"
+            :class="{ 'minigame-sorteado': concluido ? indice === indiceFinal : indice === etapa }"
           >
             <component :is="minigame.icone" aria-hidden="true" />
             <span>{{ minigame.nome }}</span>
@@ -165,7 +179,7 @@ onBeforeUnmount(pararAcompanhamento);
   gap: clamp(10px, 2.3cqh, 24px);
   padding: clamp(18px, 4cqh, 46px) clamp(14px, 3cqw, 40px) 16px;
   color: var(--cor-principal-escura);
-  background: radial-gradient(ellipse at 50% 90%, #dfeee4, transparent 65%);
+  background: radial-gradient(ellipse at 50% 90%, var(--cor-estado-suave), transparent 65%);
 }
 .minigame-logo {
   position: absolute;
@@ -196,15 +210,15 @@ onBeforeUnmount(pararAcompanhamento);
   background: var(--cor-superficie);
 }
 .minigame-equipe-ativa {
-  background: linear-gradient(#edf8ef, var(--cor-superficie) 55%);
-  box-shadow: 0 0 0 3px #79bf83, 0 0 16px #008e1552;
+  background: linear-gradient(var(--cor-estado-suave), var(--cor-superficie) 55%);
+  box-shadow: 0 0 0 3px var(--cor-realce), 0 0 16px color-mix(in srgb, var(--cor-principal) 32%, transparent);
 }
 .minigame-turno {
   border-radius: 999px;
   padding: 3px 11px;
   background: var(--cor-principal-escura);
   color: var(--cor-texto-claro);
-  font-size: clamp(.7rem, 1.15cqw, .9rem);
+  font-size: calc(clamp(.7rem, 1.15cqw, .9rem) * var(--escala-legibilidade));
   font-weight: 700;
 }
 .minigame-equipe-icone {
@@ -213,7 +227,7 @@ onBeforeUnmount(pararAcompanhamento);
   flex-shrink: 0;
   color: var(--cor-principal);
 }
-.minigame-equipe h2 { font-size: clamp(1rem, 2cqw, 1.5rem); }
+.minigame-equipe h2 { font-size: calc(clamp(1rem, 2cqw, 1.5rem) * var(--escala-legibilidade)); }
 .minigame-alunos { font-weight: 700; }
 .minigame-equipe-status {
   display: flex;
@@ -243,29 +257,31 @@ onBeforeUnmount(pararAcompanhamento);
 }
 .minigame-placar > div {
   min-width: 0;
+  container-type: inline-size;
   padding: 7px 2px;
   border-radius: 12px;
 }
-.minigame-pontos { background: #e0f2e4; color: #084b18; }
-.minigame-sequencia { background: #fff1d3; color: #704000; }
+.minigame-pontos { background: var(--cor-estado-suave); color: var(--cor-estado-texto); }
+.minigame-sequencia { background: var(--cor-sequencia-fundo); color: var(--cor-sequencia-texto); }
 .minigame-placar dt {
   display: grid;
   justify-items: center;
   gap: 3px;
-  font-size: clamp(.7rem, 1.15cqw, 1rem);
+  font-size: min(calc(clamp(.7rem, 1.15vw, 1rem) * var(--escala-legibilidade)), 17cqi);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 .minigame-placar dt svg { width: 1em; height: 1em; }
 .minigame-placar dd {
   margin: 0;
-  font-size: clamp(1.45rem, 3.4cqw, 2.65rem);
+  font-size: calc(clamp(1.45rem, 3.4cqw, 2.65rem) * var(--escala-legibilidade));
   line-height: 1.2;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 .minigame-sorteio h1 {
-  font-size: clamp(1.4rem, 3.3cqw, 2.35rem);
+  font-size: calc(clamp(1.4rem, 3.3cqw, 2.35rem) * var(--escala-legibilidade));
   text-align: center;
 }
 
@@ -275,7 +291,7 @@ onBeforeUnmount(pararAcompanhamento);
   --passo: calc(var(--largura-item) + var(--distancia));
   position: relative;
   width: min(100%, 1080px);
-  height: clamp(76px, 13.5cqh, 106px);
+  height: calc(clamp(112px, 17cqh, 124px) * var(--escala-legibilidade));
 }
 .minigame-janela {
   position: absolute;
@@ -305,23 +321,25 @@ onBeforeUnmount(pararAcompanhamento);
 }
 .minigame-item {
   flex: 0 0 var(--largura-item);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  border: 1px solid #bfd9c5;
+  border: 1px solid var(--cor-linha);
   border-radius: 20px;
   background: var(--cor-superficie);
   padding: 10px 14px;
   text-align: center;
-  font-size: clamp(.95rem, 1.75cqw, 1.4rem);
+  font-size: calc(clamp(.95rem, 1.65cqw, 1.28rem) * var(--escala-legibilidade));
   line-height: 1.15;
   font-weight: 700;
   color: var(--cor-principal);
 }
+.minigame-item span { max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
 .minigame-item svg { flex-shrink: 0; width: 1.1em; height: 1.1em; }
-.minigame-faixa .minigame-sorteado { background: #e3f4e6; color: var(--cor-principal-escura); }
+.minigame-faixa .minigame-sorteado { background: var(--cor-estado-suave); color: var(--cor-principal-escura); }
 .minigame-marcador {
   position: absolute;
   inset: 0;
@@ -342,7 +360,7 @@ onBeforeUnmount(pararAcompanhamento);
   transform: translateX(-50%);
   content: '';
 }
-.minigame-roleta-concluida .minigame-marcador { box-shadow: 0 0 13px #008e1552; }
+.minigame-roleta-concluida .minigame-marcador { box-shadow: 0 0 13px color-mix(in srgb, var(--cor-principal) 32%, transparent); }
 .minigame-rodape { min-height: 34px; }
 .minigame-voltar {
   padding: 5px 16px;
@@ -350,10 +368,16 @@ onBeforeUnmount(pararAcompanhamento);
   border-radius: 999px;
   background: var(--cor-superficie);
   color: inherit;
-  font: 700 .9rem var(--fonte);
+  font: 700 calc(.9rem * var(--escala-legibilidade)) var(--fonte);
   cursor: pointer;
 }
-.minigame-voltar:hover { background: #e8f4ea; }
+.minigame-voltar:hover { background: var(--cor-estado-suave); }
+
+:root[data-contraste="alto"] .minigame-sorteio { background: var(--cor-fundo); }
+:root[data-contraste="alto"] .minigame-equipe-ativa { outline: 3px solid var(--cor-principal); outline-offset: 3px; box-shadow: none; }
+:root[data-contraste="alto"] .minigame-item { border-color: var(--cor-controle); }
+:root[data-contraste="alto"] .minigame-janela { mask-image: none; }
+:root[data-contraste="alto"] .minigame-placar > div { border: 1px solid var(--cor-controle); }
 
 @container partida (max-width: 740px) {
   .minigame-logo { display: none; }
@@ -363,6 +387,7 @@ onBeforeUnmount(pararAcompanhamento);
   .minigame-equipes { height: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
   .minigame-equipe { padding: 6px; gap: 2px; }
   .minigame-equipe-icone { width: 28px; height: 28px; }
-  .minigame-placar dd { font-size: 1.15rem; }
+  .minigame-placar dd { font-size: calc(1.15rem * var(--escala-legibilidade)); }
+  .minigame-item { font-size: min(calc(1rem * var(--escala-legibilidade)), 1.15rem); padding-inline: 8px; }
 }
 </style>

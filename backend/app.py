@@ -116,7 +116,7 @@ def main() -> None:
     api = API(tela_cheia=tela_cheia)
     janela = webview.create_window(
         title=config.NOME_APP,
-        url=pagina_inicial,
+        url=f"{pagina_inicial}#?desktop=1",
         js_api=api,
         x=x,
         y=y,

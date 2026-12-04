@@ -11,6 +11,7 @@ import MatchResults from "../components/MatchResults.vue";
 import QuickGameView from "./QuickGameView.vue";
 import PopupTemplate from "../components/PopupTemplate.vue";
 import { tocar, tocarAbertura, tocarClique } from "../services/audio";
+import { atualizarPreferencia, restaurarPreferencias } from "../services/preferencias";
 import { listarQuestoes, obterQuestao } from "../services/questoes";
 import { abandonarPartida, finalizarPartida, iniciarPartida, registrarTurno } from "../services/partidas";
 import { aplicarResultado, minigameDoTurno, prepararCiclo } from "../services/partidaRapida";
@@ -59,6 +60,35 @@ afterEach(() => {
 });
 
 describe("initial views", () => {
+  it("shows successive highlights before revealing each draw with reduced motion", async () => {
+    vi.useFakeTimers();
+    atualizarPreferencia("movimento", "reduzido");
+    const equipes = ["A", "B"].map((letra) => ({ letra, vidas: 3, alunos: [], pontos: 0, sequencia: 0 }));
+    const equipe = mount(FirstTeamDraw, { props: { equipes, primeiraEquipe: "B", ativo: true } });
+    const minigame = mount(MinigameDraw, { props: { equipes, equipeAtiva: "B", ativo: true } });
+    try {
+      await equipe.vm.$nextTick();
+      const setor = equipe.get(".roleta-rotulo-ativo").text();
+      const item = minigame.get(".minigame-sorteado").text();
+      expect(equipe.find(".roleta-girando").exists()).toBe(false);
+      expect(minigame.find(".minigame-faixa-girando").exists()).toBe(false);
+      await vi.advanceTimersByTimeAsync(350);
+      expect(equipe.get(".roleta-rotulo-ativo").text()).not.toBe(setor);
+      expect(minigame.get(".minigame-sorteado").text()).not.toBe(item);
+      expect(equipe.emitted("concluido")).toBeUndefined();
+      expect(minigame.emitted("selecionado")).toBeUndefined();
+      await vi.advanceTimersByTimeAsync(3300);
+      expect(equipe.get(".sorteio-vencedora h2").text()).toBe("Equipe B");
+      expect(minigame.emitted("selecionado")).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(equipe.emitted("concluido")).toHaveLength(1);
+    } finally {
+      equipe.unmount();
+      minigame.unmount();
+      restaurarPreferencias();
+    }
+  });
+
   it("does not close a modal that is not open when Escape is pressed", async () => {
     const wrapper = mount(PopupTemplate);
 
@@ -193,6 +223,43 @@ describe("initial views", () => {
     wrapper.unmount();
   });
 
+  it("presents the tutorial and explains all five menu options in one scene", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const router = createTestRouter();
+    await router.push("/menu");
+    const wrapper = mount(MenuView, { attachTo: document.body, global: { plugins: [router] } });
+    try {
+      const tutorial = wrapper.get(".menu-tutorial");
+      await tutorial.trigger("click");
+      expect(wrapper.get(".tutorial-apresentacao h1").text()).toBe("QUIMATIVA");
+      expect(wrapper.get(".menu-conteudo").attributes()).toHaveProperty("inert");
+      expect(wrapper.get(".tutorial-dica").text()).toBe("Clique para continuar");
+      await wrapper.get(".tutorial-cena").trigger("keydown", { key: "Enter" });
+      expect(wrapper.get(".tutorial-dica").text()).toBe("Finalizar tutorial");
+      expect(wrapper.get(".tutorial-cena h1").text()).toBe("Opções do menu");
+      expect(wrapper.findAll(".tutorial-cena dt").map((item) => item.text())).toEqual([
+        "Banco de questões", "Histórico de partidas", "Configurações",
+        "Iniciar partida rápida", "Configurar partida",
+      ]);
+      expect(wrapper.findAll(".menu-tutorial-descricao")).toHaveLength(3);
+      expect(wrapper.get(".partida-rapida .cartao-tutorial-texto").text()).toContain("Inscreva as equipes");
+      await wrapper.get(".tutorial-cena").trigger("click");
+      expect(document.documentElement.classList.contains("transicao-entrada")).toBe(true);
+      await vi.advanceTimersByTimeAsync(2200);
+      await flushPromises();
+      expect(wrapper.find(".tutorial-cena").exists()).toBe(false);
+      expect(wrapper.get(".menu-conteudo").attributes()).not.toHaveProperty("inert");
+      expect(document.activeElement).toBe(tutorial.element);
+      expect(router.currentRoute.value.path).toBe("/menu");
+
+      await tutorial.trigger("click");
+      await wrapper.get(".tutorial-cena").trigger("keydown", { key: "Escape" });
+      expect(wrapper.find(".tutorial-cena").exists()).toBe(false);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it("navigates from the introduction to the menu", async () => {
     vi.useFakeTimers();
     sessionStorage.setItem("quimativa.intro-exibida", "1");
@@ -207,6 +274,22 @@ describe("initial views", () => {
 
     expect(router.currentRoute.value.path).toBe("/menu");
     wrapper.unmount();
+  });
+
+  it.each(["Enter", " "])("starts the introduction transition with %j", async (key) => {
+    vi.useFakeTimers();
+    const router = createTestRouter();
+    await router.push("/");
+    const wrapper = mount(IntroView, { global: { plugins: [router] } });
+    try {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key, cancelable: true }));
+      expect(document.documentElement.classList.contains("transicao-entrada")).toBe(true);
+      await vi.advanceTimersByTimeAsync(1700);
+      expect(router.currentRoute.value.path).toBe("/menu");
+      await vi.advanceTimersByTimeAsync(1500);
+    } finally {
+      wrapper.unmount();
+    }
   });
 
   it("opens the questions popup without changing routes", async () => {
@@ -237,9 +320,9 @@ describe("initial views", () => {
 
     expect(router.currentRoute.value.path).toBe("/menu");
     expect(document.body.textContent).toContain("Configurações");
-    expect(document.body.textContent).toContain(
-      "Estrutura reservada para uma próxima etapa.",
-    );
+    expect(document.querySelector('input[aria-valuetext="100 %"]')).not.toBeNull();
+    expect(document.body.textContent).toContain("Acessibilidade e partidas");
+    expect(document.body.textContent).toContain("Restaurar preferências");
     document.querySelector('[aria-label="Fechar"]')?.click();
     await flushPromises();
     wrapper.unmount();
@@ -354,7 +437,7 @@ describe("initial views", () => {
     };
     conferir({ "Predefinições": "Padrão", ...padrao });
     expect(campo("Predefinições").findAll(".opcao").map(({ element }) => element.style.getPropertyValue("--cor-opcao")))
-      .toEqual(["var(--cor-azul-petroleo)", "#a8e3ae", "var(--cor-vermelho-escuro)", "var(--cor-principal)"]);
+      .toEqual(["var(--cor-azul-petroleo)", "var(--cor-liquido-claro)", "var(--cor-vermelho-escuro)", "var(--cor-principal)"]);
     expect(campo("Dificuldade").get(".opcao-ativa").element.style.getPropertyValue("--cor-opcao")).toBe("");
     expect(tela.findAll(".configuracoes .rotulo-icone, .configuracao-grupo h2 svg")).toHaveLength(7);
     expect(campo("Tempo por questão").get(".rotulo-ajuda").attributes("aria-label")).toBe("Ajuda sobre Tempo por questão");
@@ -855,6 +938,36 @@ describe("initial views", () => {
     aplicarResultado(equipe, true);
     expect(equipe).toMatchObject({ pontos: 320, sequencia: 2, vidas: 1 });
     tela.unmount();
+  });
+
+  it("waits for the teacher to continue a manual justification", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+    atualizarPreferencia("justificativa", "manual");
+    const tela = mount(MatchQuestion, { props: {
+      equipes: [], equipeAtiva: "A", tempo: 20, ativo: true,
+      questao: {
+        minigame_name: "Identificação", statement: "Escolha a alternativa",
+        explanation: "Justificativa da questão.",
+        payload: {
+          alternatives: [{ id: "A", label: "Certa" }, { id: "B", label: "Errada" }],
+          correct_alternative_id: "A",
+        },
+      },
+    } });
+    try {
+      await tela.findAll(".questao-alternativa").find((botao) => botao.text().includes("Errada")).trigger("click");
+      await vi.advanceTimersByTimeAsync(30000);
+      expect(tela.find(".justificativa-relogio").exists()).toBe(false);
+      expect(tela.emitted("avancar")).toBeUndefined();
+      const continuar = tela.get(".justificativa-continuar");
+      expect(continuar.text()).toBe("Clique na tela para continuar");
+      await continuar.trigger("click");
+      await vi.advanceTimersByTimeAsync(560);
+      expect(tela.emitted("avancar")).toHaveLength(1);
+    } finally {
+      tela.unmount();
+      restaurarPreferencias();
+    }
   });
 
   it("announces the supreme challenge after the justification and allows 5 seconds to read the rule", async () => {

@@ -1,16 +1,60 @@
 :root {
-  --cor-principal: #008e15;
+  --cor-principal: #007a13;
   --cor-principal-escura: #006b10;
   --cor-fundo: #f3f6f4;
   --cor-superficie: #ffffff;
   --cor-texto: #1e2a25;
   --cor-texto-secundario: #5e6b65;
   --cor-linha: #d3dbd6;
+  --cor-controle: #626c65;
   --cor-azul-petroleo: #2f6f7e;
   --cor-ambar: #d9a441;
   --cor-vermelho-escuro: #912e2e;
   --cor-texto-claro: #ffffff;
+  --cor-estado-suave: #e9f5eb;
+  --cor-estado-texto: #084b18;
+  --cor-turno: #07551a;
+  --cor-realce: #79bf83;
+  --cor-decoracao: #31b84b;
+  --cor-sequencia-fundo: #fff1d3;
+  --cor-sequencia-texto: #704000;
+  --cor-liquido-claro: #a8e3ae;
+  --cor-acerto: #08751b;
+  --cor-erro: #ba2727;
+  --cor-aviso: #dfad15;
+  --cor-explicacao: #152019eb;
+  --escala-legibilidade: 1;
   --duracao-interacao: 220ms;
   --easing-suave: cubic-bezier(0.2, 0.7, 0.2, 1);
   --fonte: "SamsungSharpSans", "Segoe UI", system-ui, sans-serif;
+}
+
+:root[data-tamanho-partida="maior"] { --escala-legibilidade: 1.15; }
+:root[data-tamanho-partida="grande"] { --escala-legibilidade: 1.3; }
+
+:root[data-contraste="alto"] {
+  color-scheme: light;
+  --cor-principal: #102452;
+  --cor-principal-escura: #080f22;
+  --cor-fundo: #fff;
+  --cor-superficie: #fff;
+  --cor-texto: #000;
+  --cor-texto-secundario: #262626;
+  --cor-linha: #181818;
+  --cor-controle: #181818;
+  --cor-azul-petroleo: #00445c;
+  --cor-ambar: #895200;
+  --cor-vermelho-escuro: #790014;
+  --cor-estado-suave: #e7eefc;
+  --cor-estado-texto: #080f22;
+  --cor-turno: #102452;
+  --cor-realce: #31518c;
+  --cor-decoracao: #31518c;
+  --cor-sequencia-fundo: #f1f2f5;
+  --cor-sequencia-texto: #161d2b;
+  --cor-liquido-claro: #b6c9ee;
+  --cor-acerto: #102452;
+  --cor-erro: #820019;
+  --cor-aviso: #895200;
+  --cor-explicacao: #000;
 }

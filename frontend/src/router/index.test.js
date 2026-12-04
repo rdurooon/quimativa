@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import App from '../App.vue';
-import router from './index';
+import router, { prepararRotaInicial } from './index';
 
 describe('router', () => {
   it('uses hash history and declares the initial screens', () => {
@@ -13,6 +13,36 @@ describe('router', () => {
       '/game/teams',
       '/menu',
     ]);
+  });
+
+  it('mounts the menu as the first screen when the saved preference skips the opening', async () => {
+    await router.replace('/?desktop=1');
+    expect(await prepararRotaInicial(true)).toBe(true);
+    const app = mount(App, { global: { plugins: [router] } });
+    try {
+      expect(router.currentRoute.value.path).toBe('/menu');
+      expect(app.get('.partida-rapida').isVisible()).toBe(true);
+      expect(app.find('.home-logo').exists()).toBe(false);
+    } finally {
+      app.unmount();
+    }
+  });
+
+  it('opens the registration fields from the quick game button', async () => {
+    await router.replace('/menu');
+    vi.useFakeTimers();
+    const app = mount(App, { attachTo: document.body, global: { plugins: [router] } });
+    try {
+      await app.get('.partida-rapida').trigger('click');
+      await vi.advanceTimersByTimeAsync(2400);
+      expect(router.currentRoute.value.path).toBe('/game/quick');
+      expect(app.get('input[aria-label="Nome do aluno da equipe A"]').isVisible()).toBe(true);
+      expect(app.get('input[aria-label="Nome do aluno da equipe B"]').isVisible()).toBe(true);
+      expect(document.documentElement.classList.contains('transicao-coberta')).toBe(false);
+    } finally {
+      app.unmount();
+      vi.useRealTimers();
+    }
   });
 
   it('starts from the configured rules and keeps them through the real turns and the desktop bridge', async () => {
@@ -56,7 +86,7 @@ describe('router', () => {
     const proximoTurno = async () => {
       await vi.advanceTimersByTimeAsync(3020);
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-      await vi.advanceTimersByTimeAsync(1800);
+      await vi.advanceTimersByTimeAsync(5400);
     };
 
     try {
@@ -83,7 +113,7 @@ describe('router', () => {
       document.querySelector('.popup-acao-confirmar').click();
       await vi.advanceTimersByTimeAsync(250);
       aleatorio.mockReturnValue(.60);
-      await vi.advanceTimersByTimeAsync(1600);
+      await vi.advanceTimersByTimeAsync(10000);
 
       expect(equipeAtiva()).toContain('Equipe C');
       expect(tempoMaximo()).toBe('10');
@@ -95,7 +125,7 @@ describe('router', () => {
       await responderCorretamente();
       await proximoTurno();
       expect(equipeAtiva()).toContain('Equipe B');
-      await vi.advanceTimersByTimeAsync(10000);
+      await vi.advanceTimersByTimeAsync(Number(tempoMaximo()) * 1000);
       expect(app.get('.questao-resultado').text()).toBe('Tempo esgotado!');
       expect(app.get('.questao-equipe-eliminada').text()).toContain('Equipe B');
       await proximoTurno();

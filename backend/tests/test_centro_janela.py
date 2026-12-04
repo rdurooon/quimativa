@@ -1,5 +1,5 @@
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 from backend import app
 from backend.app import calcular_centro
@@ -68,12 +68,6 @@ def test_janela_nativa_abre_build_com_vite_desligado_em_modo_dev(monkeypatch, tm
     conexao.request.side_effect = ConnectionRefusedError
     monkeypatch.setattr(app, 'HTTPConnection', lambda *args, **kwargs: conexao)
 
-    class Eventos:
-        shown = None
-
-    class Janela:
-        events = Eventos()
-
     monkeypatch.setattr(app, 'inicializar_banco', lambda: None)
     monkeypatch.setattr(app, 'carregar_questoes_base', lambda: None)
     monkeypatch.setattr(app, 'fechar_partidas_interrompidas', lambda: None)
@@ -81,13 +75,13 @@ def test_janela_nativa_abre_build_com_vite_desligado_em_modo_dev(monkeypatch, tm
     monkeypatch.setattr(app, 'fechar_conexoes', lambda: None)
     monkeypatch.setattr(app.webview, 'screens', [])
     monkeypatch.setattr(app.webview, 'create_window',
-                        lambda **kwargs: chamadas.update(kwargs) or Janela())
+                        lambda **kwargs: chamadas.update(kwargs) or MagicMock())
     monkeypatch.setattr(app.webview, 'start', lambda: None)
     monkeypatch.setenv('QUIMATIVA_DEV', '1')
 
     app.main()
 
-    assert chamadas['url'] == str(pagina)
+    assert chamadas['url'] == f'{pagina}#?desktop=1'
     assert 'frameless' not in chamadas
     assert 'easy_drag' not in chamadas
     assert 'draggable' not in chamadas

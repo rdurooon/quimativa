@@ -1,5 +1,6 @@
 """Testes da tabela app_metadata."""
 from unittest.mock import Mock
+from webview.event import Event
 
 import pytest
 
@@ -45,6 +46,7 @@ def test_versao_do_conteudo_base():
 
 def test_modo_tela_cheia_e_restaurado_do_banco():
     janela = Mock()
+    janela.events.closing = Event(janela, should_lock=True)
     assert ler_tela_cheia() is False
     api = API(tela_cheia=ler_tela_cheia())
     api._vincular_janela(janela)
@@ -53,3 +55,26 @@ def test_modo_tela_cheia_e_restaurado_do_banco():
     assert api.janela_alternar_tela_cheia() == {"tela_cheia": False, "salva": True}
     assert ler_tela_cheia() is False
     assert janela.toggle_fullscreen.call_count == 2
+
+
+def test_preferencias_persistem_e_modo_fixo_prevalece_na_abertura():
+    api = API()
+    with conexao.sessao() as s:
+        definir_metadado(s, 'window_fullscreen', '1')
+    api.preferencias_salvar({'janela': 'janela', 'volume': 35, 'justificativa': 'manual'})
+    assert ler_tela_cheia() is False
+    preferencias = API().preferencias_ler()
+    assert preferencias['volume'] == 35
+    assert preferencias['justificativa'] == 'manual'
+    assert preferencias['somAbertura'] is True
+    with conexao.sessao() as s:
+        definir_metadado(s, 'window_fullscreen', '0')
+    api.preferencias_salvar({'janela': 'tela-cheia'})
+    assert ler_tela_cheia() is True
+    janela = Mock()
+    janela.events.closing = Event(janela, should_lock=True)
+    api = API(tela_cheia=True)
+    api._vincular_janela(janela)
+    janela.events.closing.set()
+    api.preferencias_salvar({'janela': 'lembrar'})
+    assert ler_tela_cheia() is True

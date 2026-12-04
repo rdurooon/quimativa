@@ -427,7 +427,7 @@ watch(
 .historico-ver:focus-visible,
 .historico-questao:hover,
 .historico-questao:focus-visible {
-  background: rgba(0, 142, 21, 0.08);
+  background: color-mix(in srgb, var(--cor-principal) 8%, transparent);
 }
 
 .historico-remover {

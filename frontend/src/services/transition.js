@@ -1,4 +1,6 @@
-const COLORS = ['#006b10', '#008e15', '#31b84b', '#a8e3ae'];
+import { reduzirMovimento } from './preferencias';
+
+const COLORS = ['--cor-principal-escura', '--cor-principal', '--cor-decoracao', '--cor-liquido-claro'];
 const DEFAULT_COVER_DURATION = 1250;
 const DEFAULT_REVEAL_DURATION = 1100;
 const transitions = new WeakMap();
@@ -53,7 +55,7 @@ function createLayer(index) {
   svg.setAttribute('viewBox', '0 0 1000 1400');
   svg.setAttribute('preserveAspectRatio', 'none');
   svg.classList.add('transicao-camada');
-  svg.innerHTML = `<path fill="${COLORS[index]}" d="${massPath(index)}"/>${
+  svg.innerHTML = `<path fill="var(${COLORS[index]})" d="${massPath(index)}"/>${
     index === 2
       ? '<g class="transicao-quimica"><circle class="transicao-bolha-svg" cx="230" cy="500" r="10"/><circle class="transicao-bolha-svg" cx="810" cy="720" r="6"/><path class="transicao-molecula" d="m640 470 28-16 28 16v32l-28 16-28-16z m28-16v-28 m28 44 26 15 m-54 13-25 16"/></g>'
       : ''
@@ -94,7 +96,7 @@ export function initializeTransition({
   }
 
   function animation(layer, name, fallbackDelay) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reduzirMovimento()) {
       return new Promise((resolve) => window.setTimeout(resolve, 250));
     }
     return waitForAnimation(layer, name, fallbackDelay);

@@ -24,8 +24,8 @@ defineProps({
   color: var(--cor-principal);
 }
 .equipe-vidas svg {
-  width: clamp(14px, 1.65cqw, 21px);
-  height: clamp(14px, 1.65cqw, 21px);
+  width: calc(clamp(14px, 1.65cqw, 21px) * var(--escala-legibilidade));
+  height: calc(clamp(14px, 1.65cqw, 21px) * var(--escala-legibilidade));
   fill: currentColor;
 }
 .ultima-vida svg:not(.coracao-leave-active) { animation: pulsar 900ms ease-in-out infinite; }
@@ -40,7 +40,5 @@ defineProps({
   35% { transform: scale(1.45) rotate(-12deg); }
   to { transform: scale(.25) translateY(-14px); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .equipe-vidas svg { animation: none !important; }
-}
+:root[data-movimento="reduzido"] .equipe-vidas svg { animation: none !important; }
 </style>

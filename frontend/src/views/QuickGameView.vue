@@ -378,10 +378,8 @@ function voltarParaInscricao() {
 .troca-partida-enter-from,
 .troca-partida-leave-to { opacity: 0; }
 
-@media (prefers-reduced-motion: reduce) {
-  .troca-partida-enter-active,
-  .troca-partida-leave-active { transition: none; }
-}
+:root[data-movimento="reduzido"] .troca-partida-enter-active,
+:root[data-movimento="reduzido"] .troca-partida-leave-active { transition: none; }
 
 .inscricao {
   height: 100%;
@@ -428,7 +426,7 @@ function voltarParaInscricao() {
   cursor: pointer;
 }
 .equipe-adicionar span { margin-top: clamp(22px, 5cqh, 46px); }
-.equipe-adicionar:hover:not(:disabled) { background: #e8f4ea; }
+.equipe-adicionar:hover:not(:disabled) { background: var(--cor-estado-suave); }
 .equipe-adicionar:disabled {
   border-color: #9ba5a0;
   color: var(--cor-texto-secundario);
@@ -477,7 +475,7 @@ function voltarParaInscricao() {
 }
 .equipe-formulario:focus-within {
   border-color: var(--cor-principal);
-  box-shadow: 0 0 0 2px #008e1529;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cor-principal) 16%, transparent);
 }
 .equipe-formulario input {
   width: 100%;
