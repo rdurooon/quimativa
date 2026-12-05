@@ -6,6 +6,7 @@
   pointer-events: none;
   background: transparent;
   opacity: 0;
+  visibility: hidden;
   isolation: isolate;
 }
 
@@ -16,13 +17,25 @@
   height: 132cqh;
   overflow: visible;
   transform: translateY(-128%);
-  will-change: transform;
+}
+
+.transicao-camada > svg,
+.transicao-quimica > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 .transicao-quimica {
+  position: absolute;
+  inset: 0;
   opacity: 0.72;
-  transform-box: fill-box;
-  transform-origin: center;
+}
+
+.transicao-entrada .transicao-quimica,
+.transicao-coberta .transicao-quimica,
+.transicao-revelando .transicao-quimica {
   animation: quimica-flutua 3.4s ease-in-out infinite;
 }
 
@@ -44,7 +57,14 @@
 .transicao-revelando .transicao-liquido,
 .transicao-coberta .transicao-liquido {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+}
+
+.transicao-entrada .transicao-camada,
+.transicao-coberta .transicao-camada,
+.transicao-revelando .transicao-camada {
+  will-change: transform;
 }
 
 .transicao-entrada .transicao-camada {
@@ -79,8 +99,8 @@
 }
 
 @keyframes quimica-flutua {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -10px; }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 @keyframes menu-entra {
@@ -101,4 +121,4 @@
   transform: translateY(128%);
 }
 
-:root[data-movimento="reduzido"] .transicao-quimica { animation: none; }
+:root[data-movimento="reduzido"] .transicao-quimica { animation: none !important; }

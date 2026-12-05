@@ -257,7 +257,7 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <MatchFit class="questao-placar-area">
+    <MatchFit class="questao-placar-area" aria-label="Placar da partida">
     <aside class="questao-placar" aria-label="Placar">
       <div class="questao-turno">
         <h2>Respondendo</h2>
@@ -288,10 +288,15 @@ onBeforeUnmount(() => {
     </aside>
     </MatchFit>
 
-    <MatchFit class="questao-desafio-area">
+    <MatchFit
+      class="questao-desafio-area"
+      aria-label="Pergunta e respostas"
+    >
     <section class="questao-desafio" aria-label="Questão">
-      <img v-if="estrutura" class="questao-molecula" :class="{ 'questao-molecula-destacada': payload.highlight?.region_id }" :src="estrutura" alt="Estrutura molecular da questão" />
-      <h2>{{ questao.statement }}</h2>
+      <div class="questao-enunciado">
+        <img v-if="estrutura" class="questao-molecula" :class="{ 'questao-molecula-destacada': payload.highlight?.region_id }" :src="estrutura" alt="Estrutura molecular da questão" />
+        <h2>{{ questao.statement }}</h2>
+      </div>
       <div class="questao-alternativas" :class="{ 'questao-cartas': !estrutura }">
         <button
           v-for="(opcao, indice) in opcoes"
@@ -306,23 +311,26 @@ onBeforeUnmount(() => {
           }"
           @click="responder(opcao.id)"
         >
-          <span class="questao-numero">{{ indice + 1 }}</span>
-          <img v-if="imagem(opcao.asset_id)" :src="imagem(opcao.asset_id)" :alt="opcao.supplementary_text ? '' : `Estrutura da opção ${indice + 1}`" />
-          <span v-if="opcao.label || opcao.content">{{ opcao.label || opcao.content }}</span>
-          <small v-if="opcao.supplementary_text">{{ opcao.supplementary_text }}</small>
-          <strong v-if="ordenacao && (resultado || marcadas.includes(opcao.id))" class="questao-ordem">
-            {{ (resultado ? gabarito : marcadas).indexOf(opcao.id) + 1 }}º
-          </strong>
+          <span class="questao-marcadores">
+            <span class="questao-numero">{{ indice + 1 }}</span>
+            <strong v-if="ordenacao && (resultado || marcadas.includes(opcao.id))" class="questao-ordem">
+              {{ (resultado ? gabarito : marcadas).indexOf(opcao.id) + 1 }}º
+            </strong>
+          </span>
+          <span class="questao-alternativa-conteudo">
+            <span v-if="imagem(opcao.asset_id)" class="questao-alternativa-imagem">
+              <img :src="imagem(opcao.asset_id)" :alt="opcao.supplementary_text ? '' : `Estrutura da opção ${indice + 1}`" />
+            </span>
+            <span v-if="opcao.label || opcao.content || opcao.supplementary_text" class="questao-alternativa-texto">
+              <span v-if="opcao.label || opcao.content">{{ opcao.label || opcao.content }}</span>
+              <small v-if="opcao.supplementary_text">{{ opcao.supplementary_text }}</small>
+            </span>
+          </span>
           <span v-if="resultado === 'acerto' && gabarito.includes(opcao.id)" class="questao-confetes" aria-hidden="true">
             <i v-for="pedaco in 16" :key="pedaco" :style="{ '--peca': pedaco, '--atraso': `${pedaco % 4 * 45}ms` }"></i>
           </span>
         </button>
       </div>
-      <p class="questao-resultado" role="status">
-        <span v-if="resultado">
-          {{ resultado === 'acerto' ? 'Resposta correta!' : resultado === 'tempo' ? 'Tempo esgotado!' : 'Resposta incorreta.' }}
-        </span>
-      </p>
     </section>
     </MatchFit>
 
@@ -334,18 +342,12 @@ onBeforeUnmount(() => {
       aria-labelledby="turno-justificativa"
       role="status"
     >
-      <MatchFit class="justificativa-conteudo">
+      <MatchFit class="justificativa-conteudo" aria-label="Justificativa da resposta">
         <h2 id="turno-justificativa">Justificativa</h2>
         <p>{{ questao.explanation || 'Esta questão não tem justificativa cadastrada.' }}</p>
-        <button
-          v-if="justificativaManual"
-          class="justificativa-continuar"
-          type="button"
-          :disabled="!justificativaAtiva"
-          @click="encerrarJustificativa"
-        >
+        <span v-if="justificativaManual" class="justificativa-continuar">
           Clique na tela para continuar
-        </button>
+        </span>
         <div v-else class="justificativa-relogio">
           <svg viewBox="0 0 80 80" aria-hidden="true">
             <circle class="justificativa-anel-base" cx="40" cy="40" r="35" />
@@ -382,14 +384,14 @@ onBeforeUnmount(() => {
 .questao-partida {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(205px, 23%) minmax(0, 1fr) minmax(0, 7%);
+  grid-template-columns: minmax(220px, 25%) minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 16px clamp(14px, 2cqw, 28px);
+  gap: clamp(8px, 1.5cqh, 16px) clamp(12px, 2cqw, 28px);
   height: 100%;
   padding: clamp(12px, 2cqw, 26px);
   color: var(--cor-principal-escura);
 }
-.questao-marca { position: absolute; top: 20px; left: 24px; width: 6cqw; max-width: 74px; opacity: .25; }
+.questao-marca { position: absolute; top: 12px; left: 24px; width: min(5cqw, 6cqh, 64px); opacity: .25; }
 .questao-filtro-svg { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 .questao-cabecalho { grid-column: 2; text-align: center; }
 .questao-cabecalho h1 { font-size: calc(clamp(1.25rem, 2.55cqw, 2rem) * var(--escala-legibilidade)); }
@@ -410,14 +412,14 @@ onBeforeUnmount(() => {
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
 }
-.questao-placar-area { grid-column: 1; grid-row: 1 / -1; margin-top: clamp(38px, 7cqh, 64px); }
-.questao-placar { display: grid; gap: 14px; }
+.questao-placar-area { grid-column: 1; grid-row: 1 / -1; margin-top: clamp(32px, 5cqh, 56px); }
+.questao-placar { display: grid; gap: 8px; line-height: 1.15; }
 .questao-placar h2 { font-size: calc(clamp(1rem, 1.55cqw, 1.28rem) * var(--escala-legibilidade)); }
-.questao-turno { padding: 11px 14px; border-radius: 16px; background: var(--cor-turno); color: white; }
+.questao-turno { padding: 8px 12px; border-radius: 16px; background: var(--cor-turno); color: white; }
 .questao-equipe-ativa { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: calc(clamp(1.2rem, 2.1cqw, 1.85rem) * var(--escala-legibilidade)); font-weight: 700; }
 .questao-equipe-ativa svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 .questao-pontuacao { display: grid; gap: 6px; }
-.questao-equipe { display: grid; gap: 3px; padding: 6px 10px; border: 1px solid var(--cor-linha); border-radius: 12px; background: var(--cor-superficie); }
+.questao-equipe { display: grid; gap: 2px; padding: 5px 8px; border: 1px solid var(--cor-linha); border-radius: 12px; background: var(--cor-superficie); }
 .questao-equipe-atual { border-color: var(--cor-principal); background: var(--cor-estado-suave); }
 .questao-equipe-eliminada { border-color: #8a908d; background: #ebedec; color: #3c4340; }
 .questao-status-eliminada {
@@ -431,27 +433,69 @@ onBeforeUnmount(() => {
 .questao-equipe-detalhes { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
 .questao-equipe-pontos b { font-size: calc(clamp(1rem, 1.65cqw, 1.45rem) * var(--escala-legibilidade)); }
 .questao-equipe-pontos strong { font-size: calc(clamp(1.35rem, 2.4cqw, 2rem) * var(--escala-legibilidade)); line-height: 1; }
-.questao-equipe-detalhes { min-height: 23px; font-size: calc(clamp(.8rem, 1.2cqw, 1rem) * var(--escala-legibilidade)); font-weight: 700; }
+.questao-equipe-detalhes { min-height: 23px; font-size: calc(clamp(.95rem, 1.4cqw, 1.12rem) * var(--escala-legibilidade)); font-weight: 700; }
 .questao-desafio-area { grid-column: 2; grid-row: 2; }
-.questao-desafio { text-align: center; display: flex; align-items: center; flex-direction: column; gap: 12px; overflow-wrap: anywhere; }
-.questao-desafio h2 { font-size: calc(clamp(1.15rem, 2.3cqw, 1.85rem) * var(--escala-legibilidade)); color: var(--cor-texto); }
-.questao-molecula { width: min(58%, 460px); height: clamp(65px, 23cqh, 180px); object-fit: contain; }
-.questao-alternativas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.questao-desafio { text-align: center; display: flex; min-width: 0; align-items: center; flex-direction: column; gap: clamp(10px, 2cqh, 20px); overflow-wrap: anywhere; }
+.questao-enunciado { display: grid; justify-items: center; align-items: center; gap: clamp(8px, 1.7cqh, 16px); width: 100%; }
+.questao-desafio h2 { font-size: calc(clamp(1.15rem, 2.4cqw, 1.95rem) * var(--escala-legibilidade)); line-height: 1.2; color: var(--cor-texto); }
+.questao-molecula { width: min(78%, 520px); height: clamp(85px, 25cqh, 210px); object-fit: contain; }
+.questao-alternativas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(6px, 1.3cqh, 12px);
+  width: 100%;
+}
 .questao-alternativa {
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 5px; min-height: clamp(64px, 10cqh, 94px); padding: 8px calc(36px * var(--escala-legibilidade));
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(6px, 1cqw, 14px);
+  min-height: clamp(60px, 9cqh, 90px);
+  padding: 6px clamp(6px, 1cqw, 14px);
   border: 3px solid var(--cor-principal); border-radius: 20px; background: var(--cor-superficie);
   color: var(--cor-texto); font: 700 calc(clamp(1rem, 2.15cqw, 1.9rem) * var(--escala-legibilidade))/1.18 var(--fonte); cursor: pointer;
 }
+.questao-marcadores { display: grid; justify-items: center; gap: 4px; }
+.questao-alternativa-conteudo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+.questao-alternativa-texto { display: grid; gap: 4px; }
+.questao-alternativa-imagem {
+  position: relative;
+  flex: none;
+  height: clamp(72px, 16cqh, 138px);
+}
+.questao-alternativa-imagem:has(+ .questao-alternativa-texto) { height: clamp(58px, 13cqh, 110px); }
+.questao-alternativa-imagem + .questao-alternativa-texto { font-size: .92em; }
+.questao-alternativa-imagem img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .questao-alternativa:disabled { opacity: 1; cursor: default; }
 .questao-alternativa:hover:not(:disabled), .opcao-marcada { background: var(--cor-estado-suave); }
-.questao-alternativa img { width: 100%; height: clamp(65px, 14cqh, 115px); object-fit: contain; }
-.questao-cartas .questao-alternativa { min-height: clamp(100px, 19cqh, 155px); font-size: calc(clamp(1rem, 1.8cqw, 1.5rem) * var(--escala-legibilidade)); }
+.questao-cartas .questao-alternativa { font-size: calc(clamp(1rem, 2cqw, 1.65rem) * var(--escala-legibilidade)); }
 .questao-numero, .questao-ordem {
-  position: absolute; top: 8px; left: 8px; border-radius: 50%; min-width: 1.55em; padding: 2px;
-  background: var(--cor-estado-suave); color: var(--cor-estado-texto); font-size: calc(clamp(.85rem, 1.55cqw, 1.15rem) * var(--escala-legibilidade));
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 1.65em;
+  aspect-ratio: 1;
+  background: var(--cor-estado-suave);
+  color: var(--cor-estado-texto);
+  font-size: calc(clamp(1.1rem, 1.85cqw, 1.6rem) * var(--escala-legibilidade));
+  line-height: 1;
 }
-.questao-ordem { left: auto; right: 8px; }
+.questao-ordem { font-size: .75em; }
 .opcao-correta { background: var(--cor-acerto); color: white; }
 .opcao-errada { border-color: var(--cor-erro); background: var(--cor-erro); color: white; }
 :root[data-contraste="alto"] .opcao-correta { border: 3px double white; }
@@ -463,12 +507,6 @@ onBeforeUnmount(() => {
 }
 .opcao-correta .questao-numero, .opcao-correta .questao-ordem,
 .opcao-errada .questao-numero, .opcao-errada .questao-ordem { background: #fff3; color: white; }
-.questao-resultado { min-height: 1.3em; font-size: calc(1rem * var(--escala-legibilidade)); font-weight: 700; }
-.questao-resultado span { display: inline-block; animation: mostrar-resultado 300ms ease-out both; }
-@keyframes mostrar-resultado {
-  from { opacity: 0; transform: translateY(7px) scale(.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
 .questao-confetes { position: absolute; inset: 0; pointer-events: none; }
 .questao-confetes i {
   position: absolute; left: calc(var(--peca) * 5.8%); top: -13px; width: 7px; height: 10px;
@@ -483,8 +521,8 @@ onBeforeUnmount(() => {
 }
 .questao-justificativa {
   position: absolute; inset: 50% 0 auto; transform: translateY(-50%); z-index: 1;
-  padding: clamp(24px, 5cqh, 44px) 8%;
-  height: min(76cqh, 510px);
+  padding: clamp(12px, 2.5cqh, 28px) clamp(14px, 5cqw, 72px);
+  height: min(86cqh, 680px);
   border-block: 5px solid var(--cor-principal-escura);
   background: var(--cor-explicacao); color: white; text-align: center;
   animation: abrir-sanfona var(--sanfona) cubic-bezier(.2, .75, .3, 1) both;
@@ -511,7 +549,7 @@ onBeforeUnmount(() => {
   font: 500 .75rem/1.3 var(--fonte);
   white-space: nowrap;
 }
-.justificativa-conteudo :deep(.encaixe-conteudo) { display: grid; justify-items: center; gap: 16px; }
+.justificativa-conteudo :deep(.encaixe-conteudo) { display: grid; justify-items: center; gap: clamp(8px, 1.5cqh, 16px); }
 .questao-justificativa.justificativa-fechando {
   animation: fechar-sanfona var(--sanfona) ease-in var(--texto) both;
 }
@@ -520,8 +558,8 @@ onBeforeUnmount(() => {
 @keyframes fechar-sanfona { from { clip-path: inset(0); } to { clip-path: inset(50% 0); } }
 @keyframes revelar-texto { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ocultar-texto { from { opacity: 1; } to { opacity: 0; } }
-.questao-justificativa h2 { font-size: calc(clamp(1.6rem, 4.5cqw, 3.5rem) * var(--escala-legibilidade)); }
-.questao-justificativa p { max-width: 950px; font-size: calc(clamp(1.1rem, 2.7cqw, 2rem) * var(--escala-legibilidade)); overflow-wrap: anywhere; }
+.questao-justificativa h2 { font-size: calc(clamp(1.6rem, 4cqw, 3rem) * var(--escala-legibilidade)); line-height: 1.12; }
+.questao-justificativa p { max-width: 1100px; font-size: calc(clamp(1.1rem, 2.3cqw, 1.8rem) * var(--escala-legibilidade)); line-height: 1.25; overflow-wrap: anywhere; }
 .anuncio-desafio {
   display: grid;
   grid-template-rows: auto minmax(2.8em, auto);
@@ -570,33 +608,35 @@ onBeforeUnmount(() => {
 .justificativa-anel-correndo { animation: esvaziar-anel 10s linear both; }
 @keyframes esvaziar-anel { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 .justificativa-continuar {
-  min-height: 44px;
-  padding: 8px 18px;
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 999px;
   font: 700 calc(1.05rem * var(--escala-legibilidade))/1.3 var(--fonte);
-  cursor: pointer;
   animation: realcar-continuacao 2.4s ease-in-out infinite;
 }
-.justificativa-continuar:hover,
-.justificativa-continuar:focus-visible { animation: none; }
 :root[data-movimento="reduzido"] .justificativa-continuar { animation: none; }
 @keyframes realcar-continuacao { 50% { opacity: .68; } }
+@container partida (max-height: 780px) {
+  .questao-desafio:has(.questao-alternativa-imagem) .questao-molecula { height: clamp(72px, 16cqh, 115px); }
+}
 @container partida (max-width: 780px) {
-  .questao-partida { grid-template-columns: minmax(160px, 26%) minmax(0, 1fr); }
+  .questao-partida { grid-template-columns: minmax(160px, 30%) minmax(0, 1fr); }
 }
 @container partida (max-width: 480px) {
-  .questao-partida { grid-template-columns: minmax(92px, 24%) minmax(0, 1fr); gap: 8px; }
+  .questao-partida {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px;
+  }
   .questao-cabecalho { grid-column: 1 / -1; }
   .questao-placar-area { grid-row: 2; margin-top: 0; }
-  .questao-alternativa { padding-inline: 18px; }
+  .questao-desafio-area { grid-column: 1; grid-row: 3; }
+  .questao-pontuacao { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .questao-pontuacao h2 { grid-column: 1 / -1; }
+  .questao-turno { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .questao-alternativa { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(min-content, 1fr); gap: 4px; }
+  .questao-marcadores { grid-auto-flow: column; justify-content: center; align-items: center; }
   .questao-marca { display: none; }
 }
 :root[data-movimento="reduzido"] .questao-tempo-correndo,
 :root[data-movimento="reduzido"] .justificativa-anel-correndo,
-:root[data-movimento="reduzido"] .questao-resultado span,
 :root[data-movimento="reduzido"] .questao-justificativa,
 :root[data-movimento="reduzido"] .justificativa-conteudo { animation: none; }
 

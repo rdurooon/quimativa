@@ -126,7 +126,8 @@ describe('router', () => {
       await proximoTurno();
       expect(equipeAtiva()).toContain('Equipe B');
       await vi.advanceTimersByTimeAsync(Number(tempoMaximo()) * 1000);
-      expect(app.get('.questao-resultado').text()).toBe('Tempo esgotado!');
+      expect(app.get('.questao-tempo strong').text()).toBe('0 s');
+      expect(app.find('.questao-alternativa:enabled').exists()).toBe(false);
       expect(app.get('.questao-equipe-eliminada').text()).toContain('Equipe B');
       await proximoTurno();
       expect(equipeAtiva()).toContain('Equipe A');

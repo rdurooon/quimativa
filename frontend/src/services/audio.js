@@ -16,7 +16,7 @@ const categorias = {
   'roleta-equipe': 'somSorteio',
   'roleta-minigame': 'somSorteio',
   'pergunta-pronta': 'somRespostas',
-  'tempo-esgotado': 'somRespostas',
+  'tempo-esgotado': 'somCronometro',
   'resposta-acerto': 'somRespostas',
   'resposta-erro': 'somRespostas',
   'abertura-colisao': 'somResultados',

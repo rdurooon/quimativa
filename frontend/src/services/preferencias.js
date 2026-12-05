@@ -12,7 +12,7 @@ const PADRAO = Object.freeze({
   janela: 'lembrar',
   movimento: 'sistema',
   pularAbertura: false,
-  justificativa: 'automatica',
+  justificativa: 'manual',
   tamanhoPartida: 'padrao',
   altoContraste: false,
 });

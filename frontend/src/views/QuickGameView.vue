@@ -384,10 +384,12 @@ function voltarParaInscricao() {
 .inscricao {
   height: 100%;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
   gap: clamp(14px, 2.7cqh, 24px);
   padding: clamp(14px, 2.3cqw, 32px);
   color: var(--cor-principal-escura);
+  overflow-y: auto;
+  font-size: calc(1rem * var(--escala-legibilidade));
 }
 
 .inscricao-equipes {
@@ -403,6 +405,7 @@ function voltarParaInscricao() {
   align-items: center;
   min-width: 0;
   min-height: 0;
+  overflow-wrap: anywhere;
   padding: clamp(12px, 1.4cqw, 20px);
   border: 3px solid var(--cor-principal);
   border-radius: 24px;
@@ -416,13 +419,13 @@ function voltarParaInscricao() {
   color: var(--cor-principal);
   stroke-width: 1.9;
 }
-.equipe h2 { font-size: clamp(1.15rem, 2cqw, 1.65rem); }
+.equipe h2 { font-size: calc(clamp(1.15rem, 2cqw, 1.65rem) * var(--escala-legibilidade)); }
 .equipe-rotulo { margin: 10px 0 5px; font-weight: 700; }
 .equipe-adicionar {
   justify-content: flex-start;
   border-style: dashed;
   color: inherit;
-  font: 700 clamp(1.1rem, 2.35cqw, 2rem) var(--fonte);
+  font: 700 calc(clamp(1.1rem, 2.35cqw, 2rem) * var(--escala-legibilidade)) var(--fonte);
   cursor: pointer;
 }
 .equipe-adicionar span { margin-top: clamp(22px, 5cqh, 46px); }
@@ -433,7 +436,7 @@ function voltarParaInscricao() {
   cursor: default;
 }
 .equipe-adicionar:disabled svg { color: #78867d; }
-.equipe-adicionar small { margin-top: 10px; font-size: .75rem; }
+.equipe-adicionar small { margin-top: 10px; font-size: calc(.95rem * var(--escala-legibilidade)); }
 .equipe-remover {
   position: absolute;
   top: 9px;
@@ -456,14 +459,15 @@ function voltarParaInscricao() {
 .equipe-formulario button:hover:not(:disabled) { background: var(--cor-fundo); }
 .equipe-remover svg,
 .aluno-remover svg,
-.equipe-formulario button svg { width: 19px; height: 19px; }
+.equipe-formulario button svg { width: calc(22px * var(--escala-legibilidade)); height: calc(22px * var(--escala-legibilidade)); }
 .equipe-lista {
+  min-height: 2.6em;
   color: var(--cor-texto);
 }
 .equipe-lista :deep(li) {
   border-bottom: 1px solid var(--cor-linha);
 }
-.aluno-remover { color: var(--cor-texto-secundario); }
+.aluno-remover { flex: none; color: var(--cor-texto-secundario); }
 .equipe-formulario {
   width: 100%;
   display: flex;
@@ -499,7 +503,7 @@ function voltarParaInscricao() {
 .inscricao-comecar:disabled { background: #d3dbd6; color: var(--cor-texto-secundario); cursor: default; }
 
 @container partida (max-width: 820px) {
-  .inscricao-equipes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  .inscricao-equipes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); }
   .equipe-icone { width: 42px; height: 42px; margin-block: 4px; }
   .equipe-adicionar span { margin-top: 10px; }
 }

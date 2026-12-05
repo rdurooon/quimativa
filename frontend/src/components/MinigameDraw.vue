@@ -107,6 +107,7 @@ onBeforeUnmount(() => {
           <TeamLives :vidas="equipe.vidas" />
           <span v-if="equipe.vidas === 0" class="minigame-turno">Eliminada</span>
           <span v-else-if="equipe.letra === equipeAtiva" class="minigame-turno">Equipe da vez</span>
+          <span v-else class="minigame-turno minigame-turno-reserva" aria-hidden="true">Equipe da vez</span>
         </div>
         <p class="minigame-alunos">Alunos</p>
         <TeamRoster class="minigame-alunos-lista" :alunos="equipe.alunos" :equipe="equipe.letra" />
@@ -161,8 +162,8 @@ onBeforeUnmount(() => {
       <p class="sr-only" role="status">{{ concluido ? escolhido.nome : '' }}</p>
     </div>
 
-    <footer class="minigame-rodape">
-        <button v-if="concluido && !minigame" class="minigame-voltar" type="button" @click="$emit('voltar')">
+    <footer v-if="concluido && !minigame" class="minigame-rodape">
+      <button class="minigame-voltar" type="button" @click="$emit('voltar')">
         Voltar à inscrição
       </button>
     </footer>
@@ -173,11 +174,12 @@ onBeforeUnmount(() => {
 .minigame-sorteio {
   position: relative;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  grid-template-rows: minmax(min-content, 1fr) auto auto;
   justify-items: center;
   height: 100%;
-  gap: clamp(10px, 2.3cqh, 24px);
-  padding: clamp(18px, 4cqh, 46px) clamp(14px, 3cqw, 40px) 16px;
+  overflow-y: auto;
+  gap: clamp(8px, 1.6cqh, 18px);
+  padding: clamp(12px, 2.5cqh, 30px) clamp(14px, 3cqw, 40px) clamp(12px, 2.5cqh, 30px);
   color: var(--cor-principal-escura);
   background: radial-gradient(ellipse at 50% 90%, var(--cor-estado-suave), transparent 65%);
 }
@@ -195,8 +197,7 @@ onBeforeUnmount(() => {
   width: min(calc(var(--equipes) * 260px), 100% - 100px);
   margin: 0 auto;
   align-self: center;
-  height: min(100%, 56cqh);
-  min-height: 0;
+  min-height: min(53cqh, 390px);
 }
 .minigame-equipe {
   display: flex;
@@ -204,7 +205,11 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 5px;
   min-height: 0;
-  padding: clamp(10px, 2.1cqh, 22px) clamp(10px, 1.5cqw, 20px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+  font-size: calc(.9rem * var(--escala-legibilidade));
+  padding: clamp(8px, 1.5cqh, 18px) clamp(8px, 1.2cqw, 16px);
   border: 3px solid var(--cor-principal);
   border-radius: 24px;
   background: var(--cor-superficie);
@@ -220,23 +225,28 @@ onBeforeUnmount(() => {
   color: var(--cor-texto-claro);
   font-size: calc(clamp(.7rem, 1.15cqw, .9rem) * var(--escala-legibilidade));
   font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
 }
+.minigame-turno-reserva { visibility: hidden; }
 .minigame-equipe-icone {
-  width: clamp(32px, 7cqh, 72px);
-  height: clamp(32px, 7cqh, 72px);
+  width: clamp(38px, 7cqh, 72px);
+  height: clamp(38px, 7cqh, 72px);
+  max-width: 100%;
   flex-shrink: 0;
   color: var(--cor-principal);
 }
 .minigame-equipe h2 { font-size: calc(clamp(1rem, 2cqw, 1.5rem) * var(--escala-legibilidade)); }
-.minigame-alunos { font-weight: 700; }
+.minigame-alunos { font-size: calc(1rem * var(--escala-legibilidade)); font-weight: 700; }
 .minigame-equipe-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  justify-items: center;
   gap: 3px 8px;
-  min-height: 1.5em;
+  grid-template-rows: calc(clamp(17px, 1.8cqw, 24px) * var(--escala-legibilidade)) auto;
+  width: 100%;
 }
+.minigame-equipe-status :deep(.equipe-vidas) { align-self: center; flex-wrap: nowrap; }
+.minigame-equipe-status :deep(.equipe-vidas svg) { min-width: 0; }
 .minigame-equipe-eliminada {
   border-color: #8a908d;
   background: #ebedec;
@@ -246,7 +256,13 @@ onBeforeUnmount(() => {
 .minigame-equipe-eliminada .minigame-alunos-lista { color: #4f5753; }
 .minigame-equipe-eliminada .minigame-turno { background: #59615d; color: white; }
 .minigame-equipe-eliminada .minigame-placar > div { background: #dce0de; color: inherit; }
-.minigame-alunos-lista { color: var(--cor-texto-secundario); }
+.minigame-alunos-lista {
+  flex: 1 0 auto;
+  min-height: 2.6em;
+  height: clamp(2.6em, 9cqh, 74px);
+  color: var(--cor-texto-secundario);
+  font-size: calc(1rem * var(--escala-legibilidade));
+}
 .minigame-placar {
   width: 100%;
   display: grid;
@@ -257,7 +273,6 @@ onBeforeUnmount(() => {
 }
 .minigame-placar > div {
   min-width: 0;
-  container-type: inline-size;
   padding: 7px 2px;
   border-radius: 12px;
 }
@@ -267,11 +282,11 @@ onBeforeUnmount(() => {
   display: grid;
   justify-items: center;
   gap: 3px;
-  font-size: min(calc(clamp(.7rem, 1.15vw, 1rem) * var(--escala-legibilidade)), 17cqi);
+  font-size: 1em;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  line-height: 1.15;
 }
-.minigame-placar dt svg { width: 1em; height: 1em; }
+.minigame-placar dt svg { width: 1.25em; height: 1.25em; }
 .minigame-placar dd {
   margin: 0;
   font-size: calc(clamp(1.45rem, 3.4cqw, 2.65rem) * var(--escala-legibilidade));
@@ -291,7 +306,7 @@ onBeforeUnmount(() => {
   --passo: calc(var(--largura-item) + var(--distancia));
   position: relative;
   width: min(100%, 1080px);
-  height: calc(clamp(112px, 17cqh, 124px) * var(--escala-legibilidade));
+  height: calc(clamp(100px, 16cqh, 124px) * var(--escala-legibilidade));
 }
 .minigame-janela {
   position: absolute;
@@ -332,13 +347,13 @@ onBeforeUnmount(() => {
   background: var(--cor-superficie);
   padding: 10px 14px;
   text-align: center;
-  font-size: calc(clamp(.95rem, 1.65cqw, 1.28rem) * var(--escala-legibilidade));
+  font-size: calc(clamp(1rem, 1.75cqw, 1.4rem) * var(--escala-legibilidade));
   line-height: 1.15;
   font-weight: 700;
   color: var(--cor-principal);
 }
 .minigame-item span { max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
-.minigame-item svg { flex-shrink: 0; width: 1.1em; height: 1.1em; }
+.minigame-item svg { flex-shrink: 0; width: 1.25em; height: 1.25em; }
 .minigame-faixa .minigame-sorteado { background: var(--cor-estado-suave); color: var(--cor-principal-escura); }
 .minigame-marcador {
   position: absolute;
@@ -383,11 +398,40 @@ onBeforeUnmount(() => {
   .minigame-logo { display: none; }
   .minigame-equipes { width: 100%; }
 }
+/* Empilha os indicadores quando a largura do cartão é pequena para a fonte usada. */
+@container (max-width: 13em) {
+  .minigame-placar { grid-template-columns: minmax(0, 1fr); }
+  .minigame-placar > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+  .minigame-placar dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .minigame-placar dd { font-size: calc(1.25rem * var(--escala-legibilidade)); }
+}
 @container partida (max-width: 530px) {
-  .minigame-equipes { height: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
-  .minigame-equipe { padding: 6px; gap: 2px; }
-  .minigame-equipe-icone { width: 28px; height: 28px; }
+  .minigame-equipes { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; }
+  .minigame-equipe { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; padding: 6px; gap: 2px 6px; }
+  .minigame-equipe h2 { align-self: center; }
+  .minigame-equipe > :nth-child(n + 3) { grid-column: 1 / -1; }
+  .minigame-equipe-icone { width: calc(32px * var(--escala-legibilidade)); height: calc(32px * var(--escala-legibilidade)); }
+  .minigame-alunos-lista { min-height: 2.25em; height: 2.6em; }
   .minigame-placar dd { font-size: calc(1.15rem * var(--escala-legibilidade)); }
-  .minigame-item { font-size: min(calc(1rem * var(--escala-legibilidade)), 1.15rem); padding-inline: 8px; }
+  .minigame-item { padding-inline: 8px; }
+}
+@container partida (max-height: 650px) {
+  .minigame-sorteio { gap: 6px; padding-block: 10px; }
+  .minigame-equipe { padding-block: 6px; }
+  .minigame-equipe-icone { width: 38px; height: 38px; }
+  .minigame-alunos-lista { min-height: 2.25em; height: clamp(2.25em, 6cqh, 2.6em); }
+  .minigame-roleta { height: calc(clamp(90px, 15cqh, 108px) * var(--escala-legibilidade)); }
 }
 </style>

@@ -234,8 +234,10 @@ describe("initial views", () => {
       expect(wrapper.get(".tutorial-apresentacao h1").text()).toBe("QUIMATIVA");
       expect(wrapper.get(".menu-conteudo").attributes()).toHaveProperty("inert");
       expect(wrapper.get(".tutorial-dica").text()).toBe("Clique para continuar");
+      expect(wrapper.get('[role="progressbar"]').attributes("aria-valuenow")).toBe("0");
       await wrapper.get(".tutorial-cena").trigger("keydown", { key: "Enter" });
       expect(wrapper.get(".tutorial-dica").text()).toBe("Finalizar tutorial");
+      expect(wrapper.get('[role="progressbar"]').attributes("aria-valuenow")).toBe("50");
       expect(wrapper.get(".tutorial-cena h1").text()).toBe("Opções do menu");
       expect(wrapper.findAll(".tutorial-cena dt").map((item) => item.text())).toEqual([
         "Banco de questões", "Histórico de partidas", "Configurações",
@@ -244,6 +246,7 @@ describe("initial views", () => {
       expect(wrapper.findAll(".menu-tutorial-descricao")).toHaveLength(3);
       expect(wrapper.get(".partida-rapida .cartao-tutorial-texto").text()).toContain("Inscreva as equipes");
       await wrapper.get(".tutorial-cena").trigger("click");
+      expect(wrapper.get('[role="progressbar"]').attributes("aria-valuenow")).toBe("100");
       expect(document.documentElement.classList.contains("transicao-entrada")).toBe(true);
       await vi.advanceTimersByTimeAsync(2200);
       await flushPromises();
@@ -907,7 +910,28 @@ describe("initial views", () => {
     }
   });
 
+  it("plays the expiry alarm once when the question timer reaches zero", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+    vi.mocked(tocar).mockClear();
+    const tela = mount(MatchQuestion, { props: {
+      equipes: [], equipeAtiva: "A", tempo: 10, ativo: true,
+      questao: {
+        statement: "Escolha a alternativa",
+        payload: { alternatives: [{ id: "A", content: "Álcool" }], correct_alternative_id: "A" },
+      },
+    } });
+    try {
+      await vi.advanceTimersByTimeAsync(12000);
+      expect(vi.mocked(tocar).mock.calls.filter(([efeito]) => efeito === "tempo-esgotado")).toHaveLength(1);
+      expect(tela.emitted("resultado")[0][1].result).toBe("timeout");
+      expect(tela.find(".questao-resultado").exists()).toBe(false);
+    } finally {
+      tela.unmount();
+    }
+  });
+
   it("applies losses without deducting points and ends the feedback automatically", async () => {
+    atualizarPreferencia("justificativa", "automatica");
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
     const equipe = { letra: "A", pontos: 100, sequencia: 1, vidas: 3 };
     const tela = mount(MatchQuestion, { props: {
@@ -938,11 +962,12 @@ describe("initial views", () => {
     aplicarResultado(equipe, true);
     expect(equipe).toMatchObject({ pontos: 320, sequencia: 2, vidas: 1 });
     tela.unmount();
+    restaurarPreferencias();
   });
 
-  it("waits for the teacher to continue a manual justification", async () => {
+  it("waits for the teacher to continue a justification by default", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
-    atualizarPreferencia("justificativa", "manual");
+    restaurarPreferencias();
     const tela = mount(MatchQuestion, { props: {
       equipes: [], equipeAtiva: "A", tempo: 20, ativo: true,
       questao: {
@@ -961,7 +986,8 @@ describe("initial views", () => {
       expect(tela.emitted("avancar")).toBeUndefined();
       const continuar = tela.get(".justificativa-continuar");
       expect(continuar.text()).toBe("Clique na tela para continuar");
-      await continuar.trigger("click");
+      expect(continuar.element.tagName).toBe("SPAN");
+      window.dispatchEvent(new MouseEvent("click"));
       await vi.advanceTimersByTimeAsync(560);
       expect(tela.emitted("avancar")).toHaveLength(1);
     } finally {
@@ -1027,6 +1053,7 @@ describe("initial views", () => {
   });
 
   it.each(["click", " ", "Enter"])("skips the justification with %j and advances once", async (entrada) => {
+    atualizarPreferencia("justificativa", "automatica");
     vi.useFakeTimers();
     const tela = mount(MatchQuestion, { props: {
       equipes: [], equipeAtiva: "A", tempo: 20, ativo: true,
@@ -1054,6 +1081,7 @@ describe("initial views", () => {
       expect(tela.emitted("avancar")).toHaveLength(1);
     } finally {
       tela.unmount();
+      restaurarPreferencias();
     }
   });
 

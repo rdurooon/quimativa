@@ -178,18 +178,19 @@ onBeforeUnmount(() => {
 .sorteio {
   height: 100%;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(min-content, 1fr);
   gap: clamp(14px, 2.7cqh, 24px);
   padding: clamp(14px, 2.3cqw, 32px);
+  overflow-y: auto;
   color: var(--cor-principal-escura);
 }
 .sorteio-cabecalho {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
 }
 .sorteio-cabecalho img { width: clamp(50px, 6cqw, 74px); opacity: .25; }
-.sorteio-cabecalho h1 { font-size: calc(clamp(1.35rem, 3cqw, 2.2rem) * var(--escala-legibilidade)); }
+.sorteio-cabecalho h1 { font-size: calc(clamp(1.35rem, 3cqw, 2.2rem) * var(--escala-legibilidade)); text-align: center; }
 .sorteio-conteudo {
   width: min(100%, 1140px);
   height: 100%;
@@ -202,7 +203,7 @@ onBeforeUnmount(() => {
 .sorteio-equipes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
+  grid-auto-rows: minmax(min-content, 1fr);
   gap: clamp(10px, 1.6cqw, 20px);
   height: 100%;
   min-height: 0;
@@ -212,7 +213,9 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   min-height: 0;
-  padding: clamp(10px, 1.6cqw, 22px);
+  min-width: 0;
+  padding: clamp(7px, 1.6cqh, 18px);
+  text-align: center;
   border: 3px solid var(--cor-principal);
   border-radius: 24px;
   background: var(--cor-superficie);
@@ -248,7 +251,7 @@ onBeforeUnmount(() => {
 }
 .sorteio-equipe h2 { font-size: calc(clamp(1.1rem, 2cqw, 1.65rem) * var(--escala-legibilidade)); }
 .sorteio-equipe p { margin: 6px 0; font-weight: 700; }
-.sorteio-equipe :deep(.lista-equipe) { color: var(--cor-texto); }
+.sorteio-equipe :deep(.lista-equipe) { min-height: 2.25em; color: var(--cor-texto); }
 .sorteio-duas-equipes :deep(.lista-equipe) { font-size: calc(clamp(1rem, 1.85cqw, 1.45rem) * var(--escala-legibilidade)); }
 .sorteio-roleta {
   width: 100%;
@@ -319,7 +322,11 @@ onBeforeUnmount(() => {
   .sorteio-conteudo { gap: 12px; }
   .sorteio-equipe { padding: 8px; }
 }
-@container partida (max-width: 440px) {
-  .sorteio-cabecalho { grid-template-columns: auto 1fr; gap: 10px; }
+@container partida (max-width: 530px) {
+  .sorteio-cabecalho { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  .sorteio-conteudo { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 1fr) auto; }
+  .sorteio-equipe p { margin: 2px 0; }
+  .sorteio-duas-equipes .sorteio-icone { width: 42px; height: 42px; margin-bottom: 4px; }
+  .sorteio-roleta { max-width: min(235px, 34cqh); }
 }
 </style>

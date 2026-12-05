@@ -17,7 +17,7 @@ PADRAO = {
     "janela": "lembrar",
     "movimento": "sistema",
     "pularAbertura": False,
-    "justificativa": "automatica",
+    "justificativa": "manual",
     "tamanhoPartida": "padrao",
     "altoContraste": False,
 }

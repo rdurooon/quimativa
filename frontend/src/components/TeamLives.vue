@@ -18,14 +18,15 @@ defineProps({
 <style scoped>
 .equipe-vidas {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 5px;
-  flex-shrink: 0;
+  max-width: 100%;
   color: var(--cor-principal);
 }
 .equipe-vidas svg {
-  width: calc(clamp(14px, 1.65cqw, 21px) * var(--escala-legibilidade));
-  height: calc(clamp(14px, 1.65cqw, 21px) * var(--escala-legibilidade));
+  width: calc(clamp(17px, 1.8cqw, 24px) * var(--escala-legibilidade));
+  height: calc(clamp(17px, 1.8cqw, 24px) * var(--escala-legibilidade));
   fill: currentColor;
 }
 .ultima-vida svg:not(.coracao-leave-active) { animation: pulsar 900ms ease-in-out infinite; }

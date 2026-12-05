@@ -25,7 +25,7 @@ const etapaTutorial = ref("");
 const menu = ref(null);
 const botaoTutorial = ref(null);
 let rolagemAntesDoTutorial = 0;
-let finalizandoTutorial = false;
+const finalizandoTutorial = ref(false);
 const itensTutorial = {
   questions: { titulo: "Banco de questões", descricao: "Consulte e crie questões de química orgânica." },
   history: { titulo: "Histórico de partidas", descricao: "Reveja placares e respostas de partidas anteriores." },
@@ -41,24 +41,24 @@ function abrirTutorial() {
 }
 
 async function avancarTutorial() {
-  if (finalizandoTutorial || !etapaTutorial.value) return;
+  if (finalizandoTutorial.value || !etapaTutorial.value) return;
   void tocarClique();
   if (etapaTutorial.value === "introducao") {
     etapaTutorial.value = "menu";
     return;
   }
-  finalizandoTutorial = true;
+  finalizandoTutorial.value = true;
   try {
     await transition?.cover();
   } finally {
     await fecharTutorial();
     await transition?.reveal();
-    finalizandoTutorial = false;
+    finalizandoTutorial.value = false;
   }
 }
 
 function cancelarTutorial() {
-  if (!finalizandoTutorial) void fecharTutorial();
+  if (!finalizandoTutorial.value) void fecharTutorial();
 }
 
 async function fecharTutorial() {
@@ -220,6 +220,7 @@ onMounted(() => {
 
     <MenuTutorial
       :etapa="etapaTutorial"
+      :progresso="finalizandoTutorial ? 100 : etapaTutorial === 'menu' ? 50 : 0"
       :logo="logoUrl"
       :itens="itensTutorial"
       @avancar="avancarTutorial"

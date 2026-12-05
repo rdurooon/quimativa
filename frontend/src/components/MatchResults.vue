@@ -126,7 +126,7 @@ onMounted(() => tocar('resultado-final'));
 .resultado-grupo, .resultado-taca { width: calc(clamp(42px, 7cqw, 78px) * var(--escala-legibilidade)); height: calc(clamp(42px, 7cqw, 78px) * var(--escala-legibilidade)); }
 .resultado-taca { fill: #ffe08a; stroke: #9b650a; filter: drop-shadow(0 3px 5px #9b650a38); }
 .resultado-podio {
-  height: var(--podio-altura);
+  min-height: var(--podio-altura);
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   padding: clamp(9px, 2cqw, 22px);
   border: 3px solid var(--podio-borda); border-radius: 22px 22px 12px 12px;
@@ -136,9 +136,10 @@ onMounted(() => tocar('resultado-final'));
 .resultado-posicao-1 .resultado-podio { box-shadow: 0 0 22px color-mix(in srgb, var(--cor-ambar) 25%, transparent); }
 .resultado-lugar { font-size: calc(clamp(1.05rem, 2.35cqw, 1.95rem) * var(--escala-legibilidade)); text-transform: uppercase; }
 .resultado-alunos {
+  min-height: 2.25em;
   text-align: left; font-size: calc(clamp(.88rem, 1.45cqw, 1.18rem) * var(--escala-legibilidade));
 }
-.resultado-pontos { display: grid; font-weight: 700; }
+.resultado-pontos { display: grid; flex: none; font-weight: 700; }
 .resultado-pontos strong { font-size: calc(clamp(1.4rem, 3.5cqw, 3rem) * var(--escala-legibilidade)); line-height: 1; font-variant-numeric: tabular-nums; }
 .resultado-festa { position: relative; }
 .resultado-confetes { position: absolute; inset: 0; pointer-events: none; }

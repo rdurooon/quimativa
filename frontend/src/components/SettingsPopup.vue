@@ -138,7 +138,7 @@ function ativarCheckbox(evento) {
         <h2 id="preferencias-sobre"><Info aria-hidden="true" /> Sobre</h2>
         <div class="preferencias-rodape">
           <div>
-            <span>Quimativa · v0.10.1a</span>
+            <span>Quimativa · v0.11.1a</span>
             <a href="https://github.com/rdurooon/quimativa" target="_blank" rel="noopener noreferrer">
               Repositório no GitHub <ExternalLink aria-hidden="true" />
             </a>
@@ -177,6 +177,8 @@ function ativarCheckbox(evento) {
   padding: 4px clamp(14px, 2.5cqw, 30px) 22px;
   scroll-padding-block: 12px;
   text-align: left;
+  font-size: calc(1.05rem * var(--escala-legibilidade));
+  overflow-wrap: anywhere;
 }
 .preferencias-secao {
   display: grid;
@@ -191,7 +193,7 @@ function ativarCheckbox(evento) {
   align-items: center;
   gap: 10px;
   color: var(--cor-principal-escura);
-  font-size: 1.12rem;
+  font-size: 1.15em;
 }
 .preferencias svg { width: 1.1em; height: 1.1em; flex: none; }
 .preferencias-rotulo { display: block; margin-bottom: 6px; font-weight: 700; }
@@ -208,7 +210,7 @@ function ativarCheckbox(evento) {
   background: var(--cor-superficie);
   cursor: pointer;
 }
-.preferencias-check input { width: 20px; height: 20px; flex: none; accent-color: var(--cor-principal); }
+.preferencias-check input { width: 1.25em; height: 1.25em; font: inherit; flex: none; accent-color: var(--cor-principal); }
 .preferencias-contraste { align-self: end; }
 .preferencias select, .preferencias-botao {
   min-height: 46px;
@@ -219,7 +221,7 @@ function ativarCheckbox(evento) {
   color: var(--cor-texto);
   font: inherit;
 }
-.preferencias select { width: 100%; height: 46px; }
+.preferencias select { width: 100%; }
 .volume, .preferencias-rodape, .preferencias-erro {
   display: flex;
   flex-wrap: wrap;
@@ -240,7 +242,7 @@ function ativarCheckbox(evento) {
 .preferencias-botao:disabled { opacity: .6; cursor: default; }
 .preferencias-rodape > div { display: grid; gap: 4px; }
 .preferencias-erro { color: var(--cor-vermelho-escuro); }
-@container aplicativo (max-width: 620px) {
+@container aplicativo (max-width: 700px) {
   .preferencias-grade { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

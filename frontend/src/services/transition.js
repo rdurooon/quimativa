@@ -51,16 +51,25 @@ function massPath(index) {
 }
 
 function createLayer(index) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 1000 1400');
-  svg.setAttribute('preserveAspectRatio', 'none');
-  svg.classList.add('transicao-camada');
-  svg.innerHTML = `<path fill="var(${COLORS[index]})" d="${massPath(index)}"/>${
-    index === 2
-      ? '<g class="transicao-quimica"><circle class="transicao-bolha-svg" cx="230" cy="500" r="10"/><circle class="transicao-bolha-svg" cx="810" cy="720" r="6"/><path class="transicao-molecula" d="m640 470 28-16 28 16v32l-28 16-28-16z m28-16v-28 m28 44 26 15 m-54 13-25 16"/></g>'
-      : ''
-  }`;
-  return svg;
+  const layer = document.createElement('div');
+  layer.className = 'transicao-camada';
+  layer.innerHTML = `
+    <svg viewBox="0 0 1000 1400" preserveAspectRatio="none">
+      <path fill="var(${COLORS[index]})" d="${massPath(index)}"/>
+    </svg>
+  `;
+  if (index === 2) {
+    layer.insertAdjacentHTML('beforeend', `
+      <div class="transicao-quimica">
+        <svg viewBox="0 0 1000 1400" preserveAspectRatio="none">
+          <circle class="transicao-bolha-svg" cx="230" cy="500" r="10"/>
+          <circle class="transicao-bolha-svg" cx="810" cy="720" r="6"/>
+          <path class="transicao-molecula" d="m640 470 28-16 28 16v32l-28 16-28-16z m28-16v-28 m28 44 26 15 m-54 13-25 16"/>
+        </svg>
+      </div>
+    `);
+  }
+  return layer;
 }
 
 export function initializeTransition({

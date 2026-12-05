@@ -227,9 +227,10 @@ const selecionarAcertos = (valor) => selecionarValor('acertosDesafio', acertosPe
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--escala-legibilidade));
 }
-.configuracao-grupo h2 svg { width: 1em; height: 1em; }
+.configuracao-grupo h2 svg { width: 1.15em; height: 1.15em; flex: none; }
+.configuracoes :deep(.opcao) { font-size: calc(1.2rem * var(--escala-legibilidade)); }
 .configuracoes :deep(.campo-rotulo) {
   float: none;
   margin-bottom: 6px;
@@ -245,6 +246,6 @@ footer .btn {
 }
 @container partida (max-width: 650px) {
   .configuracoes { --largura-opcao: 0; }
-  .configuracoes :deep(.opcao) { padding-inline: 8px; font-size: 1rem; }
+  .configuracoes :deep(.opcao) { padding-inline: 8px; font-size: calc(1rem * var(--escala-legibilidade)); }
 }
 </style>
