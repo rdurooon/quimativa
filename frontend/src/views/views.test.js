@@ -65,13 +65,16 @@ describe("initial views", () => {
     atualizarPreferencia("movimento", "reduzido");
     const equipes = ["A", "B"].map((letra) => ({ letra, vidas: 3, alunos: [], pontos: 0, sequencia: 0 }));
     const equipe = mount(FirstTeamDraw, { props: { equipes, primeiraEquipe: "B", ativo: true } });
-    const minigame = mount(MinigameDraw, { props: { equipes, equipeAtiva: "B", ativo: true } });
+    const minigame = mount(MinigameDraw, {
+      props: { equipes, equipeAtiva: "B", equipeAnterior: "A", ordemAleatoria: true, ativo: true },
+    });
     try {
       await equipe.vm.$nextTick();
       const setor = equipe.get(".roleta-rotulo-ativo").text();
       const item = minigame.get(".minigame-sorteado").text();
       expect(equipe.find(".roleta-girando").exists()).toBe(false);
       expect(minigame.find(".minigame-faixa-girando").exists()).toBe(false);
+      expect(minigame.find(".minigame-equipe-apontada").exists()).toBe(false);
       await vi.advanceTimersByTimeAsync(350);
       expect(equipe.get(".roleta-rotulo-ativo").text()).not.toBe(setor);
       expect(minigame.get(".minigame-sorteado").text()).not.toBe(item);
@@ -223,11 +226,14 @@ describe("initial views", () => {
     wrapper.unmount();
   });
 
-  it("presents the tutorial and explains all five menu options in one scene", async () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  it.each(["Continuar a partida", "Finalizar tutorial"])("guides a practice match through the first question and lets the player choose %s", async (acaoFinal) => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
     const router = createTestRouter();
     await router.push("/menu");
-    const wrapper = mount(MenuView, { attachTo: document.body, global: { plugins: [router] } });
+    const wrapper = mount(RouterView, {
+      attachTo: document.body,
+      global: { plugins: [router], stubs: { transition: false } },
+    });
     try {
       const tutorial = wrapper.get(".menu-tutorial");
       await tutorial.trigger("click");
@@ -236,9 +242,9 @@ describe("initial views", () => {
       expect(wrapper.get(".tutorial-dica").text()).toBe("Clique para continuar");
       expect(wrapper.get('[role="progressbar"]').attributes("aria-valuenow")).toBe("0");
       await wrapper.get(".tutorial-cena").trigger("keydown", { key: "Enter" });
-      expect(wrapper.get(".tutorial-dica").text()).toBe("Finalizar tutorial");
-      expect(wrapper.get('[role="progressbar"]').attributes("aria-valuenow")).toBe("50");
-      expect(wrapper.get(".tutorial-cena h1").text()).toBe("Opções do menu");
+      expect(wrapper.get(".tutorial-dica").text()).toBe("Continuar para a partida rápida");
+      expect(wrapper.get('[role="progressbar"]').attributes("aria-valuenow")).toBe("15");
+      expect(wrapper.get(".tutorial-cena .sr-only h1").text()).toBe("Opções do menu");
       expect(wrapper.findAll(".tutorial-cena dt").map((item) => item.text())).toEqual([
         "Banco de questões", "Histórico de partidas", "Configurações",
         "Iniciar partida rápida", "Configurar partida",
@@ -246,18 +252,115 @@ describe("initial views", () => {
       expect(wrapper.findAll(".menu-tutorial-descricao")).toHaveLength(3);
       expect(wrapper.get(".partida-rapida .cartao-tutorial-texto").text()).toContain("Inscreva as equipes");
       await wrapper.get(".tutorial-cena").trigger("click");
-      expect(wrapper.get('[role="progressbar"]').attributes("aria-valuenow")).toBe("100");
-      expect(document.documentElement.classList.contains("transicao-entrada")).toBe(true);
+      await flushPromises();
+      await vi.waitFor(() => expect(wrapper.find(".tutorial-cena").exists()).toBe(false));
+      expect(document.activeElement).toBe(wrapper.get(".partida-rapida").element);
+      expect(wrapper.get(".partida-configurada").attributes()).toHaveProperty("inert");
+      expect(wrapper.get(".tutorial-popup").text()).toContain("partida de treino");
+
+      await wrapper.get(".partida-rapida").trigger("click");
       await vi.advanceTimersByTimeAsync(2200);
       await flushPromises();
-      expect(wrapper.find(".tutorial-cena").exists()).toBe(false);
-      expect(wrapper.get(".menu-conteudo").attributes()).not.toHaveProperty("inert");
-      expect(document.activeElement).toBe(tutorial.element);
-      expect(router.currentRoute.value.path).toBe("/menu");
+      expect(router.currentRoute.value.path).toBe("/game/quick");
+      expect(wrapper.get(".tutorial-popup").text()).toContain("20 segundos");
+      expect(wrapper.get(".inscricao-equipes").attributes()).toHaveProperty("inert");
+      await wrapper.get(".tutorial-acoes .btn").trigger("click");
+      await flushPromises();
+      const comecar = wrapper.get(".inscricao-comecar");
+      const adicionar = async (letra, nome) => {
+        const formulario = wrapper.get(`[data-equipe="${letra}"]`);
+        await formulario.get("input").setValue(nome);
+        await formulario.trigger("submit");
+        await flushPromises();
+      };
+      expect(document.activeElement).toBe(wrapper.get('[data-equipe="A"] input').element);
+      await adicionar("A", "Ana");
+      expect(comecar.element.disabled).toBe(true);
+      await adicionar("A", "Alice");
+      expect(document.activeElement).toBe(wrapper.get('[data-equipe="B"] input').element);
+      await adicionar("B", "Bruno");
+      expect(comecar.element.disabled).toBe(true);
+      await adicionar("B", "Bia");
+      expect(comecar.element.disabled).toBe(false);
+      expect(document.activeElement).toBe(comecar.element);
 
-      await tutorial.trigger("click");
-      await wrapper.get(".tutorial-cena").trigger("keydown", { key: "Escape" });
-      expect(wrapper.find(".tutorial-cena").exists()).toBe(false);
+      const registrosAntes = vi.mocked(iniciarPartida).mock.calls.length;
+      const consultasAntes = vi.mocked(listarQuestoes).mock.calls.length;
+      const aleatorio = vi.spyOn(Math, "random").mockReturnValue(0);
+      try {
+        await comecar.trigger("click");
+      } finally {
+        aleatorio.mockRestore();
+      }
+      expect(document.querySelector(".popup-acao-confirmar")).toBeNull();
+      await vi.waitFor(() => expect(wrapper.find(".roleta-girando").exists()).toBe(true));
+      expect(wrapper.get(".sorteio-tutorial h2").text()).toBe("Sorteio de equipes");
+      expect(wrapper.find(".tutorial-popup").exists()).toBe(false);
+      await wrapper.get(".roleta-girando").trigger("animationend");
+      await vi.advanceTimersByTimeAsync(1000);
+
+      await vi.waitFor(() => expect(wrapper.get(".tutorial-popup h2").text()).toBe("Cartões das equipes"));
+      expect(wrapper.find(".minigame-faixa-girando").exists()).toBe(false);
+      await wrapper.get(".minigame-faixa").trigger("animationend");
+      await vi.advanceTimersByTimeAsync(6000);
+      expect(wrapper.find(".minigame-sorteado").exists()).toBe(false);
+      expect(listarQuestoes).toHaveBeenCalledTimes(consultasAntes);
+
+      await wrapper.get(".tutorial-acoes .btn").trigger("click");
+      expect(wrapper.get(".tutorial-popup h2").text()).toBe("Pontuação e sequência");
+      await wrapper.get(".tutorial-acoes .btn").trigger("click");
+      expect(wrapper.get(".tutorial-popup h2").text()).toBe("Sorteio de minigames");
+      expect(wrapper.findAll(".minigame-tutorial-catalogo li")).toHaveLength(6);
+      expect(wrapper.find(".minigame-faixa-girando").exists()).toBe(false);
+
+      await wrapper.get(".tutorial-acoes .btn").trigger("click");
+      expect(wrapper.find(".tutorial-popup").exists()).toBe(false);
+      expect(wrapper.find(".minigame-faixa-girando").exists()).toBe(true);
+      listarQuestoes.mockResolvedValueOnce({ items: [{ id: "treino", difficulty: 2 }], total: 1 });
+      obterQuestao.mockResolvedValueOnce({
+        id: "treino",
+        minigame_name: "Identificação de função orgânica",
+        statement: "Qual é a função orgânica?",
+        explanation: "A estrutura tem uma hidroxila ligada a um carbono saturado.",
+        payload: {
+          alternatives: [{ id: "A", label: "Álcool" }, { id: "B", label: "Cetona" }],
+          correct_alternative_id: "A",
+        },
+      });
+      await wrapper.get(".minigame-faixa-girando").trigger("animationend");
+      expect(wrapper.get(".minigame-sorteado").text()).toBe("Identificação de função orgânica");
+      await vi.advanceTimersByTimeAsync(1500);
+      await vi.waitFor(() => expect(wrapper.get(".tutorial-popup h2").text()).toBe("A questão"));
+      expect(listarQuestoes).toHaveBeenLastCalledWith({ minigame_type: "identification", limite: 200, deslocamento: 0 });
+
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "1" }));
+      await vi.advanceTimersByTimeAsync(25000);
+      expect(wrapper.get(".questao-tempo strong").text()).toBe("20 s");
+      expect(wrapper.findAll(".questao-alternativa:disabled")).toHaveLength(2);
+      expect(wrapper.find(".questao-tempo-correndo, .opcao-correta").exists()).toBe(false);
+      for (const titulo of ["Alternativas", "Cronômetro", "Equipe e placar", "Tutorial concluído"]) {
+        await wrapper.get(".tutorial-acoes .btn").trigger("click");
+        expect(wrapper.get(".tutorial-popup h2").text()).toBe(titulo);
+        expect(wrapper.get(".questao-tempo strong").text()).toBe("20 s");
+      }
+
+      const escolha = wrapper.findAll(".tutorial-acoes button").find((botao) => botao.text() === acaoFinal);
+      await escolha.trigger("click");
+      if (acaoFinal === "Continuar a partida") {
+        expect(wrapper.find(".tutorial-popup").exists()).toBe(false);
+        expect(wrapper.findAll(".questao-alternativa:enabled")).toHaveLength(2);
+        await vi.advanceTimersByTimeAsync(1000);
+        expect(wrapper.get(".questao-tempo strong").text()).toBe("19 s");
+        const correta = wrapper.findAll(".questao-alternativa").find((botao) => botao.text().includes("Álcool"));
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: correta.get(".questao-numero").text() }));
+        await flushPromises();
+        expect(wrapper.get(".opcao-correta").text()).toContain("Álcool");
+      } else {
+        await vi.advanceTimersByTimeAsync(2200);
+        expect(router.currentRoute.value.path).toBe("/menu");
+        expect(wrapper.find(".questao-partida").exists()).toBe(false);
+      }
+      expect(iniciarPartida).toHaveBeenCalledTimes(registrosAntes);
     } finally {
       wrapper.unmount();
     }
@@ -669,7 +772,12 @@ describe("initial views", () => {
         expect(questao.props("anunciarDesafio")).toBe(acertos + 1 === limite);
         questao.vm.$emit("avancar");
         await flushPromises();
-        if (acertos + 1 < limite) await responder(await abrirQuestao(), true);
+        if (acertos + 1 < limite) {
+          expect(tela.getComponent(MinigameDraw).props()).toMatchObject({
+            equipeAnterior: "A", equipeAtiva: "B", ordemAleatoria: false,
+          });
+          await responder(await abrirQuestao(), true);
+        }
       }
 
       expect(tela.findComponent(MatchResults).exists()).toBe(false);
@@ -822,9 +930,129 @@ describe("initial views", () => {
     game.unmount();
   });
 
+  it("offers confirmed exit on both draws and the question and records abandonment once", async () => {
+    vi.useFakeTimers();
+    const router = createTestRouter();
+    await router.push("/game/quick");
+    const tela = mount(RouterView, {
+      attachTo: document.body,
+      global: { plugins: [router], stubs: { FirstTeamDraw: true, MinigameDraw: true, MatchQuestion: true } },
+    });
+    const dialogo = () => document.querySelector('[role="dialog"][aria-label="Deseja sair durante a partida?"]');
+    const abandonosAntes = abandonarPartida.mock.calls.length;
+    listarQuestoes.mockResolvedValueOnce({ items: [{ id: "q1", difficulty: 2 }], total: 1 });
+    obterQuestao.mockResolvedValueOnce({ id: "q1" });
+    try {
+      for (const letra of ["A", "B"]) {
+        const formulario = tela.get(`[data-equipe="${letra}"]`);
+        await formulario.get("input").setValue(`Aluno ${letra}`);
+        await formulario.trigger("submit");
+      }
+      await tela.get(".inscricao-comecar").trigger("click");
+      document.querySelector(".popup-acao-confirmar").click();
+      await flushPromises();
+      await tela.get(".partida-sair").trigger("click");
+      expect(dialogo().textContent).toContain("registrada como abandonada");
+      dialogo().querySelector(".popup-acao-cancelar").click();
+      await flushPromises();
+      expect(tela.findComponent(FirstTeamDraw).exists()).toBe(true);
+      tela.getComponent(FirstTeamDraw).vm.$emit("concluido");
+      await flushPromises();
+      await tela.get(".partida-sair").trigger("click");
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      await flushPromises();
+      expect(tela.findComponent(MinigameDraw).exists()).toBe(true);
+      tela.getComponent(MinigameDraw).vm.$emit("selecionado");
+      await vi.advanceTimersByTimeAsync(1500);
+
+      const questao = tela.getComponent(MatchQuestion);
+      await tela.get(".partida-sair").trigger("click");
+      expect(questao.props("pausada")).toBe(true);
+      dialogo().querySelector(".popup-acao-cancelar").click();
+      await flushPromises();
+      expect(questao.props("pausada")).toBe(false);
+      expect(abandonarPartida).toHaveBeenCalledTimes(abandonosAntes);
+      questao.vm.$emit("resultado", true, { result: "correct" });
+      await flushPromises();
+      await tela.get(".partida-sair").trigger("click");
+      dialogo().querySelector(".popup-acao-confirmar").click();
+      await vi.advanceTimersByTimeAsync(2200);
+      expect(router.currentRoute.value.path).toBe("/menu");
+      expect(abandonarPartida).toHaveBeenCalledTimes(abandonosAntes + 1);
+      expect(abandonarPartida).toHaveBeenLastCalledWith(expect.any(String), { turn_count: 1, winner: null });
+    } finally {
+      tela.unmount();
+    }
+  });
+
+  it("pauses the question clock and ignores number keys while the exit prompt is open", async () => {
+    vi.useFakeTimers({ toFake: ["performance", "setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
+    const tela = mount(MatchQuestion, { props: {
+      equipes: [], equipeAtiva: "A", tempo: 20, ativo: true,
+      questao: {
+        statement: "Escolha a alternativa",
+        payload: { alternatives: [{ id: "A", label: "Certa" }], correct_alternative_id: "A" },
+      },
+    } });
+    try {
+      await vi.advanceTimersByTimeAsync(4000);
+      await tela.setProps({ pausada: true });
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "1" }));
+      await vi.advanceTimersByTimeAsync(25000);
+      expect(tela.get(".questao-tempo strong").text()).toBe("16 s");
+      expect(tela.emitted("resultado")).toBeUndefined();
+      await tela.setProps({ pausada: false });
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(tela.get(".questao-tempo strong").text()).toBe("15 s");
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "1" }));
+      expect(tela.emitted("resultado")[0][1].time_spent_ms).toBe(5000);
+    } finally {
+      tela.unmount();
+    }
+  });
+
+  it("places the surviving team first when both teams finish at zero", async () => {
+    vi.useFakeTimers();
+    const router = createTestRouter();
+    await router.push({
+      path: "/game/teams",
+      state: { configuracaoPartida: { configuracao: { ...PADRAO, vidas: 1 } } },
+    });
+    const tela = mount(RouterView, {
+      global: { plugins: [router], stubs: { FirstTeamDraw: true, MinigameDraw: true, MatchQuestion: true } },
+    });
+    const aleatorio = vi.spyOn(Math, "random").mockReturnValue(0);
+    listarQuestoes.mockResolvedValueOnce({ items: [{ id: "q1", difficulty: 2 }], total: 1 });
+    obterQuestao.mockResolvedValueOnce({ id: "q1" });
+    try {
+      for (const letra of ["A", "B"]) {
+        const formulario = tela.get(`[data-equipe="${letra}"]`);
+        await formulario.get("input").setValue(`Aluno ${letra}`);
+        await formulario.trigger("submit");
+      }
+      await tela.get(".inscricao-comecar").trigger("click");
+      document.querySelector(".popup-acao-confirmar").click();
+      await flushPromises();
+      tela.getComponent(FirstTeamDraw).vm.$emit("concluido");
+      await flushPromises();
+      tela.getComponent(MinigameDraw).vm.$emit("selecionado");
+      await vi.advanceTimersByTimeAsync(1500);
+      const questao = tela.getComponent(MatchQuestion);
+      expect(questao.props("equipeAtiva")).toBe("A");
+      questao.vm.$emit("resultado", false, { result: "wrong" });
+      questao.vm.$emit("avancar");
+      await flushPromises();
+      expect(tela.get(".resultado-posicao-1").text()).toContain("Equipe B");
+      expect(tela.get(".resultado-posicao-2").text()).toContain("Equipe A");
+    } finally {
+      tela.unmount();
+      aleatorio.mockRestore();
+    }
+  });
+
   it.each([2, 3, 4])("shows %i podiums and the champion's trophy", async (quantidade) => {
     const classificacao = ["C", "A", "B", "D"].slice(0, quantidade).map((letra, indice) => ({
-      letra, pontos: 400 - indice * 100, alunos: [{ id: letra, nome: `Aluno ${letra}` }],
+      letra, colocacao: indice + 1, pontos: 400 - indice * 100, alunos: [{ id: letra, nome: `Aluno ${letra}` }],
     }));
     const tela = mount(MatchResults, { props: { classificacao } });
     expect(tela.findAll(".resultado-podio")).toHaveLength(quantidade);
@@ -1082,6 +1310,57 @@ describe("initial views", () => {
     } finally {
       tela.unmount();
       restaurarPreferencias();
+    }
+  });
+
+  it.each([false, true])("starts the minigame draw only after the team handoff (random: %s)", async (ordemAleatoria) => {
+    vi.useFakeTimers();
+    const tela = mount(MinigameDraw, {
+      props: {
+        equipes: ["A", "B", "C"].map((letra) => ({
+          letra, alunos: [], pontos: 0, sequencia: 0, vidas: letra === "A" && ordemAleatoria ? 0 : 3,
+        })),
+        equipeAnterior: "A",
+        equipeAtiva: "C",
+        minigame: "identification",
+        ordemAleatoria,
+      },
+    });
+    const equipe = (letra) => tela.get(`[aria-label="Equipe ${letra}"]`);
+    try {
+      await tela.setProps({ ativo: true });
+      expect(tela.find(".minigame-faixa-girando").exists()).toBe(false);
+      await tela.get(".minigame-faixa").trigger("animationend");
+      expect(tela.emitted("selecionado")).toBeUndefined();
+
+      if (ordemAleatoria) {
+        expect(tela.get("h1").text()).toBe("Sorteio da próxima equipe");
+        const destaques = new Set();
+        for (const intervalo of [0, 90, 100, 130]) {
+          await vi.advanceTimersByTimeAsync(intervalo);
+          destaques.add(tela.get(".minigame-equipe-apontada").attributes("aria-label"));
+          expect(tela.find(".minigame-faixa-girando").exists()).toBe(false);
+        }
+        expect([...destaques].sort()).toEqual(["Equipe B", "Equipe C"]);
+        await vi.advanceTimersByTimeAsync(180);
+        expect(equipe("C").classes()).toContain("minigame-equipe-apontada");
+        await vi.advanceTimersByTimeAsync(329);
+        expect(equipe("C").classes()).toContain("minigame-equipe-apontada");
+        expect(tela.find(".minigame-faixa-girando").exists()).toBe(false);
+        await vi.advanceTimersByTimeAsync(1);
+        expect(tela.find(".minigame-equipe-apontada").exists()).toBe(false);
+      } else {
+        expect(equipe("A").classes()).toContain("minigame-equipe-saindo");
+        await vi.advanceTimersByTimeAsync(280);
+        expect(equipe("C").classes()).toContain("minigame-equipe-entrando");
+      }
+      expect(equipe("C").classes()).toContain("minigame-equipe-ativa");
+      expect(tela.find(".minigame-faixa-girando").exists()).toBe(false);
+      await vi.advanceTimersByTimeAsync(280);
+      expect(tela.find(".minigame-faixa-girando").exists()).toBe(true);
+      expect(tela.emitted("selecionado")).toBeUndefined();
+    } finally {
+      tela.unmount();
     }
   });
 

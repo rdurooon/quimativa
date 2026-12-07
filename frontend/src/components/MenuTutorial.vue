@@ -113,7 +113,7 @@ watch(() => props.etapa, async (etapa) => {
 
       <div ref="dica" class="tutorial-indicador">
         <span id="tutorial-dica" class="tutorial-dica" role="tooltip">
-          {{ etapa === 'introducao' ? 'Clique para continuar' : 'Finalizar tutorial' }}
+          {{ etapa === 'introducao' ? 'Clique para continuar' : 'Continuar para a partida rápida' }}
         </span>
         <div class="tutorial-progresso">
           <div

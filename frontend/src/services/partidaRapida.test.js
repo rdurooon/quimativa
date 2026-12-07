@@ -1,10 +1,34 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { listarQuestoes, obterQuestao } from './questoes';
 import { PADRAO, PREDEFINICOES } from './configuracaoPartida';
-import { avancarOrdem, desbloqueouDesafio, MINIGAMES, minigameDoTurno, sortearQuestao, tempoDoTurno } from './partidaRapida';
+import { avancarOrdem, classificarEquipes, desbloqueouDesafio, MINIGAMES, minigameDoTurno, selecionarMinigameDoTurno, sortearQuestao, tempoDoTurno } from './partidaRapida';
 
 vi.mock('./questoes', () => ({ listarQuestoes: vi.fn(), obterQuestao: vi.fn() }));
 afterEach(() => vi.restoreAllMocks());
+
+it('desempata as equipes em cada faixa de pontuação pela ordem de eliminação', () => {
+  const classificacao = classificarEquipes([
+    { letra: 'A', pontos: 220, ordemEliminacao: 1 },
+    { letra: 'B', pontos: 220 },
+    { letra: 'C', pontos: 100, ordemEliminacao: 3 },
+    { letra: 'D', pontos: 100, ordemEliminacao: 2 },
+  ]);
+  expect(classificacao.map(({ letra, colocacao }) => [letra, colocacao])).toEqual([
+    ['B', 1], ['A', 2], ['C', 3], ['D', 4],
+  ]);
+});
+
+it('preserva a vitória direta e a colocação compartilhada entre equipes ainda ativas', () => {
+  const classificacao = classificarEquipes([
+    { letra: 'A', pontos: 220 },
+    { letra: 'B', pontos: 220 },
+    { letra: 'C', pontos: 100 },
+    { letra: 'D', pontos: 220, ordemEliminacao: 1 },
+  ], 'C');
+  expect(classificacao.map(({ letra, colocacao }) => [letra, colocacao])).toEqual([
+    ['C', 1], ['A', 2], ['B', 2], ['D', 4],
+  ]);
+});
 
 it.each([[10, 1, 5], [15, 1, 8], [20, 2, 10], [30, 3, 15], [40, 4, 20], [60, 6, 30]])(
   'uses the configured reduction for %is, down to the minimum', (tempo, reducao, minimo) => {
@@ -75,6 +99,40 @@ describe('turn order', () => {
     expect(proxima(jogo)).toBe('B');
     expect(jogo.rodada).toBe(1);
     expect(proxima(jogo)).toBe('A');
+  });
+
+  it('avoids consecutive minigames in random rounds without changing team order', () => {
+    const aleatorio = vi.spyOn(Math, 'random');
+    let estado = 12102;
+    aleatorio.mockImplementation(() => {
+      estado = (Math.imul(1664525, estado) + 1013904223) >>> 0;
+      return estado / 4294967296;
+    });
+    let substituicoes = 0;
+    for (let tamanho = 2; tamanho <= 4; tamanho++) {
+      for (let tentativa = 0; tentativa < 10; tentativa++) {
+        const jogo = partida(true, ['A', 'B', 'C', 'D'].slice(0, tamanho));
+        let rodada = -1;
+        const sorteados = new Set();
+        for (let turno = 0; turno < 45; turno++) {
+          if (jogo.rodada !== rodada) {
+            sorteados.clear();
+            rodada = jogo.rodada;
+          }
+          const previsto = minigameDoTurno(jogo.ciclo, rodada, jogo.indice);
+          const escolhido = selecionarMinigameDoTurno(jogo);
+          expect(escolhido).toBeTruthy();
+          expect(escolhido).not.toBe(jogo.minigame);
+          expect(sorteados.has(escolhido)).toBe(false);
+          if (escolhido !== previsto) substituicoes++;
+          sorteados.add(escolhido);
+          jogo.minigame = escolhido;
+          if (tamanho > 2 && turno === 12) jogo.equipes[jogo.indice].vidas = 0;
+          proxima(jogo);
+        }
+      }
+    }
+    expect(substituicoes).toBeGreaterThan(0);
   });
 });
 

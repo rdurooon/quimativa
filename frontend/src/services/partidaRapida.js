@@ -36,6 +36,16 @@ export function minigameDoTurno(ciclo, rodada, indice) {
   return ciclo[(indice + ciclo.length - (rodada % ciclo.length)) % ciclo.length];
 }
 
+export function selecionarMinigameDoTurno(jogo) {
+  const previsto = minigameDoTurno(jogo.ciclo, jogo.rodada, jogo.indice);
+  if (!jogo.configuracao.ordemAleatoria || previsto !== jogo.minigame) return previsto;
+  const reservados = new Set(jogo.pendentes.map((letra) =>
+    minigameDoTurno(jogo.ciclo, jogo.rodada, jogo.ordem.indexOf(letra)),
+  ));
+  // Preserve os minigames previstos para as outras equipes da rodada.
+  return jogo.ciclo.find((id) => id !== previsto && !reservados.has(id));
+}
+
 export function aplicarResultado(equipe, acertou) {
   if (acertou) {
     equipe.sequencia++;
@@ -44,6 +54,20 @@ export function aplicarResultado(equipe, acertou) {
     equipe.sequencia = 0;
     equipe.vidas--;
   }
+}
+
+export function classificarEquipes(equipes, vencedora) {
+  const ordemEliminacao = (equipe) => equipe.ordemEliminacao ?? equipes.length + 1;
+  const comparar = (a, b) =>
+    Number(b.letra === vencedora) - Number(a.letra === vencedora)
+    || b.pontos - a.pontos
+    || ordemEliminacao(b) - ordemEliminacao(a);
+  const ordenadas = [...equipes].sort(comparar);
+  let colocacao = 1;
+  return ordenadas.map((equipe, indice) => {
+    if (indice && comparar(equipe, ordenadas[indice - 1])) colocacao = indice + 1;
+    return { ...equipe, colocacao };
+  });
 }
 
 export function tempoDoTurno({ tempo, reduzirTempo }, sequencia) {

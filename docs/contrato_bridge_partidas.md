@@ -79,6 +79,11 @@ foi gravado. `winner` só aceita a equipe do último Desafio supremo vencido. Em
 abandonos, envie `null` ou omita o campo. O limite de 1.000 turnos aplica-se
 apenas ao lote do resumo legado.
 
+No fim de uma partida incremental, a pontuação define a colocação. Em caso de
+empate em pontos, a equipe que perdeu a última vida mais tarde fica à frente.
+Equipes ainda ativas ficam à frente de eliminadas com a mesma pontuação e
+dividem a colocação se continuarem empatadas. O Desafio Supremo mantém a vitória direta.
+
 ### Resumo legado (finalizar / abandonar)
 
 ```js

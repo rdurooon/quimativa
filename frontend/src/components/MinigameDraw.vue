@@ -1,24 +1,107 @@
 <script setup>
 import { reduzirMovimento } from '../services/preferencias';
-import { onBeforeUnmount, ref, watch } from 'vue';
-import { CircleHelp, Flame, FlaskConical, GitCompareArrows, Layers, ListOrdered, ScanSearch, Trophy, UsersRound } from '@lucide/vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { CircleHelp, Flame, FlaskConical, GitCompareArrows, Heart, Layers, ListOrdered, ScanSearch, Trophy, UsersRound } from '@lucide/vue';
 import TeamLives from './TeamLives.vue';
 import TeamRoster from './TeamRoster.vue';
+import TutorialSpotlight from './TutorialSpotlight.vue';
 import { MINIGAMES } from '../services/partidaRapida';
-import { tocar } from '../services/audio';
+import { tocar, tocarClique } from '../services/audio';
 import { sortearEmEtapas } from '../services/sorteioEmEtapas';
 
 const props = defineProps({
   equipes: { type: Array, required: true },
   equipeAtiva: { type: String, required: true },
+  equipeAnterior: { type: String, default: null },
+  ordemAleatoria: Boolean,
   minigame: { type: String, default: null },
   ativo: { type: Boolean, default: false },
+  tutorial: Boolean,
 });
-const emit = defineEmits(['selecionado', 'voltar']);
+const emit = defineEmits(['selecionado', 'voltar', 'tutorial-concluido', 'sair-tutorial']);
 
 const logo = new URL('../../assets/quimativa-logo.png', import.meta.url).href;
 const icones = [FlaskConical, GitCompareArrows, Layers, ScanSearch, CircleHelp, ListOrdered];
 const minigames = MINIGAMES.map(([id, nome], indice) => ({ id, nome, icone: icones[indice] }));
+const instrucoes = {
+  identification: 'Identifique a função orgânica presente na molécula.',
+  find_difference: 'Encontre a molécula que foge ao padrão das demais.',
+  card_association: 'Selecione as duas cartas que formam o par pedido.',
+  molecular_analysis: 'Analise a estrutura da molécula e escolha a afirmação correta.',
+  function_molecule: 'Escolha a molécula que apresenta a função indicada.',
+  function_order: 'Coloque as moléculas na ordem pedida pelo enunciado.',
+};
+const cartoes = ref(null);
+const roleta = ref(null);
+const etapaTutorial = ref('equipes');
+const passosTutorial = {
+  equipes: { titulo: 'Cartões das equipes', progresso: 76, acao: 'Ver o placar' },
+  placar: { titulo: 'Pontuação e sequência', progresso: 80, acao: 'Conhecer os minigames' },
+  minigames: { titulo: 'Sorteio de minigames', progresso: 84, acao: 'Sortear minigame' },
+};
+const passoTutorial = computed(() => passosTutorial[etapaTutorial.value]);
+const alvoTutorial = computed(() => {
+  if (etapaTutorial.value === 'equipes') return cartoes.value;
+  if (etapaTutorial.value === 'placar') return cartoes.value?.querySelector('.minigame-equipe-ativa .minigame-placar');
+  return roleta.value;
+});
+const temTroca = Boolean(props.equipeAnterior && props.equipeAnterior !== props.equipeAtiva);
+const faseTroca = ref(temTroca ? 'aguardando' : '');
+const destaqueTemporario = ref(props.equipeAnterior);
+const equipeConfirmada = computed(() => {
+  if (faseTroca.value === 'sorteio') return null;
+  return ['aguardando', 'saida'].includes(faseTroca.value) ? props.equipeAnterior : props.equipeAtiva;
+});
+const sorteioAtivo = computed(() => props.ativo && !props.tutorial && !faseTroca.value);
+const duracaoFade = 280;
+const intervalosEquipe = [90, 100, 130, 180, 330];
+
+watch(() => props.ativo, (ativo, _, limpar) => {
+  if (!ativo || !faseTroca.value) return;
+  if (reduzirMovimento()) {
+    faseTroca.value = '';
+    return;
+  }
+
+  let espera;
+  let pararSorteio;
+  const concluir = () => { faseTroca.value = ''; };
+  limpar(() => {
+    window.clearTimeout(espera);
+    pararSorteio?.();
+  });
+  if (!props.ordemAleatoria) {
+    faseTroca.value = 'saida';
+    espera = window.setTimeout(() => {
+      faseTroca.value = 'entrada';
+      espera = window.setTimeout(concluir, duracaoFade);
+    }, duracaoFade);
+    return;
+  }
+
+  faseTroca.value = 'sorteio';
+  const ativas = props.equipes.filter(({ vidas }) => vidas > 0);
+  pararSorteio = sortearEmEtapas(intervalosEquipe.length, (passo) => {
+    let proximoDestaque = props.equipeAtiva;
+    if (passo < intervalosEquipe.length - 1) {
+      const candidatas = ativas.filter(({ letra }) => letra !== destaqueTemporario.value);
+      proximoDestaque = candidatas[Math.floor(Math.random() * candidatas.length)]?.letra ?? proximoDestaque;
+    }
+    if (destaqueTemporario.value !== proximoDestaque) tocar('roleta-equipe');
+    destaqueTemporario.value = proximoDestaque;
+  }, () => {
+    faseTroca.value = 'revelada';
+    tocar('equipe-revelada');
+    espera = window.setTimeout(concluir, duracaoFade);
+  }, intervalosEquipe);
+}, { immediate: true });
+
+function avancarTutorial() {
+  void tocarClique();
+  if (etapaTutorial.value === 'equipes') etapaTutorial.value = 'placar';
+  else if (etapaTutorial.value === 'placar') etapaTutorial.value = 'minigames';
+  else emit('tutorial-concluido');
+}
 
 const quantidade = minigames.length;
 const indiceFinal = 4 * quantidade + (props.minigame
@@ -35,7 +118,7 @@ let quadro;
 let indiceApontado;
 let pararEtapas;
 
-watch(() => props.ativo, (ativo) => {
+watch(sorteioAtivo, (ativo) => {
   pararAcompanhamento();
   pararEtapas?.();
   if (!ativo || concluido.value) return;
@@ -49,7 +132,7 @@ watch(() => props.ativo, (ativo) => {
 }, { immediate: true });
 
 function acompanharFaixa() {
-  if (!props.ativo || concluido.value || !faixaAnimada.value) return;
+  if (!sorteioAtivo.value || concluido.value || !faixaAnimada.value) return;
 
   const { width, transform } = window.getComputedStyle(faixaAnimada.value);
   const largura = Number.parseFloat(width);
@@ -74,7 +157,7 @@ function pararAcompanhamento() {
 }
 
 function concluirSorteio() {
-  if (!props.ativo || concluido.value) return;
+  if (!sorteioAtivo.value || concluido.value) return;
   pararAcompanhamento();
   concluido.value = true;
   tocar('minigame-revelado');
@@ -90,14 +173,17 @@ onBeforeUnmount(() => {
 <template>
   <main class="minigame-sorteio">
     <img :src="logo" class="minigame-logo" alt="" />
-    <section class="minigame-equipes" :style="{ '--equipes': equipes.length }" aria-label="Equipes da partida">
+    <section ref="cartoes" class="minigame-equipes" :style="{ '--equipes': equipes.length, '--fade-equipe': `${duracaoFade}ms` }" aria-label="Equipes da partida">
       <article
         v-for="equipe in equipes"
         :key="equipe.letra"
         class="minigame-equipe"
         :class="{
-          'minigame-equipe-ativa': equipe.vidas > 0 && equipe.letra === equipeAtiva,
+          'minigame-equipe-ativa': equipe.vidas > 0 && equipe.letra === equipeConfirmada,
           'minigame-equipe-eliminada': equipe.vidas === 0,
+          'minigame-equipe-saindo': faseTroca === 'saida' && equipe.letra === equipeAnterior,
+          'minigame-equipe-entrando': faseTroca === 'entrada' && equipe.letra === equipeAtiva,
+          'minigame-equipe-apontada': faseTroca === 'sorteio' && equipe.letra === destaqueTemporario,
         }"
         :aria-label="`Equipe ${equipe.letra}`"
       >
@@ -106,7 +192,7 @@ onBeforeUnmount(() => {
         <div class="minigame-equipe-status">
           <TeamLives :vidas="equipe.vidas" />
           <span v-if="equipe.vidas === 0" class="minigame-turno">Eliminada</span>
-          <span v-else-if="equipe.letra === equipeAtiva" class="minigame-turno">Equipe da vez</span>
+          <span v-else-if="equipe.letra === equipeConfirmada" class="minigame-turno">Equipe da vez</span>
           <span v-else class="minigame-turno minigame-turno-reserva" aria-hidden="true">Equipe da vez</span>
         </div>
         <p class="minigame-alunos">Alunos</p>
@@ -124,15 +210,17 @@ onBeforeUnmount(() => {
       </article>
     </section>
 
-    <h1>{{ concluido ? 'Minigame selecionado' : 'Selecionando minigame…' }}</h1>
+    <h1>{{ faseTroca ? (ordemAleatoria ? 'Sorteio da próxima equipe' : 'Troca de equipe')
+      : tutorial ? 'Sorteio de minigames' : concluido ? 'Minigame selecionado' : 'Selecionando minigame…' }}</h1>
+    <p class="sr-only" role="status">{{ equipeConfirmada === equipeAtiva ? `Equipe ${equipeAtiva} vai responder` : '' }}</p>
 
-    <div class="minigame-roleta" :class="{ 'minigame-roleta-concluida': concluido }">
+    <div ref="roleta" class="minigame-roleta" :class="{ 'minigame-roleta-concluida': concluido }">
       <div class="minigame-janela" aria-hidden="true">
         <div
           ref="faixaAnimada"
           class="minigame-faixa"
           :class="{
-            'minigame-faixa-girando': ativo && !concluido && !movimentoReduzido,
+            'minigame-faixa-girando': sorteioAtivo && !concluido && !movimentoReduzido,
             'minigame-faixa-deslize': simularDeslize,
             'minigame-faixa-parada': concluido,
           }"
@@ -167,6 +255,36 @@ onBeforeUnmount(() => {
         Voltar à inscrição
       </button>
     </footer>
+
+    <TutorialSpotlight
+      v-if="tutorial && ativo"
+      :alvo="alvoTutorial"
+      :titulo="passoTutorial.titulo"
+      :progresso="passoTutorial.progresso"
+      :acao="passoTutorial.acao"
+      :largo="etapaTutorial === 'minigames'"
+      focar-popup
+      @avancar="avancarTutorial"
+      @fechar="emit('sair-tutorial')"
+    >
+      <ul v-if="etapaTutorial === 'equipes'" class="minigame-tutorial-lista">
+        <li><UsersRound aria-hidden="true" /><p>Veja os alunos de cada equipe e o selo <strong>Equipe da vez</strong>.</p></li>
+        <li><Heart aria-hidden="true" /><p>Os corações mostram as vidas restantes.</p></li>
+      </ul>
+      <ul v-else-if="etapaTutorial === 'placar'" class="minigame-tutorial-lista">
+        <li><Trophy aria-hidden="true" /><p><strong>Pontuação.</strong> Aumenta a cada acerto.</p></li>
+        <li><Flame aria-hidden="true" /><p><strong>Sequência.</strong> Conta os acertos seguidos e zera quando a equipe erra ou fica sem tempo.</p></li>
+      </ul>
+      <template v-else>
+        <p>O item que parar no marcador será o minigame da vez.</p>
+        <ul class="minigame-tutorial-lista minigame-tutorial-catalogo">
+          <li v-for="jogo in minigames" :key="jogo.id">
+            <component :is="jogo.icone" aria-hidden="true" />
+            <p><strong>{{ jogo.nome }}</strong><br />{{ instrucoes[jogo.id] }}</p>
+          </li>
+        </ul>
+      </template>
+    </TutorialSpotlight>
   </main>
 </template>
 
@@ -200,6 +318,8 @@ onBeforeUnmount(() => {
   min-height: min(53cqh, 390px);
 }
 .minigame-equipe {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -214,9 +334,37 @@ onBeforeUnmount(() => {
   border-radius: 24px;
   background: var(--cor-superficie);
 }
-.minigame-equipe-ativa {
-  background: linear-gradient(var(--cor-estado-suave), var(--cor-superficie) 55%);
+.minigame-equipe::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+  opacity: 0;
+}
+.minigame-equipe-ativa::before,
+.minigame-equipe-saindo::before {
+  opacity: 1;
+  background: linear-gradient(var(--cor-estado-suave), transparent 55%);
   box-shadow: 0 0 0 3px var(--cor-realce), 0 0 16px color-mix(in srgb, var(--cor-principal) 32%, transparent);
+}
+.minigame-equipe-apontada::before {
+  opacity: 1;
+  background: var(--cor-estado-suave);
+  box-shadow: 0 0 0 3px var(--cor-realce);
+}
+.minigame-equipe-saindo::before,
+.minigame-equipe-saindo .minigame-turno:not(.minigame-turno-reserva) {
+  animation: destaque-equipe-sair var(--fade-equipe) ease-out both;
+}
+.minigame-equipe-entrando::before,
+.minigame-equipe-entrando .minigame-turno {
+  animation: destaque-equipe-sair var(--fade-equipe) ease-out reverse both;
+}
+@keyframes destaque-equipe-sair {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 .minigame-turno {
   border-radius: 999px;
@@ -377,6 +525,24 @@ onBeforeUnmount(() => {
 }
 .minigame-roleta-concluida .minigame-marcador { box-shadow: 0 0 13px color-mix(in srgb, var(--cor-principal) 32%, transparent); }
 .minigame-rodape { min-height: 34px; }
+.minigame-tutorial-lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.minigame-tutorial-lista li { display: flex; align-items: flex-start; gap: 8px; }
+.minigame-tutorial-lista svg { width: 1.2em; height: 1.2em; flex: none; color: var(--cor-principal-escura); }
+.minigame-tutorial-catalogo {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.minigame-tutorial-catalogo li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--cor-fundo);
+  font-size: .9em;
+  line-height: 1.3;
+}
 .minigame-voltar {
   padding: 5px 16px;
   border: 2px solid var(--cor-principal);
@@ -389,7 +555,9 @@ onBeforeUnmount(() => {
 .minigame-voltar:hover { background: var(--cor-estado-suave); }
 
 :root[data-contraste="alto"] .minigame-sorteio { background: var(--cor-fundo); }
-:root[data-contraste="alto"] .minigame-equipe-ativa { outline: 3px solid var(--cor-principal); outline-offset: 3px; box-shadow: none; }
+:root[data-contraste="alto"] .minigame-equipe-ativa::before,
+:root[data-contraste="alto"] .minigame-equipe-saindo::before,
+:root[data-contraste="alto"] .minigame-equipe-apontada::before { outline: 3px solid var(--cor-principal); outline-offset: 3px; box-shadow: none; }
 :root[data-contraste="alto"] .minigame-item { border-color: var(--cor-controle); }
 :root[data-contraste="alto"] .minigame-janela { mask-image: none; }
 :root[data-contraste="alto"] .minigame-placar > div { border: 1px solid var(--cor-controle); }

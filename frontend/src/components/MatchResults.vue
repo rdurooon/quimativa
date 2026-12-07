@@ -27,13 +27,13 @@ onMounted(() => tocar('resultado-final'));
 
     <ol class="resultado-podios" :style="{ '--equipes': classificacao.length }" aria-label="Classificação">
       <li
-        v-for="(equipe, indice) in classificacao"
+        v-for="equipe in classificacao"
         :key="equipe.letra"
         class="resultado-posicao"
-        :class="`resultado-posicao-${indice + 1}`"
+        :class="`resultado-posicao-${equipe.colocacao}`"
       >
         <div class="resultado-equipe">
-          <div v-if="indice === 0" class="resultado-festa" aria-label="Equipe campeã">
+          <div v-if="equipe.colocacao === 1" class="resultado-festa" aria-label="Equipe campeã">
             <Trophy class="resultado-taca" aria-hidden="true" />
             <span class="resultado-confetes" aria-hidden="true">
               <i
@@ -51,7 +51,7 @@ onMounted(() => tocar('resultado-final'));
           <h2>Equipe {{ equipe.letra }}</h2>
         </div>
         <div class="resultado-podio">
-          <strong class="resultado-lugar">{{ indice + 1 }}º lugar</strong>
+          <strong class="resultado-lugar">{{ equipe.colocacao }}º lugar</strong>
           <TeamRoster class="resultado-alunos" :alunos="equipe.alunos" :equipe="equipe.letra" />
           <div class="resultado-pontos">
             <span>Pontuação</span>

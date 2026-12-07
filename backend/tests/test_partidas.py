@@ -300,6 +300,24 @@ def incremental(questao, numero=1, equipe='A', rodada=1, pontos=100, correta=Tru
             'time_limit': 20, 'time_spent_ms': 2500}
 
 
+def test_classificacao_incremental_desempata_pelo_turno_da_eliminacao():
+    inicio = {**novo_inicio(), 'teams': [{'name': letra} for letra in 'ADCB']}
+    pid = servico.iniciar_partida(inicio)['id']
+    q = API().questoes_obter(Q_IDENTIFICACAO)['dados']
+    turnos = [(1, 'A', True), (1, 'D', False), (1, 'C', True), (1, 'B', True),
+              (2, 'A', False), (2, 'C', False)]
+    for numero, (rodada, equipe, correta) in enumerate(turnos, start=1):
+        servico.registrar_turno(pid, incremental(q, numero=numero, equipe=equipe, rodada=rodada,
+                                                 pontos=100 if correta else 0, correta=correta))
+
+    servico.finalizar_partida(pid, {'turn_count': len(turnos)})
+    resultado = servico.obter_partida(pid)
+    assert [(e['name'], e['placement'], e['points']) for e in resultado['teams']] == [
+        ('B', 1, 100), ('C', 2, 100), ('A', 3, 100), ('D', 4, 0),
+    ]
+    assert resultado['winners'] == ['B']
+
+
 def test_fluxo_incremental_idempotente_preserva_questao_e_svg_locais():
     api = API()
     inicio = novo_inicio()

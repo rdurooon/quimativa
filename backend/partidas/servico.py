@@ -76,10 +76,12 @@ def _invalido(campo: str, mensagem: str) -> None:
     raise DadosInvalidos([{'campo': campo, 'mensagem': mensagem}])
 
 
-def _calcular_colocacao(equipes: list[MatchTeam], vencedora: str | None = None) -> None:
-    """1º = vencedora direta ou mais pontos. Empate em pontos divide a colocação (1, 1, 3...)."""
-    def chave(e: MatchTeam) -> tuple[bool, int]:
-        return vencedora is not None and normalizar(e.name) == normalizar(vencedora), e.points
+def _calcular_colocacao(equipes: list[MatchTeam], vencedora: str | None,
+                        eliminacoes: dict[str, int]) -> None:
+    """Desempata por sobrevivência e mantém a colocação compartilhada se não houve eliminação."""
+    def chave(e: MatchTeam) -> tuple[bool, int, float]:
+        venceu = vencedora is not None and normalizar(e.name) == normalizar(vencedora)
+        return venceu, e.points, eliminacoes.get(e.id, float('inf'))
 
     ordenadas = sorted(equipes, key=chave, reverse=True)
     for indice, equipe in enumerate(ordenadas):
@@ -460,7 +462,17 @@ def _encerrar_partida(partida_id: str, resumo: dict | None, status: MatchStatus,
 
         if not repetido:
             if status == MatchStatus.FINISHED:
-                _calcular_colocacao(partida.teams, vencedora)
+                eliminadas = [e.id for e in partida.teams if e.lives == 0] if incremental else []
+                eliminacoes = {}
+                if eliminadas:
+                    # Uma equipe eliminada não joga novamente. Seu último turno é o da eliminação.
+                    turnos_finais = s.execute(
+                        select(MatchTurn.team_id, func.max(MatchTurn.turn_number))
+                        .where(MatchTurn.match_id == partida.id, MatchTurn.team_id.in_(eliminadas))
+                        .group_by(MatchTurn.team_id)
+                    )
+                    eliminacoes = {equipe_id: turno for equipe_id, turno in turnos_finais}
+                _calcular_colocacao(partida.teams, vencedora, eliminacoes)
             partida.status = status
             partida.end_reason = motivo
             partida.finished_at = agora_utc()

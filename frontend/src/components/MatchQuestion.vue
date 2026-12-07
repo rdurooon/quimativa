@@ -4,6 +4,7 @@ import { Flame, UsersRound } from '@lucide/vue';
 import TeamLives from './TeamLives.vue';
 import AnimatedScore from './AnimatedScore.vue';
 import MatchFit from './MatchFit.vue';
+import MatchQuestionTutorial from './MatchQuestionTutorial.vue';
 import { embaralhar } from '../services/partidaRapida';
 import { tocar } from '../services/audio';
 import { callDesktop } from '../services/desktop';
@@ -19,8 +20,10 @@ const props = defineProps({
   suprema: { type: Boolean, default: false },
   anunciarDesafio: { type: Boolean, default: false },
   ativo: { type: Boolean, default: false },
+  tutorial: Boolean,
+  pausada: Boolean,
 });
-const emit = defineEmits(['resultado', 'avancar']);
+const emit = defineEmits(['resultado', 'avancar', 'continuar-treino', 'finalizar-tutorial']);
 const logo = new URL('../../assets/quimativa-logo.png', import.meta.url).href;
 const segundos = ref(props.tempo);
 const justificativaSegundos = ref(10);
@@ -35,6 +38,12 @@ const textoDesafio = ref(false);
 const cursor = ref(null);
 const areaDica = ref(null);
 const dica = ref(null);
+const desafio = ref(null);
+const alternativas = ref(null);
+const relogio = ref(null);
+const placar = ref(null);
+const questaoAtiva = computed(() => props.ativo && !props.tutorial);
+const respostaAtiva = computed(() => questaoAtiva.value && !props.pausada);
 const movimentoReduzido = reduzirMovimento();
 const justificativaManual = preferencias.justificativa === 'manual';
 const duracaoSanfona = movimentoReduzido ? 0 : 380;
@@ -43,6 +52,7 @@ const duracaoQueda = movimentoReduzido ? 0 : 460;
 const duracaoImpacto = movimentoReduzido ? 0 : 240;
 const inicioImpacto = duracaoSanfona + duracaoQueda;
 let limite;
+let pausadoEm;
 let cronometro;
 let espera;
 let pararAviso;
@@ -110,7 +120,7 @@ function finalizar(tipo) {
 }
 
 function encerrarJustificativa() {
-  if (!justificativaAtiva.value) return;
+  if (!justificativaAtiva.value || props.pausada) return;
   justificativaAtiva.value = false;
   window.clearInterval(cronometro);
   fechandoJustificativa.value = true;
@@ -154,7 +164,7 @@ function posicionarDica() {
 watch([cursor, justificativaAtiva], posicionarDica, { flush: 'post' });
 
 function responder(id) {
-  if (!props.ativo || resultado.value || marcadas.value.includes(id)) return;
+  if (!respostaAtiva.value || resultado.value || marcadas.value.includes(id)) return;
   if (performance.now() >= limite) {
     segundos.value = 0;
     finalizar('tempo');
@@ -174,7 +184,7 @@ function responder(id) {
 }
 
 function teclado(evento) {
-  if (evento.repeat || evento.altKey || evento.ctrlKey || evento.metaKey) return;
+  if (props.tutorial || props.pausada || evento.repeat || evento.altKey || evento.ctrlKey || evento.metaKey) return;
   if (justificativaAtiva.value && (evento.key === ' ' || evento.key === 'Enter')) {
     evento.preventDefault();
     encerrarJustificativa();
@@ -188,23 +198,31 @@ function teclado(evento) {
   }
 }
 
-watch(() => props.ativo, (ativo) => {
+watch(respostaAtiva, (ativo) => {
+  if (resultado.value) return;
   if (!ativo) {
+    window.clearInterval(cronometro);
+    if (limite !== undefined) pausadoEm = performance.now();
     pararAviso?.();
     pararAviso = undefined;
     return;
   }
-  if (limite !== undefined) return;
-  limite = performance.now() + props.tempo * 1000;
-  if (window.pywebview?.api) void registrarQuestaoNoTerminal().catch(() => {});
+  const agora = performance.now();
+  if (limite === undefined) {
+    limite = agora + props.tempo * 1000;
+    if (window.pywebview?.api) void registrarQuestaoNoTerminal().catch(() => {});
+    tocar('pergunta-pronta');
+  } else if (pausadoEm !== undefined) {
+    limite += agora - pausadoEm;
+    pausadoEm = undefined;
+  }
   const inicioAviso = Math.floor(props.tempo / 2);
-  tocar('pergunta-pronta');
   cronometro = window.setInterval(() => {
     const restante = Math.max(0, Math.ceil((limite - performance.now()) / 1000));
     if (restante === segundos.value) return;
     segundos.value = restante;
     if (restante === 0) finalizar('tempo');
-    else if (props.ativo && restante <= inicioAviso) {
+    else if (respostaAtiva.value && restante <= inicioAviso) {
       const progresso = (inicioAviso - restante) / Math.max(1, inicioAviso - 1);
       const ganho = 0.18 + 0.82 * progresso ** 1.5;
       pararAviso?.();
@@ -245,20 +263,20 @@ onBeforeUnmount(() => {
     <img class="questao-marca" :src="logo" alt="" />
     <header class="questao-cabecalho">
       <h1>{{ suprema ? 'Desafio supremo' : questao.minigame_name }}</h1>
-      <div class="questao-tempo" :class="{ 'tempo-curto': segundos <= tempo / 2, 'tempo-critico': segundos <= 5 }">
+      <div ref="relogio" class="questao-tempo" :class="{ 'tempo-curto': segundos <= tempo / 2, 'tempo-critico': segundos <= 5 }">
         <strong>{{ segundos }} s</strong>
         <div class="questao-barra" role="progressbar" aria-label="Tempo restante" :aria-valuemax="tempo" :aria-valuenow="segundos">
           <div
             class="questao-preenchimento"
-            :class="{ 'questao-tempo-correndo': ativo || resultado, 'questao-tempo-pausado': resultado }"
+            :class="{ 'questao-tempo-correndo': questaoAtiva || resultado, 'questao-tempo-pausado': resultado || pausada }"
             :style="{ '--tempo': `${tempo}s`, '--proporcao': segundos / tempo }"
           ></div>
         </div>
       </div>
     </header>
 
-    <MatchFit class="questao-placar-area" aria-label="Placar da partida">
-    <aside class="questao-placar" aria-label="Placar">
+    <MatchFit class="questao-placar-area" aria-label="Placar da partida" :tabindex="tutorial ? -1 : 0">
+    <aside ref="placar" class="questao-placar" aria-label="Placar">
       <div class="questao-turno">
         <h2>Respondendo</h2>
         <p class="questao-equipe-ativa"><UsersRound aria-hidden="true" /> Equipe {{ equipeAtiva }}</p>
@@ -291,19 +309,20 @@ onBeforeUnmount(() => {
     <MatchFit
       class="questao-desafio-area"
       aria-label="Pergunta e respostas"
+      :tabindex="tutorial ? -1 : 0"
     >
-    <section class="questao-desafio" aria-label="Questão">
+    <section ref="desafio" class="questao-desafio" aria-label="Questão">
       <div class="questao-enunciado">
         <img v-if="estrutura" class="questao-molecula" :class="{ 'questao-molecula-destacada': payload.highlight?.region_id }" :src="estrutura" alt="Estrutura molecular da questão" />
         <h2>{{ questao.statement }}</h2>
       </div>
-      <div class="questao-alternativas" :class="{ 'questao-cartas': !estrutura }">
+      <div ref="alternativas" class="questao-alternativas" :class="{ 'questao-cartas': !estrutura }">
         <button
           v-for="(opcao, indice) in opcoes"
           :key="opcao.id"
           type="button"
           class="questao-alternativa"
-          :disabled="!ativo || !!resultado || marcadas.includes(opcao.id)"
+          :disabled="!respostaAtiva || !!resultado || marcadas.includes(opcao.id)"
           :class="{
             'opcao-correta': resultado && gabarito.includes(opcao.id),
             'opcao-errada': erro === opcao.id,
@@ -333,6 +352,13 @@ onBeforeUnmount(() => {
       </div>
     </section>
     </MatchFit>
+
+    <MatchQuestionTutorial
+      v-if="tutorial && ativo"
+      :alvos="[desafio, alternativas, relogio, placar]"
+      @continuar="emit('continuar-treino')"
+      @finalizar="emit('finalizar-tutorial')"
+    />
 
     <section
       v-if="justificativa"

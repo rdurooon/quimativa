@@ -12,6 +12,7 @@ import MatchHistoryPopup from "../components/MatchHistoryPopup.vue";
 import QuestionBankPopup from "../components/QuestionBankPopup.vue";
 import SettingsPopup from "../components/SettingsPopup.vue";
 import MenuTutorial from "../components/MenuTutorial.vue";
+import TutorialSpotlight from "../components/TutorialSpotlight.vue";
 import "../../css/menu.css";
 
 const router = useRouter();
@@ -24,8 +25,8 @@ const erroNavegacao = ref("");
 const etapaTutorial = ref("");
 const menu = ref(null);
 const botaoTutorial = ref(null);
+const botaoPartidaRapida = ref(null);
 let rolagemAntesDoTutorial = 0;
-const finalizandoTutorial = ref(false);
 const itensTutorial = {
   questions: { titulo: "Banco de questões", descricao: "Consulte e crie questões de química orgânica." },
   history: { titulo: "Histórico de partidas", descricao: "Reveja placares e respostas de partidas anteriores." },
@@ -41,24 +42,19 @@ function abrirTutorial() {
 }
 
 async function avancarTutorial() {
-  if (finalizandoTutorial.value || !etapaTutorial.value) return;
+  if (!etapaTutorial.value) return;
   void tocarClique();
   if (etapaTutorial.value === "introducao") {
     etapaTutorial.value = "menu";
     return;
   }
-  finalizandoTutorial.value = true;
-  try {
-    await transition?.cover();
-  } finally {
-    await fecharTutorial();
-    await transition?.reveal();
-    finalizandoTutorial.value = false;
-  }
+  etapaTutorial.value = "partida";
 }
 
-function cancelarTutorial() {
-  if (!finalizandoTutorial.value) void fecharTutorial();
+function abrirPartidaRapida() {
+  return navigate(etapaTutorial.value === "partida"
+    ? { path: "/game/quick", query: { tutorial: "1" } }
+    : "/game/quick");
 }
 
 async function fecharTutorial() {
@@ -134,8 +130,8 @@ onMounted(() => {
     <p v-if="erroTelaCheia" class="menu-erro-janela" role="alert">{{ erroTelaCheia }}</p>
     <p v-if="erroNavegacao" class="menu-erro-janela" role="alert">{{ erroNavegacao }}</p>
 
-    <div class="menu-conteudo" :inert="etapaTutorial ? true : null">
-      <aside class="menu-lateral" aria-label="Opções do menu">
+    <div class="menu-conteudo" :inert="etapaTutorial && etapaTutorial !== 'partida' ? true : null">
+      <aside class="menu-lateral" aria-label="Opções do menu" :inert="etapaTutorial === 'partida'">
         <div class="menu-opcoes">
           <button
             class="menu-opcao"
@@ -192,9 +188,11 @@ onMounted(() => {
 
       <section class="menu-partidas" aria-label="Partidas">
         <button
+          ref="botaoPartidaRapida"
           class="cartao-partida partida-rapida"
           type="button"
-          @click="navigate('/game/quick')"
+          :aria-describedby="etapaTutorial === 'partida' ? 'tutorial-etapa-texto' : undefined"
+          @click="abrirPartidaRapida"
         >
           <span class="cartao-icone"><Zap aria-hidden="true" /></span>
           <span class="cartao-titulo">{{ itensTutorial.quick.titulo }}</span>
@@ -206,6 +204,7 @@ onMounted(() => {
         <button
           class="cartao-partida partida-configurada"
           type="button"
+          :inert="etapaTutorial === 'partida'"
           @click="navigate('/game')"
         >
           <span class="cartao-icone"><SlidersHorizontal aria-hidden="true" /></span>
@@ -219,14 +218,23 @@ onMounted(() => {
     </div>
 
     <MenuTutorial
-      :etapa="etapaTutorial"
-      :progresso="finalizandoTutorial ? 100 : etapaTutorial === 'menu' ? 50 : 0"
+      :etapa="etapaTutorial === 'partida' ? '' : etapaTutorial"
+      :progresso="etapaTutorial === 'menu' ? 15 : 0"
       :logo="logoUrl"
       :itens="itensTutorial"
       @avancar="avancarTutorial"
-      @fechar="cancelarTutorial"
+      @fechar="fecharTutorial"
       @rolar="menu.scrollTop += $event"
     />
+    <TutorialSpotlight
+      v-if="etapaTutorial === 'partida'"
+      :alvo="botaoPartidaRapida"
+      titulo="Iniciar partida rápida"
+      :progresso="30"
+      @fechar="fecharTutorial"
+    >
+      <p>Clique em Iniciar partida rápida para fazer uma partida de treino com as regras padrão.</p>
+    </TutorialSpotlight>
 
     <QuestionBankPopup
       :open="popupAtivo === 'questions'"

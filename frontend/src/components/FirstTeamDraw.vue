@@ -1,7 +1,7 @@
 <script setup>
 import { reduzirMovimento } from '../services/preferencias';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { UsersRound } from '@lucide/vue';
+import { Dice5, UsersRound } from '@lucide/vue';
 import TeamLives from './TeamLives.vue';
 import TeamRoster from './TeamRoster.vue';
 import { tocar } from '../services/audio';
@@ -11,6 +11,7 @@ const props = defineProps({
   equipes: { type: Array, required: true },
   primeiraEquipe: { type: String, required: true },
   ativo: { type: Boolean, default: false },
+  tutorial: Boolean,
 });
 const emit = defineEmits(['concluido']);
 
@@ -104,7 +105,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="sorteio">
+  <main class="sorteio" :class="{ 'sorteio-em-tutorial': tutorial }">
     <header class="sorteio-cabecalho">
       <img :src="logo" alt="" />
       <h1 aria-live="polite">{{ concluido ? `Equipe ${primeiraEquipe} começa` : 'Selecionando equipe…' }}</h1>
@@ -171,6 +172,14 @@ onBeforeUnmount(() => {
       </svg>
     </div>
 
+    <aside v-if="tutorial" class="sorteio-tutorial" aria-label="Tutorial do sorteio de equipes">
+      <Dice5 aria-hidden="true" />
+      <div>
+        <h2>Sorteio de equipes</h2>
+        <p>A roleta escolhe quem joga primeiro. Depois, as equipes se alternam.</p>
+      </div>
+      <progress value="72" max="100" aria-label="Progresso do tutorial"></progress>
+    </aside>
   </main>
 </template>
 
@@ -184,6 +193,27 @@ onBeforeUnmount(() => {
   overflow-y: auto;
   color: var(--cor-principal-escura);
 }
+.sorteio-em-tutorial { grid-template-rows: auto minmax(min-content, 1fr) auto; }
+.sorteio-tutorial {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+  justify-self: center;
+  width: min(100%, 440px);
+  padding: 10px 14px;
+  border: 2px solid var(--cor-principal);
+  border-radius: 16px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: calc(.9rem * var(--escala-legibilidade));
+}
+.sorteio-tutorial svg { width: 1.5em; height: 1.5em; color: var(--cor-principal-escura); }
+.sorteio-tutorial h2 { color: var(--cor-principal-escura); font-size: 1.15em; }
+.sorteio-tutorial progress { grid-column: 1 / -1; width: 100%; height: 10px; accent-color: var(--cor-principal); }
 .sorteio-cabecalho {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
