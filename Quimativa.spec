@@ -1,11 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
-
-
 a = Analysis(
     ['backend/app.py'],
     pathex=['.'],
     binaries=[],
-    datas=[('.venv/Lib/site-packages/webview/js', 'webview/js'), ('frontend/dist', 'frontend/dist'), ('backend/database/migrations', 'backend/database/migrations'), ('backend/questoes/dados', 'backend/questoes/dados'), ('backend/questoes/assets/base', 'backend/questoes/assets/base')],
+    datas=[
+        ('frontend/dist', 'frontend/dist'),
+        ('backend/database/migrations', 'backend/database/migrations'),
+        ('backend/questoes/dados', 'backend/questoes/dados'),
+        ('backend/questoes/assets/base', 'backend/questoes/assets/base'),
+    ],
     hiddenimports=['logging.config'],
     hookspath=[],
     hooksconfig={},

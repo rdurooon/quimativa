@@ -108,7 +108,7 @@ O backend confere ainda se cada imagem citada no payload existe e se a região d
 
 - **Identificação:** `molecule_asset_id`, `highlight.region_id`, quatro
   `alternatives` e `correct_alternative_id`.
-- **Encontre a diferença:** exatamente dois `molecules` (`id`, `asset_id`) e
+- **Encontre a diferença:** de duas a quatro entradas em `molecules` (`id`, `asset_id`) e
   `correct_molecule_id`. `criterion` é opcional para payloads antigos; novos
   formulários usam `statement` como enunciado/critério.
 - **Associação de cartas:** quatro `cards`; cada uma contém exatamente um

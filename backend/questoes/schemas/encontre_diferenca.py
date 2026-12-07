@@ -1,6 +1,6 @@
 """Minijogo 2 — Encontre a diferença.
 
-Duas moléculas; o enunciado descreve o critério e há uma resposta correta.
+De duas a quatro moléculas; o enunciado descreve o critério e há uma resposta correta.
 
 Exemplo:
     {
@@ -25,11 +25,8 @@ from backend.questoes.schemas.base import (
     validar_moleculas,
 )
 
-QTD_MOLECULAS = 2
-
-
 class FindDifferencePayload(PayloadBase):
-    molecules: Annotated[list[MoleculaRef], Field(min_length=QTD_MOLECULAS, max_length=QTD_MOLECULAS)]
+    molecules: Annotated[list[MoleculaRef], Field(min_length=2, max_length=4)]
     # Compatibilidade com payloads antigos; novos formulários usam statement.
     criterion: TextoCurto | None = None
     correct_molecule_id: Identificador

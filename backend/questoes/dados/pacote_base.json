@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "assets": [
     {
       "id": "pedro-0475261d37585d4a9bae51f7",
@@ -225,6 +225,156 @@
       "id": "pedro-ffb52eccabdd5eb155c9c1d7",
       "file": "pedro/pedro-ffb52eccabdd5eb155c9c1d7.svg",
       "name": "Ácido etanoico"
+    },
+    {
+      "id": "pedro-0c8f20a005654ae2f2f6eaeb",
+      "file": "pedro/pedro-0c8f20a005654ae2f2f6eaeb.svg",
+      "name": "Metanamina"
+    },
+    {
+      "id": "pedro-1d2af1c8a741ddb4c6fc9b85",
+      "file": "pedro/pedro-1d2af1c8a741ddb4c6fc9b85.svg",
+      "name": "Cloroetano"
+    },
+    {
+      "id": "pedro-cc1d7279e72968a5d722f007",
+      "file": "pedro/pedro-cc1d7279e72968a5d722f007.svg",
+      "name": "Nitrometano"
+    },
+    {
+      "id": "pedro-de3a88148668ed2c5054bc5b",
+      "file": "pedro/pedro-de3a88148668ed2c5054bc5b.svg",
+      "name": "Etanonitrila"
+    },
+    {
+      "id": "pedro-431b14763537ce6b471960ae",
+      "file": "pedro/pedro-431b14763537ce6b471960ae.svg",
+      "name": "Álcool benzílico"
+    },
+    {
+      "id": "pedro-1ae2f618b916c7f4f7547113",
+      "file": "pedro/pedro-1ae2f618b916c7f4f7547113.svg",
+      "name": "Ácido acetilsalicílico"
+    },
+    {
+      "id": "pedro-532a45b110d5325c76f3bf2e",
+      "file": "pedro/pedro-532a45b110d5325c76f3bf2e.svg",
+      "name": "Lidocaína"
+    },
+    {
+      "id": "pedro-d77c6bb784ddd0b1ab7fc416",
+      "file": "pedro/pedro-d77c6bb784ddd0b1ab7fc416.svg",
+      "name": "Eugenol"
+    },
+    {
+      "id": "pedro-7d0e3ee295d870ecae4ec996",
+      "file": "pedro/pedro-7d0e3ee295d870ecae4ec996.svg",
+      "name": "Bromoetano"
+    },
+    {
+      "id": "pedro-bb0fab630f98323f81506d93",
+      "file": "pedro/pedro-bb0fab630f98323f81506d93.svg",
+      "name": "Propino"
+    },
+    {
+      "id": "pedro-0a0eb44b8f1e44e5fa0cecb8",
+      "file": "pedro/pedro-0a0eb44b8f1e44e5fa0cecb8.svg",
+      "name": "Nitroetano"
+    },
+    {
+      "id": "pedro-dac5008aac075ae56d7992bd",
+      "file": "pedro/pedro-dac5008aac075ae56d7992bd.svg",
+      "name": "Propanonitrila"
+    },
+    {
+      "id": "pedro-a0f295272d1b41e1601e4198",
+      "file": "pedro/pedro-a0f295272d1b41e1601e4198.svg",
+      "name": "Propan-1-amina"
+    },
+    {
+      "id": "pedro-e628aede2ee0c0f729f8c770",
+      "file": "pedro/pedro-e628aede2ee0c0f729f8c770.svg",
+      "name": "Propanamida"
+    },
+    {
+      "id": "pedro-89894472d47625565ddc276c",
+      "file": "pedro/pedro-89894472d47625565ddc276c.svg",
+      "name": "Butan-1-ol"
+    },
+    {
+      "id": "pedro-a7f5f79c5a983bc448702516",
+      "file": "pedro/pedro-a7f5f79c5a983bc448702516.svg",
+      "name": "2-metilpropan-1-ol"
+    },
+    {
+      "id": "pedro-0e49b641bf8a7df38248c782",
+      "file": "pedro/pedro-0e49b641bf8a7df38248c782.svg",
+      "name": "2-metilpropan-2-ol"
+    },
+    {
+      "id": "pedro-7b85e8018988d5b07d123ba6",
+      "file": "pedro/pedro-7b85e8018988d5b07d123ba6.svg",
+      "name": "Etenol"
+    },
+    {
+      "id": "pedro-826fef8e09dd76f9a29252b2",
+      "file": "pedro/pedro-826fef8e09dd76f9a29252b2.svg",
+      "name": "4-metilfenol"
+    },
+    {
+      "id": "pedro-8f18be629943a065a1dd24b2",
+      "file": "pedro/pedro-8f18be629943a065a1dd24b2.svg",
+      "name": "Anisol"
+    },
+    {
+      "id": "pedro-c5d0e03435d7fddfb96cfcac",
+      "file": "pedro/pedro-c5d0e03435d7fddfb96cfcac.svg",
+      "name": "Ácido benzoico"
+    },
+    {
+      "id": "pedro-7c4a6dc700f044e5b4e48ae5",
+      "file": "pedro/pedro-7c4a6dc700f044e5b4e48ae5.svg",
+      "name": "Benzoato de metila"
+    },
+    {
+      "id": "pedro-ebde519641df9543eebe28d9",
+      "file": "pedro/pedro-ebde519641df9543eebe28d9.svg",
+      "name": "Acetofenona"
+    },
+    {
+      "id": "pedro-89e0163730c3e0237525dfa1",
+      "file": "pedro/pedro-89e0163730c3e0237525dfa1.svg",
+      "name": "Metano"
+    },
+    {
+      "id": "pedro-7e2646936697f45739e6cf64",
+      "file": "pedro/pedro-7e2646936697f45739e6cf64.svg",
+      "name": "Etano"
+    },
+    {
+      "id": "pedro-108fe24ceed0a278bc9c9fef",
+      "file": "pedro/pedro-108fe24ceed0a278bc9c9fef.svg",
+      "name": "Dimetilamina"
+    },
+    {
+      "id": "pedro-c19d9069bce204d6a97e30f9",
+      "file": "pedro/pedro-c19d9069bce204d6a97e30f9.svg",
+      "name": "Anilina"
+    },
+    {
+      "id": "pedro-5ad83a944a7f722506e337df",
+      "file": "pedro/pedro-5ad83a944a7f722506e337df.svg",
+      "name": "Nitrobenzeno"
+    },
+    {
+      "id": "pedro-438bdefc4699e4605013dff9",
+      "file": "pedro/pedro-438bdefc4699e4605013dff9.svg",
+      "name": "Cicloexanona"
+    },
+    {
+      "id": "pedro-34adfb7dc212d13212ebc496",
+      "file": "pedro/pedro-34adfb7dc212d13212ebc496.svg",
+      "name": "Cicloexanol"
     }
   ],
   "questions": [
@@ -2506,6 +2656,1075 @@
       "source": {
         "name": "Pedro — questões autorais do Quimativa",
         "reference": "ID_ORD_010"
+      }
+    },
+    {
+      "id": "f6a4438f-3d05-5fad-bd79-93f1159b0595",
+      "minigame_type": "identification",
+      "difficulty": 1,
+      "statement": "Observe a estrutura molecular e identifique a função orgânica correspondente ao grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-5eb6fed3130ddc300fb28378",
+        "highlight": {
+          "region_id": "mol1atm2"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Álcool"
+          },
+          {
+            "id": "B",
+            "label": "Éter"
+          },
+          {
+            "id": "C",
+            "label": "Éster"
+          },
+          {
+            "id": "D",
+            "label": "Cetona"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "O heteroátomo de oxigênio está ligado diretamente a dois átomos de carbono saturados (C-O-C), caracterizando a função éter.",
+      "tags": [
+        "Éter"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_011"
+      }
+    },
+    {
+      "id": "ae1df6fc-7589-525a-b190-c8e7c84f2f07",
+      "minigame_type": "identification",
+      "difficulty": 1,
+      "statement": "Observe a estrutura molecular e identifique a função orgânica correspondente ao grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-0c8f20a005654ae2f2f6eaeb",
+        "highlight": {
+          "region_id": "mol1atm2"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Amida"
+          },
+          {
+            "id": "B",
+            "label": "Nitrocomposto"
+          },
+          {
+            "id": "C",
+            "label": "Amina"
+          },
+          {
+            "id": "D",
+            "label": "Nitrila"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "O grupo -NH2 está ligado a um carbono sem carbonila adjacente, definindo uma amina primária.",
+      "tags": [
+        "Amina"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_012"
+      }
+    },
+    {
+      "id": "0da1d020-7be1-5217-bfa5-94a0da0f3142",
+      "minigame_type": "identification",
+      "difficulty": 1,
+      "statement": "Observe a estrutura molecular e identifique a função orgânica correspondente ao grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-1d2af1c8a741ddb4c6fc9b85",
+        "highlight": {
+          "region_id": "mol1atm3"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Haleto orgânico"
+          },
+          {
+            "id": "B",
+            "label": "Álcool"
+          },
+          {
+            "id": "C",
+            "label": "Amina"
+          },
+          {
+            "id": "D",
+            "label": "Éter"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "A substituição de um hidrogênio por um halogênio (-Cl) em cadeia orgânica caracteriza um haleto orgânico.",
+      "tags": [
+        "Haleto orgânico"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_013"
+      }
+    },
+    {
+      "id": "209ce3dc-f33d-50ce-a7b2-aa19a5d5910e",
+      "minigame_type": "identification",
+      "difficulty": 2,
+      "statement": "Observe a estrutura molecular e identifique a função orgânica correspondente ao grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-cc1d7279e72968a5d722f007",
+        "highlight": {
+          "region_id": "nitro"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Amina"
+          },
+          {
+            "id": "B",
+            "label": "Amida"
+          },
+          {
+            "id": "C",
+            "label": "Nitrila"
+          },
+          {
+            "id": "D",
+            "label": "Nitrocomposto"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "A presença do grupamento -NO2 ligado diretamente a um átomo de carbono caracteriza a função nitrocomposto.",
+      "tags": [
+        "Nitrocomposto"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_015"
+      }
+    },
+    {
+      "id": "2f014a48-27a7-52e2-9115-669cb6f8fc92",
+      "minigame_type": "identification",
+      "difficulty": 2,
+      "statement": "Observe a estrutura molecular e identifique a função orgânica correspondente ao grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-de3a88148668ed2c5054bc5b",
+        "highlight": {
+          "region_id": "nitrila"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Nitrila"
+          },
+          {
+            "id": "B",
+            "label": "Amina"
+          },
+          {
+            "id": "C",
+            "label": "Amida"
+          },
+          {
+            "id": "D",
+            "label": "Nitrocomposto"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "O carbono ligado por tripla ligação a um átomo de nitrogênio (-C≡N) define a função nitrila.",
+      "tags": [
+        "Nitrila"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_016"
+      }
+    },
+    {
+      "id": "b50a1a68-e595-5279-8f16-3ff74db2fe97",
+      "minigame_type": "identification",
+      "difficulty": 2,
+      "statement": "Observe a estrutura molecular e identifique a função orgânica correspondente ao grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-431b14763537ce6b471960ae",
+        "highlight": {
+          "region_id": "hidroxila-benzilica"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Fenol"
+          },
+          {
+            "id": "B",
+            "label": "Álcool"
+          },
+          {
+            "id": "C",
+            "label": "Éter"
+          },
+          {
+            "id": "D",
+            "label": "Ácido carboxílico"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "Embora exista um anel aromático na molécula, o -OH está ligado a um carbono saturado (-CH2-), caracterizando um álcool e não um fenol.",
+      "tags": [
+        "Álcool vs. Fenol"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_017"
+      }
+    },
+    {
+      "id": "14492800-4226-5425-9f42-14a357c6ace8",
+      "minigame_type": "identification",
+      "difficulty": 3,
+      "statement": "A aspirina (AAS) apresenta mais de uma função oxigenada. Identifique a função orgânica correspondente ao grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-1ae2f618b916c7f4f7547113",
+        "highlight": {
+          "region_id": "ester"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Ácido carboxílico"
+          },
+          {
+            "id": "B",
+            "label": "Éter"
+          },
+          {
+            "id": "C",
+            "label": "Éster"
+          },
+          {
+            "id": "D",
+            "label": "Cetona"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "O trecho destacado apresenta carbonila ligada a oxigênio entre carbonos (-O-C(=O)-), caracterizando um éster (distinto do -COOH também presente na molécula).",
+      "tags": [
+        "Éster"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_018",
+        "notes": "O SVG explicita as ligações do grupo destacado."
+      }
+    },
+    {
+      "id": "4ded15a0-cc72-563d-882d-e55b8e3caf90",
+      "minigame_type": "identification",
+      "difficulty": 3,
+      "statement": "Observe a estrutura do anestésico lidocaína e identifique a função orgânica correspondente ao grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-532a45b110d5325c76f3bf2e",
+        "highlight": {
+          "region_id": "amina-terciaria"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Amida"
+          },
+          {
+            "id": "B",
+            "label": "Amina"
+          },
+          {
+            "id": "C",
+            "label": "Nitrocomposto"
+          },
+          {
+            "id": "D",
+            "label": "Nitrila"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "O nitrogênio destacado está ligado a três carbonos saturados sem carbonila adjacente, caracterizando uma amina terciária (enquanto o centro da molécula possui uma amida).",
+      "tags": [
+        "Amina"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_019",
+        "notes": "O SVG explicita as ligações do grupo destacado."
+      }
+    },
+    {
+      "id": "f7b11374-dc44-5d54-8651-efa34791f8a7",
+      "minigame_type": "identification",
+      "difficulty": 3,
+      "statement": "Presente no óleo de cravo, o eugenol possui múltiplos grupos funcionais. Identifique a função do grupo destacado.",
+      "payload": {
+        "molecule_asset_id": "pedro-d77c6bb784ddd0b1ab7fc416",
+        "highlight": {
+          "region_id": "hidroxila-fenolica"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Álcool"
+          },
+          {
+            "id": "B",
+            "label": "Éter"
+          },
+          {
+            "id": "C",
+            "label": "Fenol"
+          },
+          {
+            "id": "D",
+            "label": "Enol"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "A hidroxila (-OH) destacada liga-se diretamente ao carbono do anel benzênico, o que caracteriza a função fenol (distinta do grupo éter -OCH3 vizinho).",
+      "tags": [
+        "Fenol"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_FUNC_020"
+      }
+    },
+    {
+      "id": "9556856b-63a8-578e-82c6-4c5a12694d3f",
+      "minigame_type": "find_difference",
+      "difficulty": 1,
+      "statement": "Qual das estruturas a seguir pertence à função haleto orgânico?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-e61497dfab5e49b267ab557d"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-7d0e3ee295d870ecae4ec996"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-c8a42dd24ae4305bf148faef"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "O bromoetano possui um átomo de bromo ligado à cadeia carbônica. O propano é um hidrocarboneto e o etanol é um álcool.",
+      "tags": [
+        "Haleto orgânico"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_011"
+      }
+    },
+    {
+      "id": "8b3767e6-c10f-5cfc-bafa-6a0b05ebf9af",
+      "minigame_type": "find_difference",
+      "difficulty": 1,
+      "statement": "Entre as estruturas apresentadas, qual possui uma ligação tripla entre carbonos?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-e61497dfab5e49b267ab557d"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-e3d3b7cb7fa92493d29d1a06"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-bb0fab630f98323f81506d93"
+          }
+        ],
+        "correct_molecule_id": "M3"
+      },
+      "explanation": "O propino apresenta ligação tripla (C≡C), diferindo do propano (simples) e do propeno (dupla).",
+      "tags": [
+        "Alcino"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_012"
+      }
+    },
+    {
+      "id": "59c07fee-4bbe-51a1-a0ef-a5f4957a989c",
+      "minigame_type": "find_difference",
+      "difficulty": 1,
+      "statement": "Qual das estruturas possui um heteroátomo entre átomos de carbono?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-98fd6efc783c9ef8f51d8f9b"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-b2ae41b9695cf9524b53b63c"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-d986f297c5bb092126b7fcbd"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "No metoxietano, o oxigênio está entre dois carbonos (C–O–C), o que torna a cadeia heterogênea. No propan-1-ol, o oxigênio está na extremidade da cadeia.",
+      "tags": [
+        "Cadeia heterogênea"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_013"
+      }
+    },
+    {
+      "id": "6e3bd34e-7416-5027-aca3-ed4916344dae",
+      "minigame_type": "find_difference",
+      "difficulty": 1,
+      "statement": "Qual das moléculas abaixo apresenta o grupo carboxila (-COOH)?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-7411311aa7975bf2899b5aa7"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-264991f7fd53e662bd30dd0f"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-98fd6efc783c9ef8f51d8f9b"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "Apenas o ácido propanoico reúne carbonila e hidroxila no mesmo carbono (-COOH).",
+      "tags": [
+        "Ácido carboxílico"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_014"
+      }
+    },
+    {
+      "id": "2b8e04a6-300e-5994-8aaa-e271337885a1",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Considerando as quatro estruturas abaixo, qual pertence à função nitrocomposto?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-3a60336d9cf4b24096424096"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-37ea4a19f5bd058cdfd79c08"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-de3a88148668ed2c5054bc5b"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-0a0eb44b8f1e44e5fa0cecb8"
+          }
+        ],
+        "correct_molecule_id": "M4"
+      },
+      "explanation": "O nitroetano apresenta o grupo nitro (–NO₂) ligado ao carbono. A etanamina é uma amina, a etanamida é uma amida e a etanonitrila é uma nitrila.",
+      "tags": [
+        "Nitrocomposto"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_015"
+      }
+    },
+    {
+      "id": "1dfbd9a4-2329-5fc4-bcdb-f12b6780aa13",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Qual das estruturas apresentadas pertence à função nitrila?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-dac5008aac075ae56d7992bd"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-a0f295272d1b41e1601e4198"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-e628aede2ee0c0f729f8c770"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-cc1d7279e72968a5d722f007"
+          }
+        ],
+        "correct_molecule_id": "M1"
+      },
+      "explanation": "A propanonitrila possui o grupo -C≡N, característico das nitrilas.",
+      "tags": [
+        "Nitrila"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_016"
+      }
+    },
+    {
+      "id": "706bcc95-2bc0-50b6-97aa-6efbc342ed4b",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Entre os quatro álcoois abaixo, qual é um álcool terciário?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-89894472d47625565ddc276c"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-897a83f5cc4734154b33c83f"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-a7f5f79c5a983bc448702516"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-0e49b641bf8a7df38248c782"
+          }
+        ],
+        "correct_molecule_id": "M4"
+      },
+      "explanation": "No 2-metilpropan-2-ol, a hidroxila (-OH) está ligada a um carbono terciário (ligado a três outros carbonos).",
+      "tags": [
+        "Álcool terciário"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_017"
+      }
+    },
+    {
+      "id": "faf89fa8-86c8-5aa0-ac0a-1d12997dd571",
+      "minigame_type": "find_difference",
+      "difficulty": 3,
+      "statement": "Qual das estruturas apresentadas pertence à função enol?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-c8a42dd24ae4305bf148faef"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-7b85e8018988d5b07d123ba6"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-ddabc470aee2dd23f8ecd1db"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-e532b3e6ab76061c28cb930f"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "O etenol possui hidroxila (-OH) ligada diretamente a um carbono insaturado por dupla ligação (C=C-OH), definindo a função enol.",
+      "tags": [
+        "Enol"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_018"
+      }
+    },
+    {
+      "id": "289842cd-5f02-5e76-8933-37a6e662571e",
+      "minigame_type": "find_difference",
+      "difficulty": 3,
+      "statement": "Entre as estruturas aromáticas abaixo, qual pertence à função fenol?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-431b14763537ce6b471960ae"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-826fef8e09dd76f9a29252b2"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-8f18be629943a065a1dd24b2"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-4d6caf74df3c6f65ecc73ad3"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "No 4-metilfenol, a hidroxila está ligada diretamente ao anel aromático. No álcool benzílico, ela está ligada ao carbono do grupo –CH₂–. O anisol é um éter e o benzaldeído é um aldeído.",
+      "tags": [
+        "Fenol vs. Álcool benzílico"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_019"
+      }
+    },
+    {
+      "id": "19adcdac-5b72-57e6-8eb0-595732aeb428",
+      "minigame_type": "find_difference",
+      "difficulty": 3,
+      "statement": "Qual das estruturas aromáticas abaixo pertence à função éster?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-c5d0e03435d7fddfb96cfcac"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-7c4a6dc700f044e5b4e48ae5"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-ebde519641df9543eebe28d9"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-8f18be629943a065a1dd24b2"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "O benzoato de metila apresenta o grupamento -COO- ligado a radical metila, caracterizando um éster.",
+      "tags": [
+        "Éster"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_DIF_020"
+      }
+    },
+    {
+      "id": "f96ef9a3-4291-5b62-9566-59818b073b3d",
+      "minigame_type": "card_association",
+      "difficulty": 1,
+      "statement": "Escolha as duas cartas que formam a associação correta entre função orgânica e estrutura.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Função Haleto orgânico"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-1d2af1c8a741ddb4c6fc9b85"
+          },
+          {
+            "id": "C3",
+            "content": "Função Nitrocomposto"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-c8a42dd24ae4305bf148faef"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C2"
+        ]
+      },
+      "explanation": "O cloroetano (CCCl) pertence à função haleto orgânico.",
+      "tags": [
+        "Haleto orgânico"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_011"
+      }
+    },
+    {
+      "id": "f82586bb-84b6-5ead-b7c9-b2b600d60b80",
+      "minigame_type": "card_association",
+      "difficulty": 1,
+      "statement": "Selecione as duas cartas que se relacionam corretamente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Função Amina"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-cc1d7279e72968a5d722f007"
+          },
+          {
+            "id": "C3",
+            "content": "Função Nitrocomposto"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-89e0163730c3e0237525dfa1"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C3"
+        ]
+      },
+      "explanation": "O nitrometano (C[N+](=O)[O-]) possui grupo -NO2, pertencendo à função nitrocomposto.",
+      "tags": [
+        "Nitrocomposto"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_012"
+      }
+    },
+    {
+      "id": "866e8a0d-0ed9-529d-88bd-e49ec17d7b94",
+      "minigame_type": "card_association",
+      "difficulty": 1,
+      "statement": "Encontre o par correto entre função orgânica e estrutura molecular.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Função Nitrila"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-de3a88148668ed2c5054bc5b"
+          },
+          {
+            "id": "C3",
+            "content": "Função Cetona"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-7e2646936697f45739e6cf64"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C2"
+        ]
+      },
+      "explanation": "A etanonitrila (CC#N) apresenta o grupo -C≡N, definindo a função nitrila.",
+      "tags": [
+        "Nitrila"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_013"
+      }
+    },
+    {
+      "id": "3f67bc1a-8f65-5d89-a94a-b685d1274fbf",
+      "minigame_type": "card_association",
+      "difficulty": 1,
+      "statement": "Escolha as duas cartas que formam a relação correta.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-7b85e8018988d5b07d123ba6"
+          },
+          {
+            "id": "C2",
+            "content": "Função Enol"
+          },
+          {
+            "id": "C3",
+            "content": "Função Éter"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-e532b3e6ab76061c28cb930f"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C2"
+        ]
+      },
+      "explanation": "O etenol (C=CO) tem hidroxila ligada a carbono com dupla ligação, caracterizando a função enol.",
+      "tags": [
+        "Enol"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_014"
+      }
+    },
+    {
+      "id": "34ea29ec-ff3f-5427-8511-f8d9042f7856",
+      "minigame_type": "card_association",
+      "difficulty": 2,
+      "statement": "Selecione as duas cartas que correspondem corretamente entre si.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-73fd515badf2e464b63554cf"
+          },
+          {
+            "id": "C2",
+            "content": "Álcool secundário"
+          },
+          {
+            "id": "C3",
+            "content": "Fenol"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-e532b3e6ab76061c28cb930f"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C2"
+        ]
+      },
+      "explanation": "No propan-2-ol (CC(O)C), o -OH liga-se a carbono secundário, caracterizando um álcool secundário.",
+      "tags": [
+        "Álcool secundário"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_015"
+      }
+    },
+    {
+      "id": "6dd28c0a-76d2-57f2-bd52-5b095b823acb",
+      "minigame_type": "card_association",
+      "difficulty": 2,
+      "statement": "Identifique as duas cartas que formam a associação correta.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Amida"
+          },
+          {
+            "id": "C2",
+            "content": "Amina secundária"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-108fe24ceed0a278bc9c9fef"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-5eb6fed3130ddc300fb28378"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C3"
+        ]
+      },
+      "explanation": "Na dimetilamina (CNC), o nitrogênio está ligado a dois radicais metila, definindo uma amina secundária.",
+      "tags": [
+        "Amina secundária"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_016"
+      }
+    },
+    {
+      "id": "931be3b7-1c0a-579d-9c44-9d8a4bef3596",
+      "minigame_type": "card_association",
+      "difficulty": 2,
+      "statement": "Escolha as duas cartas que se associam corretamente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-7c4a6dc700f044e5b4e48ae5"
+          },
+          {
+            "id": "C2",
+            "content": "Função Éster"
+          },
+          {
+            "id": "C3",
+            "content": "Função Álcool"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-0adb6ffe0af6201307dbe102"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C2"
+        ]
+      },
+      "explanation": "COC(=O)c1ccccc1 é o benzoato de metila, pertencente à função éster.",
+      "tags": [
+        "Éster"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_017"
+      }
+    },
+    {
+      "id": "f420c0c0-394c-59d1-823c-a2bd3ca3334b",
+      "minigame_type": "card_association",
+      "difficulty": 3,
+      "statement": "Selecione as duas cartas que formam a única associação válida.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-ebde519641df9543eebe28d9"
+          },
+          {
+            "id": "C2",
+            "content": "Função Cetona"
+          },
+          {
+            "id": "C3",
+            "content": "Função Éter"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-4d6caf74df3c6f65ecc73ad3"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C2"
+        ]
+      },
+      "explanation": "A acetofenona (CC(=O)c1ccccc1) possui carbonila entre o anel aromático e um grupo metil, caracterizando uma cetona.",
+      "tags": [
+        "Cetona"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_018",
+        "notes": "O distrator foi ajustado para haver um único par válido."
+      }
+    },
+    {
+      "id": "1638dd50-2a3b-5adb-9faf-c0b9cf0e2bbf",
+      "minigame_type": "card_association",
+      "difficulty": 3,
+      "statement": "Escolha as duas cartas que se relacionam de forma inequívoca.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Função Amina aromática"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-c19d9069bce204d6a97e30f9"
+          },
+          {
+            "id": "C3",
+            "content": "Função Amida"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-5ad83a944a7f722506e337df"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C2"
+        ]
+      },
+      "explanation": "A anilina (Nc1ccccc1) apresenta o grupo -NH2 ligado diretamente ao anel benzênico, sendo uma amina aromática.",
+      "tags": [
+        "Amina aromática"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_019",
+        "notes": "O distrator foi ajustado para haver um único par válido."
+      }
+    },
+    {
+      "id": "1bfc940c-afc3-5146-a380-4ecd89e1d6fb",
+      "minigame_type": "card_association",
+      "difficulty": 3,
+      "statement": "Identifique as duas cartas que formam o par correto.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-438bdefc4699e4605013dff9"
+          },
+          {
+            "id": "C2",
+            "content": "Função Cetona"
+          },
+          {
+            "id": "C3",
+            "content": "Função Éter"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-34adfb7dc212d13212ebc496"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C2"
+        ]
+      },
+      "explanation": "A cicloexanona (O=C1CCCCC1) possui carbonila integrada ao anel de seis carbonos, pertencendo à função cetona.",
+      "tags": [
+        "Cetona cíclica"
+      ],
+      "source": {
+        "name": "Pedro — questões autorais do Quimativa",
+        "reference": "ID_ASSOC_020"
       }
     }
   ]

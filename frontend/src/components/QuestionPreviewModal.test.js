@@ -11,13 +11,16 @@ describe('prévia de questões do histórico', () => {
 
   it.each([
     ['card_association', 'cards', 'correct_pair'],
-    ['find_difference', 'molecules', 'correct_molecule_id'],
+    ['find_difference', 'molecules', 'correct_molecule_id', 2],
+    ['find_difference', 'molecules', 'correct_molecule_id', 3],
+    ['find_difference', 'molecules', 'correct_molecule_id', 4],
     ['identification', 'alternatives', 'correct_alternative_id'],
     ['molecular_analysis', 'alternatives', 'correct_alternative_id'],
     ['function_molecule', 'cards', 'correct_card_id'],
     ['function_order', 'molecules', 'correct_order'],
-  ])('reproduz o payload oficial de %s na ordem apresentada', (tipo, campo, chave) => {
-    const questao = pacote.questions.find((q) => q.minigame_type === tipo && q.explanation);
+  ])('reproduz o payload oficial de %s na ordem apresentada', (tipo, campo, chave, quantidade) => {
+    const questao = pacote.questions.find((q) => q.minigame_type === tipo && q.explanation
+      && (quantidade === undefined || q.payload[campo].length === quantidade));
     const payload = structuredClone(questao.payload);
     if (payload.highlight) payload.highlight.region_id = 'grupo';
     const opcoes = payload[campo];

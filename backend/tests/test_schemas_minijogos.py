@@ -78,7 +78,7 @@ def test_rejeita_campo_desconhecido(tipo):
 INVALIDOS = [
     # Encontre a diferença
     (T.FIND_DIFFERENCE, lambda d: d.update(molecules=[mol(1)]), None),
-    (T.FIND_DIFFERENCE, lambda d: d['molecules'].append(mol(3)), None),
+    (T.FIND_DIFFERENCE, lambda d: d.update(molecules=[mol(i) for i in range(1, 6)]), None),
     (T.FIND_DIFFERENCE, lambda d: d['molecules'][1].update(id='M1'), 'IDs de molécula repetidos'),
     (T.FIND_DIFFERENCE, lambda d: d['molecules'][1].update(asset_id='asset-001'), 'mais de uma vez'),
     (T.FIND_DIFFERENCE, lambda d: d.update(correct_molecule_id='M9'), 'não está entre as moléculas'),
@@ -118,6 +118,17 @@ INVALIDOS = [
 def test_payload_invalido(tipo, alterar, mensagem):
     with pytest.raises(ValidationError, match=mensagem):
         validar(tipo, alterar)
+
+
+@pytest.mark.parametrize('quantidade', [3, 4])
+def test_encontre_diferenca_aceita_gabarito_na_ultima_molecula(quantidade):
+    moleculas = [mol(i) for i in range(1, quantidade + 1)]
+    payload = validar_payload(T.FIND_DIFFERENCE, {
+        'molecules': moleculas,
+        'correct_molecule_id': moleculas[-1]['id'],
+    })
+    assert len(payload.molecules) == quantidade
+    assert payload.correct_molecule_id == f'M{quantidade}'
 
 
 def test_criterio_legado_opcional_e_preservado():
