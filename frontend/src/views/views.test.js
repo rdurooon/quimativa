@@ -1065,6 +1065,25 @@ describe("initial views", () => {
     tela.unmount();
   });
 
+  it.each([2, 3, 4])("só centraliza a última de três alternativas em Encontre a diferença (%i opções)", (quantidade) => {
+    const molecules = Array.from({ length: quantidade }, (_, indice) => ({
+      id: `M${indice + 1}`,
+      asset_id: `asset-${indice + 1}`,
+    }));
+    const tela = mount(MatchQuestion, { props: {
+      equipes: [], equipeAtiva: "A", tempo: 20,
+      questao: {
+        minigame_type: "find_difference", minigame_name: "Encontre a diferença",
+        statement: "Qual molécula é um álcool?",
+        payload: { molecules, correct_molecule_id: "M1" },
+      },
+    } });
+    expect(tela.findAll(".questao-alternativa")).toHaveLength(quantidade);
+    expect(tela.get(".questao-alternativas").classes().includes("questao-alternativas-tres"))
+      .toBe(quantidade === 3);
+    tela.unmount();
+  });
+
   it("checks the original answer order after shuffling the displayed cards", async () => {
     const aleatorio = vi.spyOn(Math, "random").mockReturnValue(0);
     const registrarNoTerminal = vi.fn();

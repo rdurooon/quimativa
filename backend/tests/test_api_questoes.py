@@ -1,4 +1,5 @@
 """Testes da bridge de questões (o que o frontend recebe)."""
+import base64
 import json
 
 import pytest
@@ -95,6 +96,16 @@ def test_importar_svg_invalido(api):
     r = api.assets_importar_svg('<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>')
     assert r['erro']['codigo'] == 'dados_invalidos'
     assert 'script' in r['erro']['detalhes'][0]['mensagem']
+
+
+def test_importar_svg_salva_versao_sem_doctype(api):
+    resposta = api.assets_importar_svg('<!DOCTYPE svg SYSTEM "svg.dtd">' + SVG, 'Exportado')
+    assert resposta['ok'] is True
+    asset = resposta['dados']
+    assert asset['region_ids'] == ['g1']
+    salvo = api.assets_obter(asset['id'])['dados']
+    assert base64.b64decode(salvo['data_uri'].split(',', 1)[1]) == SVG.encode()
+    assert api.assets_importar_svg(SVG)['dados']['id'] == asset['id']
 
 
 def test_ping(api):

@@ -230,6 +230,45 @@ describe("CreateQuestionModal", () => {
     wrapper.unmount();
   });
 
+  it("salva Encontre a diferença com a quarta estrutura como gabarito", async () => {
+    useBibliotecaImagens().reiniciar();
+    const imagens = ["etanal", "propanona", "butano", "etanol"].map((id) => ({
+      id,
+      name: id,
+      data_uri: "data:image/svg+xml;base64,PHN2Zy8+",
+    }));
+    listarAssets.mockResolvedValue(imagens);
+    criarQuestao.mockReset().mockResolvedValue({ id: "q2" });
+    const wrapper = mount(CreateQuestionModal, { props });
+    await flushPromises();
+    await irParaFormulario();
+
+    const enunciado = document.querySelector("#diferenca-enunciado");
+    enunciado.value = "Qual molécula é um álcool?";
+    enunciado.dispatchEvent(new Event("input"));
+    const caixas = document.querySelectorAll(".form-caixa-bloco");
+    for (const [indice, caixa] of caixas.entries()) {
+      caixa.querySelector(".seletor-vazio").click();
+      await flushPromises();
+      document.querySelectorAll(".galeria-item")[indice].click();
+      await flushPromises();
+    }
+    caixas[3].querySelector(".marcador").click();
+    await flushPromises();
+    botao("Salvar questão").click();
+    await flushPromises();
+
+    expect(criarQuestao).toHaveBeenCalledWith(expect.objectContaining({
+      minigame_type: "find_difference",
+      payload: {
+        molecules: imagens.map(({ id }, indice) => ({ id: `M${indice + 1}`, asset_id: id })),
+        correct_molecule_id: "M4",
+      },
+    }));
+    expect(wrapper.emitted("salvo")[0]).toEqual([{ id: "q2" }]);
+    wrapper.unmount();
+  });
+
   it("não chama o backend com campos faltando e mostra os erros", async () => {
     criarQuestao.mockReset();
     const wrapper = mount(CreateQuestionModal, { props });

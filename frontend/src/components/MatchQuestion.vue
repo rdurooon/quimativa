@@ -316,7 +316,14 @@ onBeforeUnmount(() => {
         <img v-if="estrutura" class="questao-molecula" :class="{ 'questao-molecula-destacada': payload.highlight?.region_id }" :src="estrutura" alt="Estrutura molecular da questão" />
         <h2>{{ questao.statement }}</h2>
       </div>
-      <div ref="alternativas" class="questao-alternativas" :class="{ 'questao-cartas': !estrutura }">
+      <div
+        ref="alternativas"
+        class="questao-alternativas"
+        :class="{
+          'questao-cartas': !estrutura,
+          'questao-alternativas-tres': questao.minigame_type === 'find_difference' && opcoes.length === 3,
+        }"
+      >
         <button
           v-for="(opcao, indice) in opcoes"
           :key="opcao.id"
@@ -472,6 +479,9 @@ onBeforeUnmount(() => {
   gap: clamp(6px, 1.3cqh, 12px);
   width: 100%;
 }
+.questao-alternativas-tres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.questao-alternativas-tres > .questao-alternativa { grid-column: span 2; }
+.questao-alternativas-tres > .questao-alternativa:last-child { grid-column: 2 / span 2; }
 .questao-alternativa {
   position: relative;
   display: grid;

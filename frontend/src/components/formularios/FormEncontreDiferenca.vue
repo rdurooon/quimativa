@@ -1,6 +1,7 @@
 <script setup>
 import AssetPicker from "../AssetPicker.vue";
 import MarcadorCorreta from "./MarcadorCorreta.vue";
+import { MIN_MOLECULAS } from "./encontreDiferenca";
 
 const rascunho = defineModel("rascunho", { required: true });
 
@@ -8,9 +9,15 @@ defineProps({
   erros: { type: Object, default: () => ({}) },
 });
 
-// Marcar uma caixa desmarca a outra; clicar de novo na marcada a desmarca.
 function alternar(id) {
   rascunho.value.correta = rascunho.value.correta === id ? null : id;
+}
+
+function atualizarImagem(molecula, imagem) {
+  molecula.imagem = imagem;
+  if (!imagem && rascunho.value.correta === molecula.id) {
+    rascunho.value.correta = null;
+  }
 }
 </script>
 
@@ -41,12 +48,15 @@ function alternar(id) {
           :class="{ 'form-caixa-correta': rascunho.correta === molecula.id }"
         >
           <AssetPicker
-            v-model="molecula.imagem"
+            :model-value="molecula.imagem"
+            :rotulo="indice < MIN_MOLECULAS ? 'Adicionar ou selecionar imagem' : 'Adicionar imagem (opcional)'"
             :invalido="Boolean(erros[`payload.molecules.${indice}.asset_id`])"
+            @update:model-value="atualizarImagem(molecula, $event)"
           />
           <MarcadorCorreta
             class="form-marcador"
             :marcado="rascunho.correta === molecula.id"
+            :desabilitado="indice >= MIN_MOLECULAS && !molecula.imagem"
             :rotulo="`Molécula ${indice + 1} é a correta`"
             @alternar="alternar(molecula.id)"
           />
@@ -103,12 +113,13 @@ function alternar(id) {
 
 .form-caixa-bloco {
   display: grid;
+  align-content: start;
   gap: 4px;
 }
 
 .form-caixa {
   position: relative;
-  height: 260px;
+  height: clamp(170px, 24vh, 220px);
   border-radius: 16px;
 }
 

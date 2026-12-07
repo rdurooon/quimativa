@@ -35,6 +35,8 @@ describe('prévia de questões do histórico', () => {
     } });
     expect(document.querySelector('.previa-enunciado').textContent).toBe(questao.statement);
     expect(document.querySelector('.previa-justificativa').textContent).toContain(questao.explanation);
+    expect(document.querySelector('.previa-opcoes').classList.contains('previa-opcoes-tres'))
+      .toBe(tipo === 'find_difference' && quantidade === 3);
     const cartas = [...document.querySelectorAll('.previa-opcao')];
     expect(cartas).toHaveLength(opcoes.length);
     ordem.forEach((id, indice) => {

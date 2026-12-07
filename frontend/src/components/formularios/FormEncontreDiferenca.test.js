@@ -12,9 +12,32 @@ function montar(erros = {}) {
 }
 
 describe("FormEncontreDiferenca", () => {
-  it("tem duas caixas de imagem", () => {
+  it("exibe quatro caixas, com as duas últimas opcionais", () => {
     const { wrapper } = montar();
-    expect(wrapper.findAll(".seletor")).toHaveLength(2);
+    const caixas = wrapper.findAll(".form-caixa-bloco");
+    expect(caixas).toHaveLength(4);
+    expect(caixas.map((caixa) => caixa.text().includes("opcional"))).toEqual([
+      false, false, true, true,
+    ]);
+  });
+
+  it("permite marcar uma imagem opcional e limpa a resposta ao removê-la", async () => {
+    const { wrapper, rascunho } = montar();
+    const quarta = wrapper.findAll(".form-caixa-bloco")[3];
+    const marcador = quarta.get(".marcador");
+    expect(marcador.element.disabled).toBe(true);
+
+    rascunho.moleculas[3].imagem = { id: "etanol", name: "Etanol" };
+    await wrapper.vm.$nextTick();
+    expect(marcador.element.disabled).toBe(false);
+
+    await marcador.trigger("click");
+    expect(rascunho.correta).toBe("M4");
+
+    await quarta.get('button[aria-label="Remover imagem Etanol"]').trigger("click");
+    expect(rascunho.moleculas[3].imagem).toBeNull();
+    expect(rascunho.correta).toBeNull();
+    expect(marcador.element.disabled).toBe(true);
   });
 
   it("só uma caixa fica marcada como correta", async () => {

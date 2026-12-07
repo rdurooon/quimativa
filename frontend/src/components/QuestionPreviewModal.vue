@@ -75,7 +75,10 @@ const opcoes = computed(() => {
         Imagem indisponível
       </p>
 
-      <ul class="previa-opcoes">
+      <ul
+        class="previa-opcoes"
+        :class="{ 'previa-opcoes-tres': questao.minigame_type === 'find_difference' && opcoes.length === 3 }"
+      >
         <li
           v-for="(opcao, indice) in opcoes"
           :key="opcao.id"
@@ -154,6 +157,18 @@ const opcoes = computed(() => {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.previa-opcoes-tres {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.previa-opcoes-tres > .previa-opcao {
+  grid-column: span 2;
+}
+
+.previa-opcoes-tres > .previa-opcao:last-child {
+  grid-column: 2 / span 2;
 }
 
 .previa-opcao {

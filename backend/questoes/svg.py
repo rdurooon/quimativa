@@ -5,7 +5,8 @@ janela com acesso à API do Python, qualquer SVG que entre no banco precisa
 ser verificado. Regras:
 
 - precisa ser um XML válido cuja raiz é <svg>;
-- sem DOCTYPE/ENTITY (evita ataques de XML);
+- remove DOCTYPE simples ou com referência a DTD externa, sem carregar a DTD;
+- rejeita DOCTYPE com subconjunto interno e entidades personalizadas;
 - sem <script>, <foreignObject>, <iframe>, <embed>, <object>;
 - sem atributos de evento (onclick, onload...);
 - sem links externos (href e url() só podem apontar para '#id' dentro do próprio arquivo);
@@ -26,12 +27,30 @@ TAMANHO_MAXIMO = 2 * 1024 * 1024  # 2 MB
 ELEMENTOS_PROIBIDOS = {'script', 'foreignobject', 'iframe', 'embed', 'object', 'handler', 'listener'}
 ATRIBUTOS_LINK = {'href'}
 
+# O DOCTYPE só pode aparecer no prólogo. Comentários e instruções de
+# processamento podem precedê-lo e são preservados.
+PROLOGO_XML = re.compile(
+    rb'(?:\xef\xbb\xbf)?[ \t\r\n]*(?:(?:<!--[^-]*(?:-(?!->)[^-]*)*-->'
+    rb'|<\?[^?]*(?:\?(?!>)[^?]*)*\?>)[ \t\r\n]*)*',
+)
+LITERAL_XML = rb'''(?:"[^"]*"|'[^']*')'''
+DOCTYPE_SVG = re.compile(
+    rb'<!DOCTYPE[ \t\r\n]+svg'
+    rb'(?:[ \t\r\n]+SYSTEM[ \t\r\n]+' + LITERAL_XML + rb'|[ \t\r\n]+PUBLIC[ \t\r\n]+'
+    + LITERAL_XML + rb'[ \t\r\n]+' + LITERAL_XML + rb')?[ \t\r\n]*>',
+)
+
 # url(...) que NÃO começa com '#': aponta para fora do arquivo.
 URL_EXTERNA = re.compile(r'url\(\s*["\']?\s*(?!#)', re.IGNORECASE)
 
 
 class SvgInvalido(ValueError):
     """O arquivo não é um SVG aceito pelo Quimativa."""
+
+
+class _ArvoreSemDTD(ET.TreeBuilder):
+    def doctype(self, nome: str, publico: str | None, sistema: str | None) -> None:
+        raise SvgInvalido('SVG com DOCTYPE não removível ou entidades personalizadas não é permitido')
 
 
 @dataclass(frozen=True)
@@ -56,12 +75,13 @@ def validar_svg(conteudo: bytes | str) -> SvgValidado:
     if len(conteudo) > TAMANHO_MAXIMO:
         raise SvgInvalido('Arquivo maior que 2 MB')
 
-    cabecalho = conteudo.upper()
-    if b'<!DOCTYPE' in cabecalho or b'<!ENTITY' in cabecalho:
-        raise SvgInvalido('SVG com DOCTYPE/ENTITY não é permitido')
+    if b'<!DOCTYPE' in conteudo:
+        fim_prologo = PROLOGO_XML.match(conteudo).end()
+        if declaracao := DOCTYPE_SVG.match(conteudo, fim_prologo):
+            conteudo = conteudo[:declaracao.start()] + conteudo[declaracao.end():]
 
     try:
-        raiz = ET.fromstring(conteudo)
+        raiz = ET.fromstring(conteudo, parser=ET.XMLParser(target=_ArvoreSemDTD()))
     except ET.ParseError as erro:
         raise SvgInvalido(f'XML inválido: {erro}') from None
 
