@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 7,
   "assets": [
     {
       "id": "pedro-0475261d37585d4a9bae51f7",
@@ -375,6 +375,541 @@
       "id": "pedro-34adfb7dc212d13212ebc496",
       "file": "pedro/pedro-34adfb7dc212d13212ebc496.svg",
       "name": "Cicloexanol"
+    },
+    {
+      "id": "quimativa-acetato-alila",
+      "file": "v5/acetato-alila.svg",
+      "name": "Etanoato de alila"
+    },
+    {
+      "id": "quimativa-acetato-propila",
+      "file": "v5/acetato-propila.svg",
+      "name": "Etanoato de propila"
+    },
+    {
+      "id": "quimativa-acido-butanoico",
+      "file": "v5/acido-butanoico.svg",
+      "name": "Ácido butanoico"
+    },
+    {
+      "id": "quimativa-alanina",
+      "file": "v5/alanina.svg",
+      "name": "Alanina"
+    },
+    {
+      "id": "quimativa-anidrido-succinico",
+      "file": "v5/anidrido-succinico.svg",
+      "name": "Anidrido succínico"
+    },
+    {
+      "id": "quimativa-anisaldeido",
+      "file": "v5/anisaldeido.svg",
+      "name": "4-Metoxibenzaldeído"
+    },
+    {
+      "id": "quimativa-benzilamina",
+      "file": "v5/benzilamina.svg",
+      "name": "Benzilamina"
+    },
+    {
+      "id": "quimativa-benzonitrila",
+      "file": "v5/benzonitrila.svg",
+      "name": "Benzonitrila"
+    },
+    {
+      "id": "quimativa-beta-alanina",
+      "file": "v5/beta-alanina.svg",
+      "name": "β-alanina"
+    },
+    {
+      "id": "quimativa-bromopropano",
+      "file": "v5/bromopropano.svg",
+      "name": "2-Bromopropano"
+    },
+    {
+      "id": "quimativa-but-2-eno-e",
+      "file": "v5/but-2-eno-e.svg",
+      "name": "(E)-But-2-eno"
+    },
+    {
+      "id": "quimativa-but-2-eno-z",
+      "file": "v5/but-2-eno-z.svg",
+      "name": "(Z)-But-2-eno"
+    },
+    {
+      "id": "quimativa-but-2-ino",
+      "file": "v5/but-2-ino.svg",
+      "name": "But-2-ino"
+    },
+    {
+      "id": "quimativa-buta-13-dieno",
+      "file": "v5/buta-13-dieno.svg",
+      "name": "Buta-1,3-dieno"
+    },
+    {
+      "id": "quimativa-butanal",
+      "file": "v5/butanal.svg",
+      "name": "Butanal"
+    },
+    {
+      "id": "quimativa-butanotiol",
+      "file": "v5/butanotiol.svg",
+      "name": "Butano-1-tiol"
+    },
+    {
+      "id": "quimativa-ciclohexanamina",
+      "file": "v5/ciclohexanamina.svg",
+      "name": "Cicloexanamina"
+    },
+    {
+      "id": "quimativa-ciclopentano",
+      "file": "v5/ciclopentano.svg",
+      "name": "Ciclopentano"
+    },
+    {
+      "id": "quimativa-cloreto-benzila",
+      "file": "v5/cloreto-benzila.svg",
+      "name": "Cloreto de benzila"
+    },
+    {
+      "id": "quimativa-clorobenzeno",
+      "file": "v5/clorobenzeno.svg",
+      "name": "Clorobenzeno"
+    },
+    {
+      "id": "quimativa-clorofluoroetano",
+      "file": "v5/clorofluoroetano.svg",
+      "name": "1-Cloro-2-fluoroetano"
+    },
+    {
+      "id": "quimativa-diclorado",
+      "file": "v5/diclorado.svg",
+      "name": "1,2-Dicloroetano"
+    },
+    {
+      "id": "quimativa-difluorado",
+      "file": "v5/difluorado.svg",
+      "name": "1,2-Difluoroetano"
+    },
+    {
+      "id": "quimativa-dimetilformamida",
+      "file": "v5/dimetilformamida.svg",
+      "name": "N,N-Dimetilformamida"
+    },
+    {
+      "id": "quimativa-etanodiol",
+      "file": "v5/etanodiol.svg",
+      "name": "Etano-1,2-diol"
+    },
+    {
+      "id": "quimativa-etilmetil-sulfeto",
+      "file": "v5/etilmetil-sulfeto.svg",
+      "name": "Sulfeto de etila e metila"
+    },
+    {
+      "id": "quimativa-fenilacetonitrila",
+      "file": "v5/fenilacetonitrila.svg",
+      "name": "Fenilacetonitrila"
+    },
+    {
+      "id": "quimativa-glicerol",
+      "file": "v5/glicerol.svg",
+      "name": "Glicerol"
+    },
+    {
+      "id": "quimativa-glicina",
+      "file": "v5/glicina.svg",
+      "name": "Glicina"
+    },
+    {
+      "id": "quimativa-glicolico",
+      "file": "v5/glicolico.svg",
+      "name": "Ácido glicólico"
+    },
+    {
+      "id": "quimativa-hexan-3-ona",
+      "file": "v5/hexan-3-ona.svg",
+      "name": "Hexan-3-ona"
+    },
+    {
+      "id": "quimativa-hexanal",
+      "file": "v5/hexanal.svg",
+      "name": "Hexanal"
+    },
+    {
+      "id": "quimativa-hexano",
+      "file": "v5/hexano.svg",
+      "name": "Hexano"
+    },
+    {
+      "id": "quimativa-hidroxibenzoato",
+      "file": "v5/hidroxibenzoato.svg",
+      "name": "4-Hidroxibenzoato de metila"
+    },
+    {
+      "id": "quimativa-lactama",
+      "file": "v5/lactama.svg",
+      "name": "Pirrolidin-2-ona"
+    },
+    {
+      "id": "quimativa-lactona",
+      "file": "v5/lactona.svg",
+      "name": "γ-Butirolactona"
+    },
+    {
+      "id": "quimativa-levulinico",
+      "file": "v5/levulinico.svg",
+      "name": "Ácido levulínico"
+    },
+    {
+      "id": "quimativa-malonato",
+      "file": "v5/malonato.svg",
+      "name": "Malonato de dimetila"
+    },
+    {
+      "id": "quimativa-metilbutan-1-ol",
+      "file": "v5/metilbutan-1-ol.svg",
+      "name": "2-Metilbutan-1-ol"
+    },
+    {
+      "id": "quimativa-metilbutan-2-ol",
+      "file": "v5/metilbutan-2-ol.svg",
+      "name": "2-Metilbutan-2-ol"
+    },
+    {
+      "id": "quimativa-metilbutan-2-ona",
+      "file": "v5/metilbutan-2-ona.svg",
+      "name": "3-Metilbutan-2-ona"
+    },
+    {
+      "id": "quimativa-metilbutanal",
+      "file": "v5/metilbutanal.svg",
+      "name": "2-Metilbutanal"
+    },
+    {
+      "id": "quimativa-metilpentan-2-ona",
+      "file": "v5/metilpentan-2-ona.svg",
+      "name": "3-Metilpentan-2-ona"
+    },
+    {
+      "id": "quimativa-n-etiletanamida",
+      "file": "v5/n-etiletanamida.svg",
+      "name": "N-Etiletanamida"
+    },
+    {
+      "id": "quimativa-neopentano",
+      "file": "v5/neopentano.svg",
+      "name": "2,2-Dimetilpropano"
+    },
+    {
+      "id": "quimativa-penta-14-dieno",
+      "file": "v5/penta-14-dieno.svg",
+      "name": "Penta-1,4-dieno"
+    },
+    {
+      "id": "quimativa-pentan-3-ol",
+      "file": "v5/pentan-3-ol.svg",
+      "name": "Pentan-3-ol"
+    },
+    {
+      "id": "quimativa-pentan-3-ona",
+      "file": "v5/pentan-3-ona.svg",
+      "name": "Pentan-3-ona"
+    },
+    {
+      "id": "quimativa-piruvico",
+      "file": "v5/piruvico.svg",
+      "name": "Ácido pirúvico"
+    },
+    {
+      "id": "quimativa-succinamida",
+      "file": "v5/succinamida.svg",
+      "name": "Succinamida"
+    },
+    {
+      "id": "quimativa-succinato",
+      "file": "v5/succinato.svg",
+      "name": "Succinato de dimetila"
+    },
+    {
+      "id": "quimativa-succinico",
+      "file": "v5/succinico.svg",
+      "name": "Ácido succínico"
+    },
+    {
+      "id": "quimativa-tetraidrofurano",
+      "file": "v5/tetraidrofurano.svg",
+      "name": "Tetraidrofurano"
+    },
+    {
+      "id": "quimativa-tetrametilenodiamina",
+      "file": "v5/tetrametilenodiamina.svg",
+      "name": "Butano-1,4-diamina"
+    },
+    {
+      "id": "quimativa-trimetilamina",
+      "file": "v5/trimetilamina.svg",
+      "name": "Trimetilamina"
+    },
+    {
+      "id": "quimativa-acetilacetona",
+      "file": "v6/acetilacetona.svg",
+      "name": "Pentano-2,4-diona"
+    },
+    {
+      "id": "quimativa-acetoacetato-metila",
+      "file": "v6/acetoacetato-metila.svg",
+      "name": "Acetoacetato de metila"
+    },
+    {
+      "id": "quimativa-acido-ftalico",
+      "file": "v6/acido-ftalico.svg",
+      "name": "Ácido ftálico"
+    },
+    {
+      "id": "quimativa-acido-metanoico",
+      "file": "v6/acido-metanoico.svg",
+      "name": "Ácido metanoico"
+    },
+    {
+      "id": "quimativa-acido-p-clorobenzoico",
+      "file": "v6/acido-p-clorobenzoico.svg",
+      "name": "Ácido 4-clorobenzoico"
+    },
+    {
+      "id": "quimativa-aminoetanol",
+      "file": "v6/aminoetanol.svg",
+      "name": "2-Aminoetan-1-ol"
+    },
+    {
+      "id": "quimativa-benzenossulfonamida",
+      "file": "v6/benzenossulfonamida.svg",
+      "name": "Benzenossulfonamida"
+    },
+    {
+      "id": "quimativa-but-inonitrila",
+      "file": "v6/but-inonitrila.svg",
+      "name": "But-3-inonitrila"
+    },
+    {
+      "id": "quimativa-butanodiona",
+      "file": "v6/butanodiona.svg",
+      "name": "Butano-2,3-diona"
+    },
+    {
+      "id": "quimativa-butanonitrila",
+      "file": "v6/butanonitrila.svg",
+      "name": "Butanonitrila"
+    },
+    {
+      "id": "quimativa-catecol",
+      "file": "v6/catecol.svg",
+      "name": "Catecol (benzeno-1,2-diol)"
+    },
+    {
+      "id": "quimativa-cicloexenona",
+      "file": "v6/cicloexenona.svg",
+      "name": "Cicloex-2-en-1-ona"
+    },
+    {
+      "id": "quimativa-ciclopenteno",
+      "file": "v6/ciclopenteno.svg",
+      "name": "Ciclopenteno"
+    },
+    {
+      "id": "quimativa-cloreto-terc-butila",
+      "file": "v6/cloreto-terc-butila.svg",
+      "name": "2-Cloro-2-metilpropano"
+    },
+    {
+      "id": "quimativa-clorobutano-1",
+      "file": "v6/clorobutano-1.svg",
+      "name": "1-Clorobutano"
+    },
+    {
+      "id": "quimativa-clorobutano-2",
+      "file": "v6/clorobutano-2.svg",
+      "name": "2-Clorobutano"
+    },
+    {
+      "id": "quimativa-cloropropano-2",
+      "file": "v6/cloropropano-2.svg",
+      "name": "2-Cloropropano"
+    },
+    {
+      "id": "quimativa-dicloro-but-23",
+      "file": "v6/dicloro-but-23.svg",
+      "name": "2,3-Diclorobutano"
+    },
+    {
+      "id": "quimativa-dimetilsulfona",
+      "file": "v6/dimetilsulfona.svg",
+      "name": "Dimetilsulfona"
+    },
+    {
+      "id": "quimativa-dimetilsulfoxido",
+      "file": "v6/dimetilsulfoxido.svg",
+      "name": "Dimetilsulfóxido"
+    },
+    {
+      "id": "quimativa-dissulfeto-etila",
+      "file": "v6/dissulfeto-etila.svg",
+      "name": "Dissulfeto de dietila"
+    },
+    {
+      "id": "quimativa-etanodiamina",
+      "file": "v6/etanodiamina.svg",
+      "name": "Etano-1,2-diamina"
+    },
+    {
+      "id": "quimativa-etileno-glicol-dimetil",
+      "file": "v6/etileno-glicol-dimetil.svg",
+      "name": "1,2-Dimetoxietano"
+    },
+    {
+      "id": "quimativa-etoxietano",
+      "file": "v6/etoxietano.svg",
+      "name": "Etoxietano"
+    },
+    {
+      "id": "quimativa-formiato-etila",
+      "file": "v6/formiato-etila.svg",
+      "name": "Metanoato de etila"
+    },
+    {
+      "id": "quimativa-ftalato-metila",
+      "file": "v6/ftalato-metila.svg",
+      "name": "Ftalato de dimetila"
+    },
+    {
+      "id": "quimativa-furan",
+      "file": "v6/furan.svg",
+      "name": "Furano"
+    },
+    {
+      "id": "quimativa-guaiacol",
+      "file": "v6/guaiacol.svg",
+      "name": "Guaiacol (2-metoxifenol)"
+    },
+    {
+      "id": "quimativa-hept-1-ino",
+      "file": "v6/hept-1-ino.svg",
+      "name": "Hept-1-ino"
+    },
+    {
+      "id": "quimativa-hidroquinona",
+      "file": "v6/hidroquinona.svg",
+      "name": "Hidroquinona (benzeno-1,4-diol)"
+    },
+    {
+      "id": "quimativa-imina-acetona",
+      "file": "v6/imina-acetona.svg",
+      "name": "N-Metilpropan-2-imina"
+    },
+    {
+      "id": "quimativa-iodoetano",
+      "file": "v6/iodoetano.svg",
+      "name": "Iodoetano"
+    },
+    {
+      "id": "quimativa-metilbut-2-eno",
+      "file": "v6/metilbut-2-eno.svg",
+      "name": "2-Metilbut-2-eno"
+    },
+    {
+      "id": "quimativa-metilcicloexano",
+      "file": "v6/metilcicloexano.svg",
+      "name": "Metilcicloexano"
+    },
+    {
+      "id": "quimativa-metilpiperidina",
+      "file": "v6/metilpiperidina.svg",
+      "name": "N-Metilpiperidina"
+    },
+    {
+      "id": "quimativa-n-etiletanodiamina",
+      "file": "v6/n-etiletanodiamina.svg",
+      "name": "N-Etiletano-1,2-diamina"
+    },
+    {
+      "id": "quimativa-n-metilcarbamato",
+      "file": "v6/n-metilcarbamato.svg",
+      "name": "N-Metilcarbamato de metila"
+    },
+    {
+      "id": "quimativa-naftaleno",
+      "file": "v6/naftaleno.svg",
+      "name": "Naftaleno"
+    },
+    {
+      "id": "quimativa-oxima-acetona",
+      "file": "v6/oxima-acetona.svg",
+      "name": "Oxima da propanona"
+    },
+    {
+      "id": "quimativa-pent-2-eno",
+      "file": "v6/pent-2-eno.svg",
+      "name": "(E)-Pent-2-eno"
+    },
+    {
+      "id": "quimativa-pent-2-ino",
+      "file": "v6/pent-2-ino.svg",
+      "name": "Pent-2-ino"
+    },
+    {
+      "id": "quimativa-pentanal",
+      "file": "v6/pentanal.svg",
+      "name": "Pentanal"
+    },
+    {
+      "id": "quimativa-piridina",
+      "file": "v6/piridina.svg",
+      "name": "Piridina"
+    },
+    {
+      "id": "quimativa-pirrol",
+      "file": "v6/pirrol.svg",
+      "name": "Pirrol"
+    },
+    {
+      "id": "quimativa-pirrolidina",
+      "file": "v6/pirrolidina.svg",
+      "name": "Pirrolidina"
+    },
+    {
+      "id": "quimativa-pirrolina",
+      "file": "v6/pirrolina.svg",
+      "name": "1-Pirrolina"
+    },
+    {
+      "id": "quimativa-propadieno",
+      "file": "v6/propadieno.svg",
+      "name": "Propadieno"
+    },
+    {
+      "id": "quimativa-propanodiamina",
+      "file": "v6/propanodiamina.svg",
+      "name": "Propano-1,3-diamina"
+    },
+    {
+      "id": "quimativa-propanodiol",
+      "file": "v6/propanodiol.svg",
+      "name": "Propano-1,3-diol"
+    },
+    {
+      "id": "quimativa-resorcinol",
+      "file": "v6/resorcinol.svg",
+      "name": "Resorcinol (benzeno-1,3-diol)"
+    },
+    {
+      "id": "quimativa-tetraidrotiofeno",
+      "file": "v6/tetraidrotiofeno.svg",
+      "name": "Tetraidrotiofeno"
+    },
+    {
+      "id": "quimativa-tiofeno",
+      "file": "v6/tiofeno.svg",
+      "name": "Tiofeno"
     }
   ],
   "questions": [
@@ -568,7 +1103,7 @@
         ],
         "correct_alternative_id": "B"
       },
-      "explanation": "O grupamento -C(=O)-O- ligado a radicais orgânicos (sem hidrogênio na hidroxila) caracteriza a função éster, frequentemente confundida com ácido carboxílico ou éter.",
+      "explanation": "O etanoato de metila tem uma carbonila ligada a um oxigênio que, por sua vez, se liga ao grupo metila (-C(=O)-O-CH3). Essa ligação caracteriza um éster.",
       "tags": [
         "ID_FUNC_005",
         "Funções orgânicas — Éster"
@@ -1101,7 +1636,7 @@
       "id": "3937398f-64a4-5357-8a91-a357cf83d33f",
       "minigame_type": "card_association",
       "difficulty": 1,
-      "statement": "Selecione as duas cartas que se relacionam corretamente.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -1179,7 +1714,7 @@
       "id": "4c1a5036-3b94-5cff-8b7f-60f06c4a4518",
       "minigame_type": "card_association",
       "difficulty": 1,
-      "statement": "Escolha as duas cartas que formam a relação correta.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -1218,7 +1753,7 @@
       "id": "f9ae6301-9156-5756-8491-fca00212f876",
       "minigame_type": "card_association",
       "difficulty": 2,
-      "statement": "Selecione as duas cartas que correspondem corretamente entre si.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -1246,7 +1781,7 @@
       "explanation": "A estrutura de ácido etanoico corresponde à função ácido carboxílico. O butano é um hidrocarboneto.",
       "tags": [
         "ID_ASSOC_005",
-        "Funções orgânicas — Éster"
+        "Funções orgânicas — Ácido carboxílico"
       ],
       "source": {
         "name": "Pedro — questões autorais do Quimativa",
@@ -1257,7 +1792,7 @@
       "id": "5e75535f-1c52-5ba2-9319-9f98f7a118dc",
       "minigame_type": "card_association",
       "difficulty": 2,
-      "statement": "Identifique as duas cartas que formam a associação correta.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -1296,7 +1831,7 @@
       "id": "81d250b4-3339-5877-8ffb-bd0f84db8256",
       "minigame_type": "card_association",
       "difficulty": 2,
-      "statement": "Escolha as duas cartas que se associam corretamente.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -1335,7 +1870,7 @@
       "id": "f0fc9ab7-cf5a-5173-aaeb-26cdad55536b",
       "minigame_type": "card_association",
       "difficulty": 3,
-      "statement": "Selecione as duas cartas que formam a única associação válida.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -1374,7 +1909,7 @@
       "id": "93f46e51-5246-5899-82fd-95cb85c84b40",
       "minigame_type": "card_association",
       "difficulty": 3,
-      "statement": "Escolha as duas cartas que se relacionam de forma inequívoca.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -1413,7 +1948,7 @@
       "id": "558c4c5c-5159-5c9d-b7e9-5e5357620b8f",
       "minigame_type": "card_association",
       "difficulty": 3,
-      "statement": "Identifique as duas cartas que formam o par correto.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -1441,7 +1976,7 @@
       "explanation": "A estrutura de etanoato de metila corresponde à função éster. O butano é um hidrocarboneto.",
       "tags": [
         "ID_ASSOC_010",
-        "Funções orgânicas — Ácido carboxílico"
+        "Funções orgânicas — Éster"
       ],
       "source": {
         "name": "Pedro — questões autorais do Quimativa",
@@ -1478,7 +2013,7 @@
         ],
         "correct_alternative_id": "C"
       },
-      "explanation": "A cadeia principal possui 4 átomos de carbono ligados ao grupo -OH na extremidade.",
+      "explanation": "O butan-1-ol tem quatro átomos de carbono na cadeia. A hidroxila (-OH) está ligada ao carbono 1, em uma das extremidades.",
       "tags": [
         "ID_ANAL_001",
         "Análise estrutural — Contagem de carbonos"
@@ -1857,23 +2392,19 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-0581640464f94a4c5da6d719",
-            "supplementary_text": "Metanol"
+            "asset_id": "pedro-0581640464f94a4c5da6d719"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-5eb6fed3130ddc300fb28378",
-            "supplementary_text": "Metoximetano"
+            "asset_id": "pedro-5eb6fed3130ddc300fb28378"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-fb23fa6764170b9c35c49e99",
-            "supplementary_text": "Etanal"
+            "asset_id": "pedro-fb23fa6764170b9c35c49e99"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-e532b3e6ab76061c28cb930f",
-            "supplementary_text": "Propanona"
+            "asset_id": "pedro-e532b3e6ab76061c28cb930f"
           }
         ],
         "correct_card_id": "C1"
@@ -1897,23 +2428,19 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-c8a42dd24ae4305bf148faef",
-            "supplementary_text": "Etanol"
+            "asset_id": "pedro-c8a42dd24ae4305bf148faef"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-e532b3e6ab76061c28cb930f",
-            "supplementary_text": "Propanona"
+            "asset_id": "pedro-e532b3e6ab76061c28cb930f"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-80117ba68df14812a496c3f1",
-            "supplementary_text": "Ácido etanoico"
+            "asset_id": "pedro-80117ba68df14812a496c3f1"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-e61497dfab5e49b267ab557d",
-            "supplementary_text": "Propano"
+            "asset_id": "pedro-e61497dfab5e49b267ab557d"
           }
         ],
         "correct_card_id": "C2"
@@ -1937,23 +2464,19 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-fb23fa6764170b9c35c49e99",
-            "supplementary_text": "Etanal"
+            "asset_id": "pedro-fb23fa6764170b9c35c49e99"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-80117ba68df14812a496c3f1",
-            "supplementary_text": "Ácido etanoico"
+            "asset_id": "pedro-80117ba68df14812a496c3f1"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-c8a42dd24ae4305bf148faef",
-            "supplementary_text": "Etanol"
+            "asset_id": "pedro-c8a42dd24ae4305bf148faef"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-b2ae41b9695cf9524b53b63c",
-            "supplementary_text": "Metoxietano"
+            "asset_id": "pedro-b2ae41b9695cf9524b53b63c"
           }
         ],
         "correct_card_id": "C2"
@@ -1977,23 +2500,19 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-e532b3e6ab76061c28cb930f",
-            "supplementary_text": "Propanona"
+            "asset_id": "pedro-e532b3e6ab76061c28cb930f"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-fb23fa6764170b9c35c49e99",
-            "supplementary_text": "Etanal"
+            "asset_id": "pedro-fb23fa6764170b9c35c49e99"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-6a818a4adc3f321c75ebd90a",
-            "supplementary_text": "Etanoato de metila"
+            "asset_id": "pedro-6a818a4adc3f321c75ebd90a"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-0581640464f94a4c5da6d719",
-            "supplementary_text": "Metanol"
+            "asset_id": "pedro-0581640464f94a4c5da6d719"
           }
         ],
         "correct_card_id": "C2"
@@ -2017,28 +2536,24 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-c8a42dd24ae4305bf148faef",
-            "supplementary_text": "Etanol"
+            "asset_id": "pedro-c8a42dd24ae4305bf148faef"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-ddabc470aee2dd23f8ecd1db",
-            "supplementary_text": "Fenol"
+            "asset_id": "pedro-ddabc470aee2dd23f8ecd1db"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-0adb6ffe0af6201307dbe102",
-            "supplementary_text": "Benzeno"
+            "asset_id": "pedro-0adb6ffe0af6201307dbe102"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-80117ba68df14812a496c3f1",
-            "supplementary_text": "Ácido etanoico"
+            "asset_id": "pedro-80117ba68df14812a496c3f1"
           }
         ],
         "correct_card_id": "C2"
       },
-      "explanation": "Apenas Oc1ccccc1 apresenta hidroxila (-OH) ligada diretamente a um anel aromático, caracterizando a função fenol.",
+      "explanation": "O fenol (Oc1ccccc1) tem uma hidroxila (-OH) ligada diretamente a um carbono do anel aromático.",
       "tags": [
         "ID_PERT_005",
         "Funções orgânicas — Fenol"
@@ -2057,28 +2572,24 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-c8a42dd24ae4305bf148faef",
-            "supplementary_text": "Etanol"
+            "asset_id": "pedro-c8a42dd24ae4305bf148faef"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-6a818a4adc3f321c75ebd90a",
-            "supplementary_text": "Etanoato de metila"
+            "asset_id": "pedro-6a818a4adc3f321c75ebd90a"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-b2ae41b9695cf9524b53b63c",
-            "supplementary_text": "Metoxietano"
+            "asset_id": "pedro-b2ae41b9695cf9524b53b63c"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-80117ba68df14812a496c3f1",
-            "supplementary_text": "Ácido etanoico"
+            "asset_id": "pedro-80117ba68df14812a496c3f1"
           }
         ],
         "correct_card_id": "C3"
       },
-      "explanation": "O metoxietano (CCOC) apresenta oxigênio entre dois átomos de carbono sem carbonila adjacente, sendo um éter.",
+      "explanation": "No metoxietano (CCOC), o oxigênio faz ligações simples com um grupo metila e um grupo etila, formando a ligação C-O-C característica de um éter.",
       "tags": [
         "ID_PERT_006",
         "Funções orgânicas — Éter"
@@ -2097,23 +2608,19 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-37ea4a19f5bd058cdfd79c08",
-            "supplementary_text": "Etanamida"
+            "asset_id": "pedro-37ea4a19f5bd058cdfd79c08"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-3a60336d9cf4b24096424096",
-            "supplementary_text": "Etanamina"
+            "asset_id": "pedro-3a60336d9cf4b24096424096"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-80117ba68df14812a496c3f1",
-            "supplementary_text": "Ácido etanoico"
+            "asset_id": "pedro-80117ba68df14812a496c3f1"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-c8a42dd24ae4305bf148faef",
-            "supplementary_text": "Etanol"
+            "asset_id": "pedro-c8a42dd24ae4305bf148faef"
           }
         ],
         "correct_card_id": "C2"
@@ -2137,28 +2644,24 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-264991f7fd53e662bd30dd0f",
-            "supplementary_text": "Ácido propanoico"
+            "asset_id": "pedro-264991f7fd53e662bd30dd0f"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-1eefde13c5dbd3d6b1f6a790",
-            "supplementary_text": "Etanoato de etila"
+            "asset_id": "pedro-1eefde13c5dbd3d6b1f6a790"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-a0dff799ba38ae14a00db11c",
-            "supplementary_text": "Butan-2-ona"
+            "asset_id": "pedro-a0dff799ba38ae14a00db11c"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-98fd6efc783c9ef8f51d8f9b",
-            "supplementary_text": "Propan-1-ol"
+            "asset_id": "pedro-98fd6efc783c9ef8f51d8f9b"
           }
         ],
         "correct_card_id": "C2"
       },
-      "explanation": "CCOC(=O)C possui o grupamento -C(=O)-O- entre radicais carbônicos, definindo um éster.",
+      "explanation": "O etanoato de etila (CCOC(=O)C) tem uma carbonila ligada a um oxigênio que, por sua vez, se liga ao grupo etila. Essa ligação caracteriza um éster.",
       "tags": [
         "ID_PERT_008",
         "Funções orgânicas — Éster"
@@ -2177,28 +2680,24 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-3a60336d9cf4b24096424096",
-            "supplementary_text": "Etanamina"
+            "asset_id": "pedro-3a60336d9cf4b24096424096"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-296014dd240cf0b82a5b39ea",
-            "supplementary_text": "N-metiletanamida"
+            "asset_id": "pedro-296014dd240cf0b82a5b39ea"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-6a818a4adc3f321c75ebd90a",
-            "supplementary_text": "Etanoato de metila"
+            "asset_id": "pedro-6a818a4adc3f321c75ebd90a"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-fb23fa6764170b9c35c49e99",
-            "supplementary_text": "Etanal"
+            "asset_id": "pedro-fb23fa6764170b9c35c49e99"
           }
         ],
         "correct_card_id": "C2"
       },
-      "explanation": "CC(=O)NC apresenta o grupo -C(=O)-NH-, característico de amida, distinguindo-se de amina (A), éster (C) e aldeído (D).",
+      "explanation": "Na N-metiletanamida (CC(=O)NC), o nitrogênio está ligado diretamente ao carbono da carbonila (-C(=O)-NH-), o que caracteriza uma amida. A etanamina é uma amina, o etanoato de metila é um éster e o etanal é um aldeído.",
       "tags": [
         "ID_PERT_009",
         "Funções orgânicas — Amida"
@@ -2217,28 +2716,24 @@
         "cards": [
           {
             "id": "C1",
-            "asset_id": "pedro-afec0bb4a31dd286bd085d79",
-            "supplementary_text": "Butan-2-ona"
+            "asset_id": "pedro-afec0bb4a31dd286bd085d79"
           },
           {
             "id": "C2",
-            "asset_id": "pedro-46239ae178c4b88ecd8d59ad",
-            "supplementary_text": "2-metilpropanal"
+            "asset_id": "pedro-46239ae178c4b88ecd8d59ad"
           },
           {
             "id": "C3",
-            "asset_id": "pedro-897a83f5cc4734154b33c83f",
-            "supplementary_text": "Butan-2-ol"
+            "asset_id": "pedro-897a83f5cc4734154b33c83f"
           },
           {
             "id": "C4",
-            "asset_id": "pedro-1eefde13c5dbd3d6b1f6a790",
-            "supplementary_text": "Etanoato de etila"
+            "asset_id": "pedro-1eefde13c5dbd3d6b1f6a790"
           }
         ],
         "correct_card_id": "C2"
       },
-      "explanation": "O 2-metilpropanal (CC(C)C=O) possui grupo -CHO na extremidade, caracterizando aldeído; A é cetona, C é álcool e D é éster.",
+      "explanation": "O 2-metilpropanal (CC(C)C=O) possui o grupo -CHO, característico dos aldeídos. A butan-2-ona é uma cetona, o butan-2-ol é um álcool e o etanoato de etila é um éster.",
       "tags": [
         "ID_PERT_010",
         "Funções orgânicas — Aldeído"
@@ -2727,7 +3222,7 @@
         ],
         "correct_alternative_id": "C"
       },
-      "explanation": "O grupo -NH2 está ligado a um carbono sem carbonila adjacente, definindo uma amina primária.",
+      "explanation": "Na metanamina, o nitrogênio está ligado a um grupo metila (-CH3) e a dois hidrogênios, o que caracteriza uma amina primária.",
       "tags": [
         "Amina"
       ],
@@ -2962,7 +3457,7 @@
         ],
         "correct_alternative_id": "B"
       },
-      "explanation": "O nitrogênio destacado está ligado a três carbonos saturados sem carbonila adjacente, caracterizando uma amina terciária (enquanto o centro da molécula possui uma amida).",
+      "explanation": "O nitrogênio destacado está ligado a três grupos orgânicos por carbonos saturados, o que caracteriza uma amina terciária. A outra região nitrogenada da lidocaína é uma amida, com nitrogênio ligado diretamente ao carbono de uma carbonila.",
       "tags": [
         "Amina"
       ],
@@ -3266,7 +3761,7 @@
         ],
         "correct_molecule_id": "M2"
       },
-      "explanation": "O etenol possui hidroxila (-OH) ligada diretamente a um carbono insaturado por dupla ligação (C=C-OH), definindo a função enol.",
+      "explanation": "O etenol tem uma hidroxila (-OH) ligada diretamente a um carbono de uma dupla ligação C=C não aromática. Esse grupo caracteriza um enol.",
       "tags": [
         "Enol"
       ],
@@ -3387,7 +3882,7 @@
       "id": "f82586bb-84b6-5ead-b7c9-b2b600d60b80",
       "minigame_type": "card_association",
       "difficulty": 1,
-      "statement": "Selecione as duas cartas que se relacionam corretamente.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -3463,7 +3958,7 @@
       "id": "3f67bc1a-8f65-5d89-a94a-b685d1274fbf",
       "minigame_type": "card_association",
       "difficulty": 1,
-      "statement": "Escolha as duas cartas que formam a relação correta.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -3488,7 +3983,7 @@
           "C2"
         ]
       },
-      "explanation": "O etenol (C=CO) tem hidroxila ligada a carbono com dupla ligação, caracterizando a função enol.",
+      "explanation": "O etenol (C=CO) é um enol porque a hidroxila está ligada diretamente a um carbono de uma dupla ligação C=C não aromática.",
       "tags": [
         "Enol"
       ],
@@ -3501,7 +3996,7 @@
       "id": "34ea29ec-ff3f-5427-8511-f8d9042f7856",
       "minigame_type": "card_association",
       "difficulty": 2,
-      "statement": "Selecione as duas cartas que correspondem corretamente entre si.",
+      "statement": "Associe a estrutura molecular à sua classificação.",
       "payload": {
         "cards": [
           {
@@ -3539,7 +4034,7 @@
       "id": "6dd28c0a-76d2-57f2-bd52-5b095b823acb",
       "minigame_type": "card_association",
       "difficulty": 2,
-      "statement": "Identifique as duas cartas que formam a associação correta.",
+      "statement": "Associe a estrutura molecular à sua classificação.",
       "payload": {
         "cards": [
           {
@@ -3577,7 +4072,7 @@
       "id": "931be3b7-1c0a-579d-9c44-9d8a4bef3596",
       "minigame_type": "card_association",
       "difficulty": 2,
-      "statement": "Escolha as duas cartas que se associam corretamente.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -3615,7 +4110,7 @@
       "id": "f420c0c0-394c-59d1-823c-a2bd3ca3334b",
       "minigame_type": "card_association",
       "difficulty": 3,
-      "statement": "Selecione as duas cartas que formam a única associação válida.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -3654,7 +4149,7 @@
       "id": "1638dd50-2a3b-5adb-9faf-c0b9cf0e2bbf",
       "minigame_type": "card_association",
       "difficulty": 3,
-      "statement": "Escolha as duas cartas que se relacionam de forma inequívoca.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -3693,7 +4188,7 @@
       "id": "1bfc940c-afc3-5146-a380-4ecd89e1d6fb",
       "minigame_type": "card_association",
       "difficulty": 3,
-      "statement": "Identifique as duas cartas que formam o par correto.",
+      "statement": "Associe uma função orgânica à estrutura molecular correspondente.",
       "payload": {
         "cards": [
           {
@@ -3725,6 +4220,4218 @@
       "source": {
         "name": "Pedro — questões autorais do Quimativa",
         "reference": "ID_ASSOC_020"
+      }
+    },
+    {
+      "id": "6006e721-9a66-5454-8294-2ed2b3d61cf2",
+      "minigame_type": "identification",
+      "difficulty": 1,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-butanal",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Álcool"
+          },
+          {
+            "id": "B",
+            "label": "Aldeído"
+          },
+          {
+            "id": "C",
+            "label": "Cetona"
+          },
+          {
+            "id": "D",
+            "label": "Éter"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "No butanal, o carbono da carbonila fica no fim da cadeia e tem um hidrogênio implícito. O grupo –CHO é típico de aldeídos.",
+      "tags": [
+        "Aldeído"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_021"
+      }
+    },
+    {
+      "id": "6163409e-3791-5ad3-908b-6eede56c7884",
+      "minigame_type": "identification",
+      "difficulty": 1,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-pentan-3-ona",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Cetona"
+          },
+          {
+            "id": "B",
+            "label": "Éster"
+          },
+          {
+            "id": "C",
+            "label": "Ácido carboxílico"
+          },
+          {
+            "id": "D",
+            "label": "Aldeído"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "Na pentan-3-ona, o carbono da carbonila liga dois grupos etila. Essa carbonila interna caracteriza uma cetona.",
+      "tags": [
+        "Cetona"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_022"
+      }
+    },
+    {
+      "id": "993380e4-932e-5d21-bf24-bc191416e8f5",
+      "minigame_type": "identification",
+      "difficulty": 2,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-butanotiol",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Sulfeto (tioéter)"
+          },
+          {
+            "id": "B",
+            "label": "Haleto orgânico"
+          },
+          {
+            "id": "C",
+            "label": "Tiol"
+          },
+          {
+            "id": "D",
+            "label": "Álcool"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "No butano-1-tiol, o enxofre está ligado a um carbono e a um hidrogênio. O grupo –SH caracteriza um tiol.",
+      "tags": [
+        "Tiol"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_023",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+      }
+    },
+    {
+      "id": "69e521ac-080a-5857-bb1f-aaeb0bed546e",
+      "minigame_type": "identification",
+      "difficulty": 2,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-etilmetil-sulfeto",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Éster"
+          },
+          {
+            "id": "B",
+            "label": "Tiol"
+          },
+          {
+            "id": "C",
+            "label": "Éter"
+          },
+          {
+            "id": "D",
+            "label": "Sulfeto (tioéter)"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "O enxofre liga um grupo etila a um grupo metila. O trecho C–S–C corresponde a um sulfeto orgânico, também chamado de tioéter.",
+      "tags": [
+        "Sulfeto (tioéter)"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_024",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+      }
+    },
+    {
+      "id": "627cd464-349a-5c9a-b07c-fecfd686f6ba",
+      "minigame_type": "identification",
+      "difficulty": 3,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-lactona",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Éster cíclico (lactona)"
+          },
+          {
+            "id": "B",
+            "label": "Ácido carboxílico"
+          },
+          {
+            "id": "C",
+            "label": "Éter cíclico"
+          },
+          {
+            "id": "D",
+            "label": "Cetona cíclica"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "Na γ-butirolactona, um oxigênio do anel está ligado diretamente ao carbono da carbonila. O trecho –C(=O)–O– integrado ao anel caracteriza uma lactona.",
+      "tags": [
+        "Éster cíclico (lactona)"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_025",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/L03436"
+      }
+    },
+    {
+      "id": "bfa677a1-c68c-5038-bf45-453c5fb3b284",
+      "minigame_type": "identification",
+      "difficulty": 3,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-lactama",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Amina cíclica"
+          },
+          {
+            "id": "B",
+            "label": "Éster cíclico"
+          },
+          {
+            "id": "C",
+            "label": "Amida cíclica (lactama)"
+          },
+          {
+            "id": "D",
+            "label": "Cetona cíclica"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "Na pirrolidin-2-ona, o nitrogênio do anel liga-se diretamente ao carbono da carbonila. O motivo –C(=O)–N– no anel é o de uma lactama.",
+      "tags": [
+        "Amida cíclica (lactama)"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_026",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+      }
+    },
+    {
+      "id": "12fb0258-ab9d-5ea3-a553-1ac813246f17",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Qual estrutura é um aldeído com cadeia carbônica ramificada?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-metilbutanal"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-metilbutan-2-ona"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-89894472d47625565ddc276c"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-butanal"
+          }
+        ],
+        "correct_molecule_id": "M1"
+      },
+      "explanation": "O 2-metilbutanal tem o grupo terminal –CHO e uma ramificação metila. O butanal também é aldeído, mas tem cadeia linear.",
+      "tags": [
+        "Aldeído ramificado"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_021"
+      }
+    },
+    {
+      "id": "bba9a169-f133-538a-8069-bdf2edcda15b",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Qual estrutura tem dois halogênios de elementos diferentes ligados à cadeia carbônica?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-7d0e3ee295d870ecae4ec996"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-diclorado"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-difluorado"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-clorofluoroetano"
+          }
+        ],
+        "correct_molecule_id": "M4"
+      },
+      "explanation": "O 1-cloro-2-fluoroetano tem um cloro e um flúor. As outras estruturas têm apenas um tipo de halogênio.",
+      "tags": [
+        "Haleto orgânico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_022"
+      }
+    },
+    {
+      "id": "ed6c5d67-249e-595a-b974-fdb5b12f4c50",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Qual amina tem o grupo –NH₂ separado do anel benzênico por um grupo –CH₂–?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-ciclohexanamina"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-benzilamina"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-c19d9069bce204d6a97e30f9"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-3a60336d9cf4b24096424096"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "Na benzilamina, a sequência é anel benzênico–CH₂–NH₂. Na anilina, o nitrogênio se liga diretamente ao anel.",
+      "tags": [
+        "Amina benzílica"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_023",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/24-1-naming-amines"
+      }
+    },
+    {
+      "id": "09c77697-67b6-5a83-9b82-418835a77393",
+      "minigame_type": "find_difference",
+      "difficulty": 3,
+      "statement": "Qual estrutura é um isômero de posição da hexan-2-ona (CH₃–CO–CH₂–CH₂–CH₂–CH₃)?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-hexanal"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-metilpentan-2-ona"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-pentan-3-ona"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-hexan-3-ona"
+          }
+        ],
+        "correct_molecule_id": "M4"
+      },
+      "explanation": "A hexan-3-ona tem a mesma fórmula molecular, a mesma cadeia linear e a mesma função da hexan-2-ona. A carbonila ocupa o carbono 3 em vez do carbono 2.",
+      "tags": [
+        "Isomeria de posição"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_024"
+      }
+    },
+    {
+      "id": "9c8c7448-9030-5255-b2d9-198619e9301a",
+      "minigame_type": "find_difference",
+      "difficulty": 3,
+      "statement": "Qual estrutura tem um grupo aldeído e um grupo metoxi (–OCH₃) em posições opostas no mesmo anel benzênico?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-8f18be629943a065a1dd24b2"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-anisaldeido"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-hidroxibenzoato"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-4d6caf74df3c6f65ecc73ad3"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "No 4-metoxibenzaldeído, o metoxi e o grupo –CHO ocupam as posições 1 e 4 do anel. Essa disposição é chamada de para.",
+      "tags": [
+        "Substituição no anel aromático"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_025"
+      }
+    },
+    {
+      "id": "2199171c-db2c-5689-81a3-69d40d774637",
+      "minigame_type": "card_association",
+      "difficulty": 2,
+      "statement": "Associe a estrutura à classificação correta do carbono ligado à hidroxila.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-metilbutan-2-ol"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-metilbutan-1-ol"
+          },
+          {
+            "id": "C3",
+            "content": "Carbono secundário"
+          },
+          {
+            "id": "C4",
+            "content": "Carbono terciário"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C4"
+        ]
+      },
+      "explanation": "No 2-metilbutan-2-ol, o carbono que carrega a hidroxila se liga a outros três carbonos. No 2-metilbutan-1-ol, o carbono da hidroxila é primário.",
+      "tags": [
+        "Classificação de carbonos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_021"
+      }
+    },
+    {
+      "id": "e8333925-6c21-5376-a41f-ef2fc64bc5fc",
+      "minigame_type": "card_association",
+      "difficulty": 2,
+      "statement": "Associe a fórmula estrutural condensada à representação em bastão da mesma molécula.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-897a83f5cc4734154b33c83f"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-metilbutan-1-ol"
+          },
+          {
+            "id": "C3",
+            "content": "CH₃–CH₂–CH(CH₃)–CH₂OH"
+          },
+          {
+            "id": "C4",
+            "content": "CH₃–CH₂–C(OH)(CH₃)–CH₃"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C3"
+        ]
+      },
+      "explanation": "CH₃–CH₂–CH(CH₃)–CH₂OH representa o 2-metilbutan-1-ol. O trecho –CH₂OH aparece na extremidade da cadeia.",
+      "tags": [
+        "Representações estruturais"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_022"
+      }
+    },
+    {
+      "id": "2f5b4027-4c63-5a00-8ad4-be13064a45d4",
+      "minigame_type": "card_association",
+      "difficulty": 3,
+      "statement": "Associe a descrição de isomeria à estrutura correspondente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-acetato-propila"
+          },
+          {
+            "id": "C2",
+            "content": "Isômero de função do ácido butanoico"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-1eefde13c5dbd3d6b1f6a790"
+          },
+          {
+            "id": "C4",
+            "content": "Isômero de posição do but-1-eno"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C3"
+        ]
+      },
+      "explanation": "O ácido butanoico e o etanoato de etila têm fórmula C₄H₈O₂ e funções diferentes. O etanoato de propila tem um carbono a mais.",
+      "tags": [
+        "Isomeria de função"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_023"
+      }
+    },
+    {
+      "id": "e8db70f4-cadc-50fb-8ee6-e881a0444afb",
+      "minigame_type": "card_association",
+      "difficulty": 3,
+      "statement": "Associe a descrição do tipo de insaturação à estrutura correspondente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Alcino terminal"
+          },
+          {
+            "id": "C2",
+            "content": "Dieno conjugado"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-penta-14-dieno"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-buta-13-dieno"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C4"
+        ]
+      },
+      "explanation": "No buta-1,3-dieno, uma ligação simples separa as duas duplas, formando C=C–C=C. No penta-1,4-dieno, entre as duplas há um grupo –CH₂–.",
+      "tags": [
+        "Conjugação"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_024"
+      }
+    },
+    {
+      "id": "bfd5199f-898b-5dee-84bc-7ebdca3fff71",
+      "minigame_type": "card_association",
+      "difficulty": 3,
+      "statement": "Associe a descrição da ligação dupla à estrutura correspondente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-but-2-eno-e"
+          },
+          {
+            "id": "C2",
+            "content": "Alceno com dupla terminal"
+          },
+          {
+            "id": "C3",
+            "content": "Alceno de configuração E"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-but-2-eno-z"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C3"
+        ]
+      },
+      "explanation": "Em cada carbono da dupla do but-2-eno, o grupo metila tem prioridade sobre o hidrogênio. Na configuração E, esses dois grupos ficam em lados opostos da dupla.",
+      "tags": [
+        "Isomeria geométrica E/Z"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_025"
+      }
+    },
+    {
+      "id": "0fb11d56-e3cc-5e61-bb8f-b155292f7e7b",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 1,
+      "statement": "Quantos carbonos a estrutura tem, contando também o carbono do grupo –CHO?",
+      "payload": {
+        "molecule_asset_id": "quimativa-hexanal",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "5"
+          },
+          {
+            "id": "B",
+            "label": "4"
+          },
+          {
+            "id": "C",
+            "label": "7"
+          },
+          {
+            "id": "D",
+            "label": "6"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "O hexanal tem cinco carbonos no trecho ligado ao grupo –CHO e mais um no próprio grupo aldeído.",
+      "tags": [
+        "Contagem de carbonos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_011"
+      }
+    },
+    {
+      "id": "ddaadca0-51b0-5e1d-906e-6d2a4d97a451",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 1,
+      "statement": "Quantos átomos de oxigênio aparecem na estrutura?",
+      "payload": {
+        "molecule_asset_id": "quimativa-etanodiol",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "4"
+          },
+          {
+            "id": "B",
+            "label": "1"
+          },
+          {
+            "id": "C",
+            "label": "3"
+          },
+          {
+            "id": "D",
+            "label": "2"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "O etano-1,2-diol tem uma hidroxila em cada extremidade. Cada –OH contém um oxigênio.",
+      "tags": [
+        "Contagem de oxigênios"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_012"
+      }
+    },
+    {
+      "id": "50be10fa-516a-5b06-9cc6-1620305547f6",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 1,
+      "statement": "Quantos vértices de carbono formam o anel?",
+      "payload": {
+        "molecule_asset_id": "quimativa-ciclopentano",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "7"
+          },
+          {
+            "id": "B",
+            "label": "6"
+          },
+          {
+            "id": "C",
+            "label": "5"
+          },
+          {
+            "id": "D",
+            "label": "4"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "O ciclo de cinco vértices do ciclopentano contém um átomo de carbono em cada vértice.",
+      "tags": [
+        "Tamanho do anel"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_013"
+      }
+    },
+    {
+      "id": "bb15bdc3-5090-5e6f-ad66-633b0229091c",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 1,
+      "statement": "Qual é o tipo da ligação entre os dois átomos de carbono centrais?",
+      "payload": {
+        "molecule_asset_id": "quimativa-but-2-ino",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Simples"
+          },
+          {
+            "id": "B",
+            "label": "Tripla"
+          },
+          {
+            "id": "C",
+            "label": "Aromática"
+          },
+          {
+            "id": "D",
+            "label": "Dupla"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "No but-2-ino, os dois carbonos centrais estão unidos por uma ligação tripla C≡C.",
+      "tags": [
+        "Ligação tripla"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_014"
+      }
+    },
+    {
+      "id": "b4e76e8a-df26-5944-adcd-261f81788274",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 1,
+      "statement": "Qual halogênio está representado na estrutura?",
+      "payload": {
+        "molecule_asset_id": "quimativa-bromopropano",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Bromo"
+          },
+          {
+            "id": "B",
+            "label": "Iodo"
+          },
+          {
+            "id": "C",
+            "label": "Cloro"
+          },
+          {
+            "id": "D",
+            "label": "Flúor"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "O símbolo Br representa o bromo. Ele está ligado ao carbono central do 2-bromopropano.",
+      "tags": [
+        "Identificação de halogênios"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_015"
+      }
+    },
+    {
+      "id": "844d9bf8-e94d-5caa-8955-320a75641fdc",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 2,
+      "statement": "Quantos carbonos quaternários existem na estrutura?",
+      "payload": {
+        "molecule_asset_id": "quimativa-neopentano",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "2"
+          },
+          {
+            "id": "B",
+            "label": "0"
+          },
+          {
+            "id": "C",
+            "label": "4"
+          },
+          {
+            "id": "D",
+            "label": "1"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "O carbono central do 2,2-dimetilpropano está ligado a quatro carbonos. Cada uma das quatro metilas se liga apenas ao carbono central.",
+      "tags": [
+        "Carbono quaternário"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_016"
+      }
+    },
+    {
+      "id": "f22fb321-f694-5789-933d-3d67861f598d",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 2,
+      "statement": "Quantas hidroxilas estão ligadas a carbonos primários?",
+      "payload": {
+        "molecule_asset_id": "quimativa-glicerol",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "3"
+          },
+          {
+            "id": "B",
+            "label": "0"
+          },
+          {
+            "id": "C",
+            "label": "2"
+          },
+          {
+            "id": "D",
+            "label": "1"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "As duas hidroxilas das extremidades estão em carbonos ligados a apenas um outro carbono. A hidroxila central está em carbono secundário.",
+      "tags": [
+        "Álcool primário"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_017"
+      }
+    },
+    {
+      "id": "3d5a4e92-2dff-5cd4-8340-fc8fdb087b9a",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 2,
+      "statement": "Quais átomos compõem o anel mostrado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-tetraidrofurano",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "4 carbonos e 1 nitrogênio"
+          },
+          {
+            "id": "B",
+            "label": "3 carbonos e 2 oxigênios"
+          },
+          {
+            "id": "C",
+            "label": "4 carbonos e 1 oxigênio"
+          },
+          {
+            "id": "D",
+            "label": "5 carbonos"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "O tetraidrofurano tem um anel de cinco membros. O vértice representado por O é um oxigênio e os outros quatro são carbonos.",
+      "tags": [
+        "Composição do anel"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_018"
+      }
+    },
+    {
+      "id": "2c240b53-eaf7-5437-8e39-5f629d3f4c16",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 2,
+      "statement": "Quantos carbonos da molécula participam apenas de ligações simples?",
+      "payload": {
+        "molecule_asset_id": "quimativa-acetato-propila",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "4"
+          },
+          {
+            "id": "B",
+            "label": "3"
+          },
+          {
+            "id": "C",
+            "label": "5"
+          },
+          {
+            "id": "D",
+            "label": "2"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "O etanoato de propila tem cinco carbonos. Quatro são saturados e o quinto participa da dupla C=O do éster.",
+      "tags": [
+        "Carbonos saturados"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_019"
+      }
+    },
+    {
+      "id": "edb406f3-63f1-57dd-b615-4ed642ed6296",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 2,
+      "statement": "Qual é o maior número de carbonos da cadeia contínua que inclui o grupo aldeído?",
+      "payload": {
+        "molecule_asset_id": "quimativa-metilbutanal",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "4"
+          },
+          {
+            "id": "B",
+            "label": "5"
+          },
+          {
+            "id": "C",
+            "label": "3"
+          },
+          {
+            "id": "D",
+            "label": "6"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "A cadeia mais longa que inclui o carbono do –CHO tem quatro carbonos. O quinto carbono pertence à metila ligada ao carbono 2.",
+      "tags": [
+        "Cadeia principal"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_020"
+      }
+    },
+    {
+      "id": "b7e11eca-86ba-5bb3-ae50-c0d517c864e9",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 3,
+      "statement": "Quais funções explicam a presença de dois grupos C=O vizinhos?",
+      "payload": {
+        "molecule_asset_id": "quimativa-piruvico",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Duas cetonas"
+          },
+          {
+            "id": "B",
+            "label": "Cetona e ácido carboxílico"
+          },
+          {
+            "id": "C",
+            "label": "Ácido carboxílico e éster"
+          },
+          {
+            "id": "D",
+            "label": "Aldeído e cetona"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "No ácido pirúvico, uma carbonila tem carbonos dos dois lados. A outra pertence ao grupo –COOH, pois seu carbono também está ligado a –OH.",
+      "tags": [
+        "Cetoácido"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_021"
+      }
+    },
+    {
+      "id": "219ebb29-16cc-5911-befe-2ea4b99240ce",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 3,
+      "statement": "Na forma neutra desenhada, quais funções aparecem e qual trecho as conecta?",
+      "payload": {
+        "molecule_asset_id": "quimativa-glicina",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Amida e álcool, conectados por –CH₂–"
+          },
+          {
+            "id": "B",
+            "label": "Nitrila e ácido carboxílico, conectados por –CH₂–"
+          },
+          {
+            "id": "C",
+            "label": "Amina e ácido carboxílico, conectados por –CH₂–"
+          },
+          {
+            "id": "D",
+            "label": "Amina e éster, conectados por –O–"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "A representação H₂N–CH₂–COOH mostra uma amina e uma carboxila. O nitrogênio se liga ao –CH₂–, enquanto a carbonila está no grupo –COOH.",
+      "tags": [
+        "Aminoácido"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_022"
+      }
+    },
+    {
+      "id": "5e8d8392-3f0d-5824-b07f-d2706746e2ef",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 3,
+      "statement": "Quais funções orgânicas apresentam os dois substituintes ligados ao anel?",
+      "payload": {
+        "molecule_asset_id": "quimativa-hidroxibenzoato",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Ácido carboxílico e álcool"
+          },
+          {
+            "id": "B",
+            "label": "Aldeído e éter"
+          },
+          {
+            "id": "C",
+            "label": "Éster e fenol"
+          },
+          {
+            "id": "D",
+            "label": "Cetona e fenol"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "O 4-hidroxibenzoato de metila tem –OH ligado diretamente ao anel e o trecho –C(=O)–O–CH₃. Esses grupos correspondem a fenol e éster.",
+      "tags": [
+        "Fenol e éster"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_023"
+      }
+    },
+    {
+      "id": "cf97b837-d80e-5d30-babc-2e5eccd6c2e0",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 3,
+      "statement": "A quantos carbonos de carbonila está ligado diretamente o grupo –CH₂– central?",
+      "payload": {
+        "molecule_asset_id": "quimativa-malonato",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "2"
+          },
+          {
+            "id": "B",
+            "label": "1"
+          },
+          {
+            "id": "C",
+            "label": "0"
+          },
+          {
+            "id": "D",
+            "label": "3"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "No malonato de dimetila, o grupo –CH₂– aparece entre dois grupos de éster: CH₃O–C(=O)–CH₂–C(=O)–OCH₃.",
+      "tags": [
+        "Diéster"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_024"
+      }
+    },
+    {
+      "id": "3417a3d3-1fa5-523d-95bb-f6accdbb1712",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 3,
+      "statement": "Qual é a posição do oxigênio que faz parte do anel em relação às duas carbonilas?",
+      "payload": {
+        "molecule_asset_id": "quimativa-anidrido-succinico",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Ocupa uma das duas ligações C=O."
+          },
+          {
+            "id": "B",
+            "label": "Está ligado diretamente a apenas um carbono de carbonila."
+          },
+          {
+            "id": "C",
+            "label": "Está separado das duas carbonilas por grupos –CH₂–."
+          },
+          {
+            "id": "D",
+            "label": "Está ligado diretamente aos dois carbonos de carbonila."
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "No anidrido succínico, o oxigênio do anel faz a ponte –C(=O)–O–C(=O)– entre os dois carbonos de carbonila.",
+      "tags": [
+        "Anidrido cíclico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_025"
+      }
+    },
+    {
+      "id": "dee94a8c-0583-5afd-a6d9-eadeed2afd71",
+      "minigame_type": "function_molecule",
+      "difficulty": 1,
+      "statement": "Qual estrutura representa um alcano de cadeia aberta?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-but-2-ino"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-ciclopentano"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-e3d3b7cb7fa92493d29d1a06"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-hexano"
+          }
+        ],
+        "correct_card_id": "C4"
+      },
+      "explanation": "O hexano tem cadeia aberta, só contém carbono e hidrogênio e apresenta apenas ligações simples entre carbonos.",
+      "tags": [
+        "Alcano"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_011"
+      }
+    },
+    {
+      "id": "89104590-0678-510d-97fe-10ae0d98b250",
+      "minigame_type": "function_molecule",
+      "difficulty": 1,
+      "statement": "Qual das estruturas apresenta um grupo aldeído em uma cadeia aberta?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-ciclohexanamina"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-hexanal"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-acido-butanoico"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-hexan-3-ona"
+          }
+        ],
+        "correct_card_id": "C2"
+      },
+      "explanation": "O hexanal tem um grupo –CHO na extremidade de uma cadeia aberta. A hexan-3-ona tem uma carbonila interna e pertence à função cetona.",
+      "tags": [
+        "Aldeído"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_012"
+      }
+    },
+    {
+      "id": "5ffeafe4-d804-5df4-919e-b3eb1a811f58",
+      "minigame_type": "function_molecule",
+      "difficulty": 1,
+      "statement": "Qual molécula pertence à função haleto orgânico?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-e61497dfab5e49b267ab557d"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-bromopropano"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-98fd6efc783c9ef8f51d8f9b"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-dac5008aac075ae56d7992bd"
+          }
+        ],
+        "correct_card_id": "C2"
+      },
+      "explanation": "O 2-bromopropano apresenta bromo ligado ao carbono central. A ligação C–Br caracteriza um haleto orgânico.",
+      "tags": [
+        "Haleto orgânico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_013"
+      }
+    },
+    {
+      "id": "ed9e3248-7adb-5ae1-9555-5299c38fd16f",
+      "minigame_type": "function_molecule",
+      "difficulty": 1,
+      "statement": "Qual estrutura representa um alcino de cadeia aberta?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-but-2-ino"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-butanal"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-ciclopentano"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-b8e594526808a8a9f5c85204"
+          }
+        ],
+        "correct_card_id": "C1"
+      },
+      "explanation": "O but-2-ino tem uma ligação tripla entre os dois carbonos centrais da cadeia aberta.",
+      "tags": [
+        "Alcino"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_014"
+      }
+    },
+    {
+      "id": "81d591d0-b591-5424-a9b1-e4cc14482cb7",
+      "minigame_type": "function_molecule",
+      "difficulty": 2,
+      "statement": "Qual estrutura apresenta uma única hidroxila ligada a um carbono secundário?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-metilbutan-1-ol"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-pentan-3-ol"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-metilbutan-2-ol"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-b2ae41b9695cf9524b53b63c"
+          }
+        ],
+        "correct_card_id": "C2"
+      },
+      "explanation": "No pentan-3-ol, o carbono ligado à hidroxila se liga a dois grupos etila. Ele é secundário.",
+      "tags": [
+        "Álcool secundário"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_015"
+      }
+    },
+    {
+      "id": "752971ad-e261-5fc0-9c24-4978e588d35a",
+      "minigame_type": "function_molecule",
+      "difficulty": 2,
+      "statement": "Qual molécula é uma amina primária com o grupo –NH₂ ligado a um carbono de um anel saturado?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-ciclohexanamina"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-benzilamina"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-lactama"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-c19d9069bce204d6a97e30f9"
+          }
+        ],
+        "correct_card_id": "C1"
+      },
+      "explanation": "Na cicloexanamina, o grupo –NH₂ está ligado diretamente a um carbono saturado do anel de cicloexano.",
+      "tags": [
+        "Amina primária"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_016",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/24-1-naming-amines"
+      }
+    },
+    {
+      "id": "122fa7bf-b895-560f-b34c-4cb9c2a1a5b7",
+      "minigame_type": "function_molecule",
+      "difficulty": 2,
+      "statement": "Qual molécula representa um sulfeto orgânico, com enxofre entre dois carbonos?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-etilmetil-sulfeto"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-108fe24ceed0a278bc9c9fef"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-b2ae41b9695cf9524b53b63c"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-butanotiol"
+          }
+        ],
+        "correct_card_id": "C1"
+      },
+      "explanation": "No sulfeto de etila e metila, o enxofre une dois grupos orgânicos. No butano-1-tiol, o enxofre se liga a um carbono e a um hidrogênio.",
+      "tags": [
+        "Sulfeto (tioéter)"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_017",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+      }
+    },
+    {
+      "id": "9b2eeb9b-55b7-5f57-8cca-a348f0e589d1",
+      "minigame_type": "function_molecule",
+      "difficulty": 2,
+      "statement": "Qual estrutura é uma amida com exatamente um hidrogênio ligado ao nitrogênio?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-108fe24ceed0a278bc9c9fef"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-37ea4a19f5bd058cdfd79c08"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-n-etiletanamida"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-dimetilformamida"
+          }
+        ],
+        "correct_card_id": "C3"
+      },
+      "explanation": "Na N-etiletanamida, o nitrogênio liga-se ao carbono da carbonila, a um grupo etila e a um hidrogênio.",
+      "tags": [
+        "Amida secundária"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_018"
+      }
+    },
+    {
+      "id": "dafa024d-5da2-58d1-a5f7-84d74d3c554e",
+      "minigame_type": "function_molecule",
+      "difficulty": 2,
+      "statement": "Qual das moléculas contém dois grupos carboxila (–COOH)?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-glicolico"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-malonato"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-anidrido-succinico"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-succinico"
+          }
+        ],
+        "correct_card_id": "C4"
+      },
+      "explanation": "O ácido succínico tem um grupo –COOH em cada extremidade da cadeia HOOC–CH₂–CH₂–COOH.",
+      "tags": [
+        "Ácido dicarboxílico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_019"
+      }
+    },
+    {
+      "id": "0d40435e-6f93-567c-a8f0-4f607f9c5b14",
+      "minigame_type": "function_molecule",
+      "difficulty": 2,
+      "statement": "Qual estrutura tem um anel com um oxigênio de éter e nenhum grupo carbonila?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-438bdefc4699e4605013dff9"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-lactama"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-lactona"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-tetraidrofurano"
+          }
+        ],
+        "correct_card_id": "C4"
+      },
+      "explanation": "No tetraidrofurano, o oxigênio liga dois carbonos do mesmo anel. A γ-butirolactona também tem oxigênio no anel, mas integra um grupo éster.",
+      "tags": [
+        "Éter cíclico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_020"
+      }
+    },
+    {
+      "id": "827bd276-0d66-563b-b866-cf5471dd6b04",
+      "minigame_type": "function_molecule",
+      "difficulty": 3,
+      "statement": "Qual estrutura tem função anidrido de ácido carboxílico?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-lactona"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-anidrido-succinico"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-succinico"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-succinato"
+          }
+        ],
+        "correct_card_id": "C2"
+      },
+      "explanation": "No anidrido succínico, o mesmo oxigênio se liga ao carbono de duas carbonilas, formando o trecho –C(=O)–O–C(=O)–.",
+      "tags": [
+        "Anidrido de ácido carboxílico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_021",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/A00072"
+      }
+    },
+    {
+      "id": "fba49e43-08be-59e4-95ef-9b8d186e2c2e",
+      "minigame_type": "function_molecule",
+      "difficulty": 3,
+      "statement": "Qual molécula pertence à função amida e tem dois grupos metila ligados ao nitrogênio?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-trimetilamina"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-n-etiletanamida"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-dimetilformamida"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-37ea4a19f5bd058cdfd79c08"
+          }
+        ],
+        "correct_card_id": "C3"
+      },
+      "explanation": "A N,N-dimetilformamida tem um nitrogênio ligado ao carbono da carbonila e a duas metilas. A trimetilamina tem nitrogênio substituído, mas não tem carbonila.",
+      "tags": [
+        "Amida terciária"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_022"
+      }
+    },
+    {
+      "id": "a9b2fe47-99ab-5aa3-908f-07ad7e9dcbd8",
+      "minigame_type": "function_molecule",
+      "difficulty": 3,
+      "statement": "Qual estrutura combina um éster com uma ligação dupla C=C fora de anel aromático?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-7c4a6dc700f044e5b4e48ae5"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-acetato-alila"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-buta-13-dieno"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-acetato-propila"
+          }
+        ],
+        "correct_card_id": "C2"
+      },
+      "explanation": "O etanoato de alila tem o trecho de éster –C(=O)–O– e uma dupla C=C no grupo –CH₂–CH=CH₂.",
+      "tags": [
+        "Éster insaturado"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_023"
+      }
+    },
+    {
+      "id": "c1061956-566d-5030-99fd-e31903485f24",
+      "minigame_type": "function_molecule",
+      "difficulty": 3,
+      "statement": "Qual molécula possui uma nitrila cujo carbono está ligado diretamente ao anel benzênico?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-benzonitrila"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-4d6caf74df3c6f65ecc73ad3"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-dac5008aac075ae56d7992bd"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-fenilacetonitrila"
+          }
+        ],
+        "correct_card_id": "C1"
+      },
+      "explanation": "Na benzonitrila, o carbono do grupo –C≡N se liga ao anel. Na fenilacetonitrila, um grupo –CH₂– separa a nitrila do anel.",
+      "tags": [
+        "Nitrila aromática"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_024"
+      }
+    },
+    {
+      "id": "c881adfb-67cf-5614-af1e-9a68dbef0af7",
+      "minigame_type": "function_molecule",
+      "difficulty": 3,
+      "statement": "Qual estrutura mostra um α-aminoácido na forma neutra, com –NH₂ no carbono vizinho ao da carboxila?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-e628aede2ee0c0f729f8c770"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-alanina"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-7b6ffeaf572128555e46ce90"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-beta-alanina"
+          }
+        ],
+        "correct_card_id": "C2"
+      },
+      "explanation": "Na alanina, CH₃–CH(NH₂)–COOH, o carbono que carrega –NH₂ é vizinho ao carbono do –COOH. Na β-alanina, há um carbono adicional entre o carbono que carrega –NH₂ e o da carboxila.",
+      "tags": [
+        "α-Aminoácido"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_025"
+      }
+    },
+    {
+      "id": "9141d188-1e3d-5c4a-8bcb-13ec389ad1a7",
+      "minigame_type": "function_order",
+      "difficulty": 1,
+      "statement": "Ordene as estruturas na sequência indicada. Alcano → Alceno → Alcino → Haleto orgânico.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-but-2-ino"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-hexano"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-but-2-eno-e"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-bromopropano"
+          }
+        ],
+        "correct_order": [
+          "M2",
+          "M3",
+          "M1",
+          "M4"
+        ]
+      },
+      "explanation": "O hexano tem apenas ligações simples. O (E)-but-2-eno tem C=C. O but-2-ino tem C≡C. O 2-bromopropano tem C–Br.",
+      "tags": [
+        "Hidrocarbonetos e haletos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_011"
+      }
+    },
+    {
+      "id": "dd2991d2-2d24-5c6d-84a8-11804090d5a6",
+      "minigame_type": "function_order",
+      "difficulty": 1,
+      "statement": "Ordene as estruturas na sequência indicada. Éter → Aldeído → Álcool → Haleto orgânico.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-butanal"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-pentan-3-ol"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-7d0e3ee295d870ecae4ec996"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-b2ae41b9695cf9524b53b63c"
+          }
+        ],
+        "correct_order": [
+          "M4",
+          "M1",
+          "M2",
+          "M3"
+        ]
+      },
+      "explanation": "A sequência é metoxietano, butanal, pentan-3-ol e bromoetano. Os grupos são, respectivamente, C–O–C, –CHO, –OH em carbono saturado e C–Br.",
+      "tags": [
+        "Sequência de funções oxigenadas e haletos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_012"
+      }
+    },
+    {
+      "id": "01d98b65-53d8-51e7-bb42-b68fde20411e",
+      "minigame_type": "function_order",
+      "difficulty": 1,
+      "statement": "Ordene as estruturas na sequência indicada. Ácido carboxílico → Éster → Cetona → Éter.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-acido-butanoico"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-pentan-3-ona"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-acetato-propila"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-b2ae41b9695cf9524b53b63c"
+          }
+        ],
+        "correct_order": [
+          "M1",
+          "M3",
+          "M2",
+          "M4"
+        ]
+      },
+      "explanation": "O ácido butanoico tem –COOH. O etanoato de propila tem –C(=O)–O–. A pentan-3-ona tem uma carbonila ligada a dois carbonos. O metoxietano tem C–O–C.",
+      "tags": [
+        "Sequência de funções oxigenadas"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_013"
+      }
+    },
+    {
+      "id": "242a1a76-9cd4-5845-9377-a6c566e907ec",
+      "minigame_type": "function_order",
+      "difficulty": 1,
+      "statement": "Ordene as estruturas na sequência indicada. Amina → Álcool → Hidrocarboneto aromático → Aldeído.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-hexanal"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-0adb6ffe0af6201307dbe102"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-89894472d47625565ddc276c"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-3a60336d9cf4b24096424096"
+          }
+        ],
+        "correct_order": [
+          "M4",
+          "M3",
+          "M2",
+          "M1"
+        ]
+      },
+      "explanation": "A sequência é etanamina, butan-1-ol, benzeno e hexanal. O benzeno é o hidrocarboneto aromático desse conjunto.",
+      "tags": [
+        "Aminas, álcoois, aromáticos e aldeídos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_014"
+      }
+    },
+    {
+      "id": "ba9d8f7e-4b89-56b2-aef3-db4e91af7050",
+      "minigame_type": "function_order",
+      "difficulty": 2,
+      "statement": "Ordene as estruturas na sequência indicada. Monoálcool primário → Monoálcool secundário → Monoálcool terciário → Diol.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-897a83f5cc4734154b33c83f"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-etanodiol"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-metilbutan-2-ol"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-metilbutan-1-ol"
+          }
+        ],
+        "correct_order": [
+          "M4",
+          "M1",
+          "M3",
+          "M2"
+        ]
+      },
+      "explanation": "Os carbonos ligados à única hidroxila no 2-metilbutan-1-ol, butan-2-ol e 2-metilbutan-2-ol têm respectivamente um, dois e três vizinhos carbônicos. O etano-1,2-diol tem duas hidroxilas.",
+      "tags": [
+        "Classificação de álcoois"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_015"
+      }
+    },
+    {
+      "id": "d5750be4-b16a-5fe1-ab37-8e47c92f82d7",
+      "minigame_type": "function_order",
+      "difficulty": 2,
+      "statement": "Ordene as estruturas na sequência indicada. Amina primária → Amina secundária → Amina terciária → Amida com –NH₂.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-3a60336d9cf4b24096424096"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-108fe24ceed0a278bc9c9fef"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-trimetilamina"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-37ea4a19f5bd058cdfd79c08"
+          }
+        ],
+        "correct_order": [
+          "M1",
+          "M2",
+          "M3",
+          "M4"
+        ]
+      },
+      "explanation": "O nitrogênio da etanamina, da dimetilamina e da trimetilamina se liga a um, dois e três grupos alquila, respectivamente. Na etanamida, o –NH₂ está ligado ao carbono da carbonila.",
+      "tags": [
+        "Classificação de aminas"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_016",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/24-1-naming-amines"
+      }
+    },
+    {
+      "id": "9477134d-d653-502c-a656-9ffca0d03955",
+      "minigame_type": "function_order",
+      "difficulty": 2,
+      "statement": "Ordene as estruturas na sequência indicada. Fenol → Éter aromático → Aldeído aromático → Cetona com carbonila ligada ao anel aromático.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-ebde519641df9543eebe28d9"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-4d6caf74df3c6f65ecc73ad3"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-8f18be629943a065a1dd24b2"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-ddabc470aee2dd23f8ecd1db"
+          }
+        ],
+        "correct_order": [
+          "M4",
+          "M3",
+          "M2",
+          "M1"
+        ]
+      },
+      "explanation": "Fenol, anisol, benzaldeído e acetofenona formam a sequência. Os substituintes ligados ao anel são –OH, –OCH₃, –CHO e –C(=O)CH₃, respectivamente.",
+      "tags": [
+        "Funções ligadas ao anel aromático"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_017"
+      }
+    },
+    {
+      "id": "369b488c-5027-50f4-99b5-b8617d5417a7",
+      "minigame_type": "function_order",
+      "difficulty": 2,
+      "statement": "Ordene as estruturas na sequência indicada. Tiol → Sulfeto (tioéter) → Nitrila → Nitrocomposto.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-de3a88148668ed2c5054bc5b"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-etilmetil-sulfeto"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-0a0eb44b8f1e44e5fa0cecb8"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-butanotiol"
+          }
+        ],
+        "correct_order": [
+          "M4",
+          "M2",
+          "M1",
+          "M3"
+        ]
+      },
+      "explanation": "A sequência é butano-1-tiol, sulfeto de etila e metila, etanonitrila e nitroetano. Os trechos característicos são –SH, C–S–C, –C≡N e –NO₂.",
+      "tags": [
+        "Funções sulfuradas e nitrogenadas"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_018",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+      }
+    },
+    {
+      "id": "842c0dbb-aa8f-50ca-b353-feee476b94e6",
+      "minigame_type": "function_order",
+      "difficulty": 2,
+      "statement": "Ordene as estruturas na sequência indicada. Ácido dicarboxílico → Éster de cadeia aberta → Amida com ligação N–H → Cetona cíclica.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-succinico"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-438bdefc4699e4605013dff9"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-acetato-propila"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-n-etiletanamida"
+          }
+        ],
+        "correct_order": [
+          "M1",
+          "M3",
+          "M4",
+          "M2"
+        ]
+      },
+      "explanation": "O ácido succínico tem duas carboxilas. O etanoato de propila tem um éster em cadeia aberta. A N-etiletanamida tem –C(=O)–NH–. A cicloexanona tem o carbono da carbonila no anel.",
+      "tags": [
+        "Funções com carbonila"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_019"
+      }
+    },
+    {
+      "id": "486ab2a5-7f1f-5899-8b40-ad8879fb8d05",
+      "minigame_type": "function_order",
+      "difficulty": 3,
+      "statement": "Ordene as estruturas na sequência indicada. Anidrido cíclico → Lactona → Lactama → Éter cíclico.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-lactona"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-tetraidrofurano"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-lactama"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-anidrido-succinico"
+          }
+        ],
+        "correct_order": [
+          "M4",
+          "M1",
+          "M3",
+          "M2"
+        ]
+      },
+      "explanation": "A sequência é anidrido succínico, γ-butirolactona, pirrolidin-2-ona e tetraidrofurano. Compare o oxigênio entre duas carbonilas, o éster e a amida cíclicos, e o oxigênio de éter no anel.",
+      "tags": [
+        "Funções em anéis"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_020",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/A00072"
+      }
+    },
+    {
+      "id": "e1448926-c97c-5824-b651-7ffa35c4fd24",
+      "minigame_type": "function_order",
+      "difficulty": 3,
+      "statement": "Ordene as estruturas na sequência indicada. Ácido carboxílico e álcool → Ácido carboxílico e cetona → Ácido carboxílico e amina → Éster e alceno.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-glicolico"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-alanina"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-acetato-alila"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-levulinico"
+          }
+        ],
+        "correct_order": [
+          "M1",
+          "M4",
+          "M2",
+          "M3"
+        ]
+      },
+      "explanation": "Ácido glicólico, ácido levulínico, alanina e etanoato de alila apresentam, nessa ordem, os quatro pares de funções. Na alanina, o nitrogênio se liga ao carbono vizinho ao da carboxila.",
+      "tags": [
+        "Moléculas polifuncionais"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_021"
+      }
+    },
+    {
+      "id": "51dccdf6-f832-5f2d-a12e-9c538624a1a8",
+      "minigame_type": "function_order",
+      "difficulty": 3,
+      "statement": "Ordene as estruturas na sequência indicada. Fenol e éster → Éter e aldeído → Nitrila ligada diretamente ao anel → Ácido carboxílico ligado diretamente ao anel.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-benzonitrila"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-c5d0e03435d7fddfb96cfcac"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-hidroxibenzoato"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-anisaldeido"
+          }
+        ],
+        "correct_order": [
+          "M3",
+          "M4",
+          "M1",
+          "M2"
+        ]
+      },
+      "explanation": "A sequência é 4-hidroxibenzoato de metila, 4-metoxibenzaldeído, benzonitrila e ácido benzoico. Os dois primeiros têm dois grupos funcionais. Os dois últimos diferem entre –C≡N e –COOH no anel.",
+      "tags": [
+        "Funções em aromáticos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_022"
+      }
+    },
+    {
+      "id": "d20fd79a-38ff-591b-a63d-196d09c117dd",
+      "minigame_type": "function_order",
+      "difficulty": 3,
+      "statement": "Ordene as estruturas na sequência indicada. Amida com dois grupos orgânicos no N além da carbonila → Amida com um grupo orgânico no N além da carbonila → Amida com –NH₂ → Amina terciária.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-dimetilformamida"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-trimetilamina"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-e628aede2ee0c0f729f8c770"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-n-etiletanamida"
+          }
+        ],
+        "correct_order": [
+          "M1",
+          "M4",
+          "M3",
+          "M2"
+        ]
+      },
+      "explanation": "A N,N-dimetilformamida tem duas metilas no N. A N-etiletanamida tem uma etila no N. A propanamida tem –NH₂. A trimetilamina tem três metilas no N e não possui carbonila.",
+      "tags": [
+        "Substituição no nitrogênio"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_023"
+      }
+    },
+    {
+      "id": "fd5fcbd9-6dae-5367-971a-f7c52c222cc0",
+      "minigame_type": "function_order",
+      "difficulty": 3,
+      "statement": "Ordene as estruturas na sequência indicada. Haleto aromático → Haleto benzílico → Amina aromática → Amina benzílica.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-benzilamina"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-c19d9069bce204d6a97e30f9"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-clorobenzeno"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-cloreto-benzila"
+          }
+        ],
+        "correct_order": [
+          "M3",
+          "M4",
+          "M2",
+          "M1"
+        ]
+      },
+      "explanation": "No clorobenzeno e na anilina, Cl e –NH₂ ligam-se diretamente ao anel. No cloreto de benzila e na benzilamina, um –CH₂– fica entre o anel e o grupo indicado.",
+      "tags": [
+        "Substituição aromática e benzílica"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_024"
+      }
+    },
+    {
+      "id": "f0aa36d2-5958-5fb9-a04e-356690659f44",
+      "minigame_type": "function_order",
+      "difficulty": 3,
+      "statement": "Ordene as estruturas na sequência indicada. Ácido dicarboxílico → Diéster → Diamida → Diamina.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-succinamida"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-succinico"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-succinato"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-tetrametilenodiamina"
+          }
+        ],
+        "correct_order": [
+          "M2",
+          "M3",
+          "M1",
+          "M4"
+        ]
+      },
+      "explanation": "O ácido succínico, o succinato de dimetila, a succinamida e o butano-1,4-diamina repetem, respectivamente, duas carboxilas, dois grupos éster, duas amidas e dois grupos amino.",
+      "tags": [
+        "Dois grupos da mesma função"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_025"
+      }
+    },
+    {
+      "id": "ded5f32b-93b8-5b96-bb27-b79c2b5bdac8",
+      "minigame_type": "identification",
+      "difficulty": 1,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-ciclopenteno",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Alcino"
+          },
+          {
+            "id": "B",
+            "label": "Alcano"
+          },
+          {
+            "id": "C",
+            "label": "Cetona"
+          },
+          {
+            "id": "D",
+            "label": "Alceno"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "O grupo destacado é uma ligação dupla C=C dentro do anel. O ciclopenteno é um alceno cíclico.",
+      "tags": [
+        "Alceno"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_027"
+      }
+    },
+    {
+      "id": "4efe052e-5da8-5a01-bbf0-0fffa6affe49",
+      "minigame_type": "identification",
+      "difficulty": 1,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-hept-1-ino",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Alcino"
+          },
+          {
+            "id": "B",
+            "label": "Alcano"
+          },
+          {
+            "id": "C",
+            "label": "Nitrila"
+          },
+          {
+            "id": "D",
+            "label": "Alceno"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "Os dois átomos unidos pela ligação tripla são carbonos. No hept-1-ino, essa ligação fica na extremidade da cadeia.",
+      "tags": [
+        "Alcino"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_028"
+      }
+    },
+    {
+      "id": "d4ca7517-c7f3-522e-a9c8-6a5a9ab8b9ab",
+      "minigame_type": "identification",
+      "difficulty": 1,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-aminoetanol",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Nitrila"
+          },
+          {
+            "id": "B",
+            "label": "Amida"
+          },
+          {
+            "id": "C",
+            "label": "Álcool"
+          },
+          {
+            "id": "D",
+            "label": "Amina"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "O trecho destacado tem um grupo –NH₂ ligado a um carbono. No 2-aminoetan-1-ol há também uma hidroxila na outra extremidade.",
+      "tags": [
+        "Amina"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_029"
+      }
+    },
+    {
+      "id": "8ad5aa74-491d-51f4-9aba-f53a552b9064",
+      "minigame_type": "identification",
+      "difficulty": 2,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-imina-acetona",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Nitrila"
+          },
+          {
+            "id": "B",
+            "label": "Imina"
+          },
+          {
+            "id": "C",
+            "label": "Amida"
+          },
+          {
+            "id": "D",
+            "label": "Amina"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "A N-metilpropan-2-imina tem uma ligação dupla entre carbono e nitrogênio, C=N. O nitrogênio também se liga a uma metila.",
+      "tags": [
+        "Imina"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_030",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/I02957"
+      }
+    },
+    {
+      "id": "3c27c8dd-90fe-5de3-9114-5176af7c283b",
+      "minigame_type": "identification",
+      "difficulty": 2,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-dissulfeto-etila",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Dissulfeto"
+          },
+          {
+            "id": "B",
+            "label": "Tiol"
+          },
+          {
+            "id": "C",
+            "label": "Sulfeto (tioéter)"
+          },
+          {
+            "id": "D",
+            "label": "Sulfona"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "No dissulfeto de dietila, dois átomos de enxofre se ligam entre si e cada um se liga a um grupo etila, formando C–S–S–C.",
+      "tags": [
+        "Dissulfeto"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_031"
+      }
+    },
+    {
+      "id": "635759d6-1daa-5d0b-af7f-e33009f4407a",
+      "minigame_type": "identification",
+      "difficulty": 2,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-dimetilsulfona",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Sulfóxido"
+          },
+          {
+            "id": "B",
+            "label": "Sulfeto (tioéter)"
+          },
+          {
+            "id": "C",
+            "label": "Sulfona"
+          },
+          {
+            "id": "D",
+            "label": "Dissulfeto"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "Na dimetilsulfona, o enxofre liga duas metilas e faz duas ligações S=O. Esse arranjo caracteriza uma sulfona.",
+      "tags": [
+        "Sulfona"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_032",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/S06117"
+      }
+    },
+    {
+      "id": "9d7cd097-1dbd-59be-8c0e-4ee887264f0d",
+      "minigame_type": "identification",
+      "difficulty": 3,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-benzenossulfonamida",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Sulfóxido"
+          },
+          {
+            "id": "B",
+            "label": "Sulfona"
+          },
+          {
+            "id": "C",
+            "label": "Amida carboxílica"
+          },
+          {
+            "id": "D",
+            "label": "Sulfonamida"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "Na benzenossulfonamida, o nitrogênio está ligado diretamente ao enxofre do grupo –S(=O)₂–NH₂. Esse trecho recebe o nome de sulfonamida.",
+      "tags": [
+        "Sulfonamida"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_033",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/S06114"
+      }
+    },
+    {
+      "id": "36d117a9-bed7-52b3-b404-ac1189b1b2d7",
+      "minigame_type": "identification",
+      "difficulty": 3,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-oxima-acetona",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Cetona"
+          },
+          {
+            "id": "B",
+            "label": "Oxima"
+          },
+          {
+            "id": "C",
+            "label": "Amida"
+          },
+          {
+            "id": "D",
+            "label": "Hidroxilamina"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "Na oxima da propanona, o grupo C=N está ligado por meio do nitrogênio a uma hidroxila. A sequência C=N–OH caracteriza uma oxima.",
+      "tags": [
+        "Oxima"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_034",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/O04372"
+      }
+    },
+    {
+      "id": "1171bc0e-c806-59ec-a09b-e6b2a765e291",
+      "minigame_type": "identification",
+      "difficulty": 3,
+      "statement": "Qual função orgânica corresponde ao grupo destacado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-n-metilcarbamato",
+        "highlight": {
+          "region_id": "grupo-funcional"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Cetona"
+          },
+          {
+            "id": "B",
+            "label": "Carbamato"
+          },
+          {
+            "id": "C",
+            "label": "Éter"
+          },
+          {
+            "id": "D",
+            "label": "Ureia substituída"
+          }
+        ],
+        "correct_alternative_id": "B"
+      },
+      "explanation": "No N-metilcarbamato de metila, o carbono da carbonila está ligado a um oxigênio de ligação simples e diretamente a um nitrogênio. O trecho –O–C(=O)–NH– é o do carbamato.",
+      "tags": [
+        "Carbamato"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_FUNC_035",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/C00803"
+      }
+    },
+    {
+      "id": "db097e05-45c4-59cc-acd2-f9e00c37e2e9",
+      "minigame_type": "find_difference",
+      "difficulty": 1,
+      "statement": "Qual estrutura tem dois anéis aromáticos que compartilham uma ligação?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-0475261d37585d4a9bae51f7"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-naftaleno"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-0adb6ffe0af6201307dbe102"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-benzonitrila"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "No naftaleno, dois anéis aromáticos compartilham dois carbonos vizinhos e a ligação entre eles.",
+      "tags": [
+        "Anéis aromáticos fundidos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_026"
+      }
+    },
+    {
+      "id": "1f6033f1-efdd-550b-b220-7110e3df186b",
+      "minigame_type": "find_difference",
+      "difficulty": 1,
+      "statement": "Qual dessas estruturas possui um átomo de iodo ligado à cadeia carbônica?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-1d2af1c8a741ddb4c6fc9b85"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-diclorado"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-iodoetano"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-7d0e3ee295d870ecae4ec996"
+          }
+        ],
+        "correct_molecule_id": "M3"
+      },
+      "explanation": "O símbolo I identifica o iodo. A molécula com a ligação C–I é o iodoetano.",
+      "tags": [
+        "Haleto de alquila"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_027"
+      }
+    },
+    {
+      "id": "aaff6bca-168a-5c9e-8946-8dccbf5da997",
+      "minigame_type": "find_difference",
+      "difficulty": 1,
+      "statement": "Qual estrutura tem um átomo de nitrogênio como parte de um anel?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-tetraidrofurano"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-ciclohexanamina"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-pirrolidina"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-ciclopentano"
+          }
+        ],
+        "correct_molecule_id": "M3"
+      },
+      "explanation": "Na pirrolidina, o N ocupa um dos vértices do anel. Na cicloexanamina, o grupo –NH₂ está ligado ao anel pelo lado de fora.",
+      "tags": [
+        "Nitrogênio no anel"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_028"
+      }
+    },
+    {
+      "id": "fa03f535-d1e4-5ee6-8fe7-30f6d68e748f",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Qual estrutura é um isômero ramificado do butano (C₄H₁₀)?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-e47d2185bf7b068ca96bdd5d"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-7a96dfc00e3d94db058e2274"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-d986f297c5bb092126b7fcbd"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-neopentano"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "O 2-metilpropano tem fórmula C₄H₁₀ e um carbono ligado a três outros. O butano tem a mesma fórmula e uma cadeia linear.",
+      "tags": [
+        "Isomeria de cadeia"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_029"
+      }
+    },
+    {
+      "id": "b9814ca6-8db7-5e58-a45e-d4166855193b",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Qual estrutura tem enxofre no próprio anel e insaturações nesse anel?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-tiofeno"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-pirrol"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-furan"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-tetraidrotiofeno"
+          }
+        ],
+        "correct_molecule_id": "M1"
+      },
+      "explanation": "No tiofeno, o enxofre está no anel e a estrutura em bastão mostra duas duplas. O tetraidrotiofeno também tem enxofre no anel, com ligações simples.",
+      "tags": [
+        "Heterociclo aromático"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_030"
+      }
+    },
+    {
+      "id": "8b08b16a-b1a0-56a7-bb46-c32195fef671",
+      "minigame_type": "find_difference",
+      "difficulty": 2,
+      "statement": "Qual nitrila tem quatro carbonos no total, incluindo o carbono de –C≡N?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-de3a88148668ed2c5054bc5b"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-dac5008aac075ae56d7992bd"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-benzonitrila"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-butanonitrila"
+          }
+        ],
+        "correct_molecule_id": "M4"
+      },
+      "explanation": "A butanonitrila tem três carbonos no trecho ligado ao grupo nitrila e mais o carbono da tripla ligação C≡N.",
+      "tags": [
+        "Contagem de carbonos na nitrila"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_031"
+      }
+    },
+    {
+      "id": "53b8558a-e7ee-5856-96a5-d84d195da5a6",
+      "minigame_type": "find_difference",
+      "difficulty": 3,
+      "statement": "Qual estrutura apresenta duas hidroxilas ligadas diretamente a carbonos vizinhos do mesmo anel benzênico?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-guaiacol"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-resorcinol"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-hidroquinona"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-catecol"
+          }
+        ],
+        "correct_molecule_id": "M4"
+      },
+      "explanation": "No catecol, as duas hidroxilas ocupam as posições 1 e 2 do anel. No resorcinol ficam em 1 e 3, e na hidroquinona ficam em 1 e 4.",
+      "tags": [
+        "Posições em benzenodióis"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_032"
+      }
+    },
+    {
+      "id": "80824a4a-20cd-5bf4-9e03-bdb4e1cb8504",
+      "minigame_type": "find_difference",
+      "difficulty": 3,
+      "statement": "Em qual estrutura o carbono ligado ao cloro tem quatro substituintes diferentes?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-clorobutano-2"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-cloropropano-2"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-cloreto-terc-butila"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-clorobutano-1"
+          }
+        ],
+        "correct_molecule_id": "M1"
+      },
+      "explanation": "No 2-clorobutano, esse carbono se liga a Cl, H, uma metila e uma etila. Como os quatro substituintes são diferentes, trata-se de um centro estereogênico.",
+      "tags": [
+        "Centro estereogênico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_033"
+      }
+    },
+    {
+      "id": "366e5679-b4cc-5ff3-a2b9-b038c68ba0d0",
+      "minigame_type": "find_difference",
+      "difficulty": 3,
+      "statement": "Qual estrutura tem um éster cujo carbono da carbonila está ligado diretamente a um hidrogênio?",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "pedro-7411311aa7975bf2899b5aa7"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-formiato-etila"
+          },
+          {
+            "id": "M3",
+            "asset_id": "pedro-6a818a4adc3f321c75ebd90a"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-264991f7fd53e662bd30dd0f"
+          }
+        ],
+        "correct_molecule_id": "M2"
+      },
+      "explanation": "O metanoato de etila tem o trecho H–C(=O)–O–CH₂CH₃. No etanoato de metila, o carbono da carbonila do éster está ligado a uma metila.",
+      "tags": [
+        "Éster do ácido metanoico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_DIF_034"
+      }
+    },
+    {
+      "id": "70b74af6-f8bc-5e0b-8c6b-56918a85caca",
+      "minigame_type": "card_association",
+      "difficulty": 1,
+      "statement": "Associe a classe de hidrocarboneto à estrutura correspondente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Alceno de cadeia fechada"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-ciclopentano"
+          },
+          {
+            "id": "C3",
+            "content": "Alcino terminal"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-ciclopenteno"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C4"
+        ]
+      },
+      "explanation": "O ciclopenteno tem uma dupla C=C no anel. O ciclopentano tem apenas ligações simples.",
+      "tags": [
+        "Alceno cíclico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_026"
+      }
+    },
+    {
+      "id": "9babd6d7-1914-535f-bdec-83f4ca9eb140",
+      "minigame_type": "card_association",
+      "difficulty": 1,
+      "statement": "Associe o grupo funcional à estrutura que o contém.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-acido-metanoico"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-6a818a4adc3f321c75ebd90a"
+          },
+          {
+            "id": "C3",
+            "content": "Nitrila (–C≡N)"
+          },
+          {
+            "id": "C4",
+            "content": "Carboxila (–COOH)"
+          }
+        ],
+        "correct_pair": [
+          "C1",
+          "C4"
+        ]
+      },
+      "explanation": "O ácido metanoico apresenta o grupo –C(=O)OH. O etanoato de metila tem um grupo éster.",
+      "tags": [
+        "Carboxila"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_027"
+      }
+    },
+    {
+      "id": "47ae2789-49c3-5efd-86a1-d3cbb6e95f85",
+      "minigame_type": "card_association",
+      "difficulty": 1,
+      "statement": "Associe a classificação à estrutura que apresenta os grupos indicados.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Éter cíclico"
+          },
+          {
+            "id": "C2",
+            "content": "Álcool com duas hidroxilas"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-98fd6efc783c9ef8f51d8f9b"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-propanodiol"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C4"
+        ]
+      },
+      "explanation": "O propano-1,3-diol tem duas hidroxilas, uma em cada extremidade da cadeia de três carbonos.",
+      "tags": [
+        "Diol"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_028"
+      }
+    },
+    {
+      "id": "9d7823eb-9d38-5620-87b8-0e25cc34a729",
+      "minigame_type": "card_association",
+      "difficulty": 2,
+      "statement": "Associe a descrição de isomeria à estrutura correspondente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-hept-1-ino"
+          },
+          {
+            "id": "C2",
+            "content": "Isômero de posição do pent-1-ino"
+          },
+          {
+            "id": "C3",
+            "content": "Isômero de função do etanol"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-pent-2-ino"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C4"
+        ]
+      },
+      "explanation": "Pent-1-ino e pent-2-ino têm cinco carbonos e uma ligação tripla. A tripla começa no carbono 1 no primeiro e no carbono 2 no segundo.",
+      "tags": [
+        "Isomeria de posição em alcinos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_029"
+      }
+    },
+    {
+      "id": "74630cae-c15f-546c-8e21-8d301ca51ee9",
+      "minigame_type": "card_association",
+      "difficulty": 2,
+      "statement": "Associe a descrição do nitrogênio no anel à estrutura correspondente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-metilpiperidina"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-pirrolidina"
+          },
+          {
+            "id": "C3",
+            "content": "Amida cíclica"
+          },
+          {
+            "id": "C4",
+            "content": "Amina cíclica com N ligado a um H"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C4"
+        ]
+      },
+      "explanation": "Na pirrolidina, o nitrogênio liga-se a dois carbonos do anel e a um hidrogênio. Na N-metilpiperidina, o nitrogênio tem uma metila no lugar desse hidrogênio.",
+      "tags": [
+        "Amina cíclica secundária"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_030"
+      }
+    },
+    {
+      "id": "51ebc9e1-e237-5c57-80eb-65cb6953600d",
+      "minigame_type": "card_association",
+      "difficulty": 2,
+      "statement": "Associe a classificação dos grupos nitrogenados à estrutura correspondente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Grupo nitro ligado a carbono"
+          },
+          {
+            "id": "C2",
+            "content": "Dois grupos de amina primária"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-n-etiletanodiamina"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-propanodiamina"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C4"
+        ]
+      },
+      "explanation": "A propano-1,3-diamina tem um grupo –NH₂ em cada ponta. A N-etiletano-1,2-diamina combina um nitrogênio primário com um secundário.",
+      "tags": [
+        "Diamina"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_031"
+      }
+    },
+    {
+      "id": "5e0a2f3f-2bee-5e92-aeb8-e84ea4fd5fa0",
+      "minigame_type": "card_association",
+      "difficulty": 3,
+      "statement": "Associe a descrição à estrutura. Considere os substituintes dos carbonos da dupla.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Alceno com dupla terminal"
+          },
+          {
+            "id": "C2",
+            "content": "Alceno que pode apresentar isomeria E/Z"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-metilbut-2-eno"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-pent-2-eno"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C4"
+        ]
+      },
+      "explanation": "No pent-2-eno, cada carbono da dupla tem dois substituintes diferentes. No 2-metilbut-2-eno, um dos carbonos da dupla tem duas metilas iguais.",
+      "tags": [
+        "Condição para isomeria E/Z"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_032"
+      }
+    },
+    {
+      "id": "4c121ba0-41cd-5839-bde1-669ef9684400",
+      "minigame_type": "card_association",
+      "difficulty": 3,
+      "statement": "Associe a descrição de distância entre carbonilas à estrutura correspondente.",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "content": "Carbonos carbonílicos separados por dois carbonos"
+          },
+          {
+            "id": "C2",
+            "content": "Carbonos carbonílicos separados por um carbono"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-butanodiona"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-acetilacetona"
+          }
+        ],
+        "correct_pair": [
+          "C2",
+          "C4"
+        ]
+      },
+      "explanation": "Na forma dicetônica desenhada da pentano-2,4-diona, há um –CH₂– entre os dois carbonos de carbonila. Na butano-2,3-diona, os dois carbonos de carbonila são vizinhos.",
+      "tags": [
+        "Distância entre carbonilas"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ASSOC_033"
+      }
+    },
+    {
+      "id": "e416f8b7-19a4-5b89-b853-73fd3e64e8a3",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 1,
+      "statement": "Quantos átomos de nitrogênio há na molécula desenhada?",
+      "payload": {
+        "molecule_asset_id": "quimativa-etanodiamina",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "1"
+          },
+          {
+            "id": "B",
+            "label": "4"
+          },
+          {
+            "id": "C",
+            "label": "2"
+          },
+          {
+            "id": "D",
+            "label": "3"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "Na estrutura H₂N–CH₂–CH₂–NH₂, há um átomo de nitrogênio em cada grupo das extremidades.",
+      "tags": [
+        "Contagem de nitrogênios"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_026"
+      }
+    },
+    {
+      "id": "f3ec7b4a-da99-5153-95ee-8487e6e44848",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 1,
+      "statement": "Além de carbono e hidrogênio, quais elementos aparecem na estrutura?",
+      "payload": {
+        "molecule_asset_id": "quimativa-acido-p-clorobenzoico",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Enxofre e oxigênio"
+          },
+          {
+            "id": "B",
+            "label": "Oxigênio e flúor"
+          },
+          {
+            "id": "C",
+            "label": "Nitrogênio e cloro"
+          },
+          {
+            "id": "D",
+            "label": "Oxigênio e cloro"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "O ácido 4-clorobenzoico tem dois átomos de oxigênio no grupo –COOH e um átomo de cloro ligado ao anel.",
+      "tags": [
+        "Elementos da estrutura"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_027"
+      }
+    },
+    {
+      "id": "956c074b-ad06-5c84-86d3-c1be63a229ca",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 2,
+      "statement": "Quantos carbonos do anel são secundários, ou seja, ligados a exatamente dois carbonos?",
+      "payload": {
+        "molecule_asset_id": "quimativa-metilcicloexano",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "5"
+          },
+          {
+            "id": "B",
+            "label": "4"
+          },
+          {
+            "id": "C",
+            "label": "6"
+          },
+          {
+            "id": "D",
+            "label": "3"
+          }
+        ],
+        "correct_alternative_id": "A"
+      },
+      "explanation": "Cinco carbonos do anel se ligam apenas aos dois vizinhos do próprio anel. O sexto se liga também à metila e é terciário.",
+      "tags": [
+        "Carbonos secundários no anel"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_028"
+      }
+    },
+    {
+      "id": "1082c64d-10b5-56e9-a64b-d1ac9fbd05d2",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 2,
+      "statement": "Quantos átomos de carbono distintos participam das duas ligações duplas C=C?",
+      "payload": {
+        "molecule_asset_id": "quimativa-propadieno",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "5"
+          },
+          {
+            "id": "B",
+            "label": "4"
+          },
+          {
+            "id": "C",
+            "label": "3"
+          },
+          {
+            "id": "D",
+            "label": "2"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "O propadieno tem o trecho C=C=C. O carbono central participa das duas ligações duplas e é contado uma única vez.",
+      "tags": [
+        "Duplas acumuladas"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_029"
+      }
+    },
+    {
+      "id": "f45c1d88-c2d5-5017-9e78-b91ea8d32a36",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 2,
+      "statement": "Quantos oxigênios da estrutura fazem uma ligação simples com um carbono de cada lado?",
+      "payload": {
+        "molecule_asset_id": "quimativa-etileno-glicol-dimetil",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "1"
+          },
+          {
+            "id": "B",
+            "label": "0"
+          },
+          {
+            "id": "C",
+            "label": "2"
+          },
+          {
+            "id": "D",
+            "label": "3"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "No 1,2-dimetoxietano, CH₃–O–CH₂–CH₂–O–CH₃, cada um dos dois oxigênios integra um grupo éter C–O–C.",
+      "tags": [
+        "Dois grupos éter"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_030"
+      }
+    },
+    {
+      "id": "6c2c5991-1fc4-5c68-83ed-db7b652cd896",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 3,
+      "statement": "Quantos carbonos na estrutura têm hibridação sp? Conte também o carbono do grupo nitrila.",
+      "payload": {
+        "molecule_asset_id": "quimativa-but-inonitrila",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "1"
+          },
+          {
+            "id": "B",
+            "label": "2"
+          },
+          {
+            "id": "C",
+            "label": "3"
+          },
+          {
+            "id": "D",
+            "label": "4"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "Os dois carbonos da tripla C≡C e o carbono da tripla C≡N têm hibridação sp. O carbono do grupo –CH₂– tem hibridação sp³.",
+      "tags": [
+        "Hibridação sp"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_031"
+      }
+    },
+    {
+      "id": "7f79d4f6-5343-5fcf-bd62-4fc1a5f3bf30",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 3,
+      "statement": "Quais funções contêm as duas carbonilas na forma desenhada?",
+      "payload": {
+        "molecule_asset_id": "quimativa-acetoacetato-metila",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "Dois ésteres"
+          },
+          {
+            "id": "B",
+            "label": "Aldeído e éster"
+          },
+          {
+            "id": "C",
+            "label": "Cetona e ácido carboxílico"
+          },
+          {
+            "id": "D",
+            "label": "Cetona e éster"
+          }
+        ],
+        "correct_alternative_id": "D"
+      },
+      "explanation": "No acetoacetato de metila, uma carbonila liga-se a dois carbonos. A outra está ligada a um oxigênio que também se liga à metila, formando o grupo éster.",
+      "tags": [
+        "Cetoéster"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_032"
+      }
+    },
+    {
+      "id": "4f0176f3-663e-518e-a42d-f40c3c4bf87b",
+      "minigame_type": "molecular_analysis",
+      "difficulty": 3,
+      "statement": "Quantos carbonos da estrutura têm quatro substituintes diferentes? A configuração espacial não está especificada.",
+      "payload": {
+        "molecule_asset_id": "quimativa-dicloro-but-23",
+        "highlight": {
+          "region_id": "mol1"
+        },
+        "alternatives": [
+          {
+            "id": "A",
+            "label": "0"
+          },
+          {
+            "id": "B",
+            "label": "4"
+          },
+          {
+            "id": "C",
+            "label": "2"
+          },
+          {
+            "id": "D",
+            "label": "1"
+          }
+        ],
+        "correct_alternative_id": "C"
+      },
+      "explanation": "No 2,3-diclorobutano, cada carbono central se liga a H, Cl, –CH₃ e –CH(Cl)CH₃. Assim, a estrutura tem dois centros estereogênicos.",
+      "tags": [
+        "Contagem de centros estereogênicos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ANAL_033"
+      }
+    },
+    {
+      "id": "a400b529-693e-507c-b4b4-23697a8f93a5",
+      "minigame_type": "function_molecule",
+      "difficulty": 1,
+      "statement": "Qual estrutura é um hidrocarboneto cíclico saturado?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-pirrolidina"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-ciclopenteno"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-metilcicloexano"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-hexano"
+          }
+        ],
+        "correct_card_id": "C3"
+      },
+      "explanation": "O metilcicloexano contém apenas carbono e hidrogênio e tem um anel com ligações simples. O ciclopenteno tem uma ligação dupla.",
+      "tags": [
+        "Hidrocarboneto cíclico saturado"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_026"
+      }
+    },
+    {
+      "id": "bcc99579-23a8-5b8f-8bc0-b8d9f716d674",
+      "minigame_type": "function_molecule",
+      "difficulty": 1,
+      "statement": "Qual estrutura apresenta carboxila (–COOH) e não tem anel?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "pedro-c5d0e03435d7fddfb96cfcac"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-pentanal"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-acido-metanoico"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-formiato-etila"
+          }
+        ],
+        "correct_card_id": "C3"
+      },
+      "explanation": "O ácido metanoico tem a estrutura H–C(=O)–OH e nenhum anel. O ácido benzoico também tem carboxila, ligada a um anel benzênico.",
+      "tags": [
+        "Ácido carboxílico de cadeia aberta"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_027"
+      }
+    },
+    {
+      "id": "814727de-1e79-5cec-8d7f-880f5f025d28",
+      "minigame_type": "function_molecule",
+      "difficulty": 1,
+      "statement": "Qual estrutura contém um grupo éter que une dois grupos etila?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-propanodiol"
+          },
+          {
+            "id": "C2",
+            "asset_id": "pedro-b2ae41b9695cf9524b53b63c"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-etoxietano"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-formiato-etila"
+          }
+        ],
+        "correct_card_id": "C3"
+      },
+      "explanation": "No etoxietano, o oxigênio liga dois grupos –CH₂CH₃. No metoxietano, o oxigênio liga uma etila e uma metila.",
+      "tags": [
+        "Éter simétrico"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_028"
+      }
+    },
+    {
+      "id": "9ea0cf42-23ba-53b4-b2b8-0d353d196872",
+      "minigame_type": "function_molecule",
+      "difficulty": 2,
+      "statement": "Qual estrutura tem uma amina terciária cujo nitrogênio faz parte de um anel saturado?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-ciclohexanamina"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-piridina"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-metilpiperidina"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-pirrolidina"
+          }
+        ],
+        "correct_card_id": "C3"
+      },
+      "explanation": "Na N-metilpiperidina, o nitrogênio liga-se a dois carbonos do anel e a uma metila. Na pirrolidina, o nitrogênio do anel liga-se a um hidrogênio.",
+      "tags": [
+        "Amina cíclica terciária"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_029",
+        "notes": "Referência conceitual: https://openstax.org/books/organic-chemistry/pages/24-1-naming-amines"
+      }
+    },
+    {
+      "id": "79185a72-75a9-512e-bfa0-534d95f67bd1",
+      "minigame_type": "function_molecule",
+      "difficulty": 2,
+      "statement": "Qual cetona tem uma ligação dupla C=C conjugada com a carbonila, formando o trecho C(=O)–C=C?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-acetilacetona"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-ciclopenteno"
+          },
+          {
+            "id": "C3",
+            "asset_id": "pedro-438bdefc4699e4605013dff9"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-cicloexenona"
+          }
+        ],
+        "correct_card_id": "C4"
+      },
+      "explanation": "Na cicloex-2-en-1-ona, uma única ligação simples separa a dupla C=O da dupla C=C. As duas duplas estão conjugadas.",
+      "tags": [
+        "Cetona conjugada"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_030"
+      }
+    },
+    {
+      "id": "631078e9-4b1e-524e-b659-32c63d308b42",
+      "minigame_type": "function_molecule",
+      "difficulty": 3,
+      "statement": "Qual estrutura é um sulfóxido?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-dimetilsulfona"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-etilmetil-sulfeto"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-dissulfeto-etila"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-dimetilsulfoxido"
+          }
+        ],
+        "correct_card_id": "C4"
+      },
+      "explanation": "O dimetilsulfóxido tem um enxofre ligado a duas metilas e a um oxigênio. Na dimetilsulfona, o enxofre está ligado a dois oxigênios.",
+      "tags": [
+        "Sulfóxido"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_031",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/S06124"
+      }
+    },
+    {
+      "id": "e009a755-7bd7-5296-a93a-c17513832405",
+      "minigame_type": "function_molecule",
+      "difficulty": 3,
+      "statement": "Qual estrutura tem uma função imina cuja ligação C=N faz parte de um anel?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-oxima-acetona"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-butanonitrila"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-pirrolidina"
+          },
+          {
+            "id": "C4",
+            "asset_id": "quimativa-pirrolina"
+          }
+        ],
+        "correct_card_id": "C4"
+      },
+      "explanation": "Na 1-pirrolina, os dois átomos da dupla C=N pertencem ao anel. A pirrolidina tem um nitrogênio no anel com ligações simples.",
+      "tags": [
+        "Imina cíclica"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_032",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/I02957"
+      }
+    },
+    {
+      "id": "02648eb1-0a80-52cf-a7e9-4a9f21df7bd5",
+      "minigame_type": "function_molecule",
+      "difficulty": 3,
+      "statement": "Qual estrutura tem dois grupos éster com seus carbonos carbonílicos diretamente ligados ao mesmo anel benzênico?",
+      "payload": {
+        "cards": [
+          {
+            "id": "C1",
+            "asset_id": "quimativa-acetoacetato-metila"
+          },
+          {
+            "id": "C2",
+            "asset_id": "quimativa-ftalato-metila"
+          },
+          {
+            "id": "C3",
+            "asset_id": "quimativa-acido-ftalico"
+          },
+          {
+            "id": "C4",
+            "asset_id": "pedro-7c4a6dc700f044e5b4e48ae5"
+          }
+        ],
+        "correct_card_id": "C2"
+      },
+      "explanation": "O ftalato de dimetila tem dois grupos –C(=O)–OCH₃ ligados ao anel. O ácido ftálico tem dois grupos –COOH nas mesmas posições.",
+      "tags": [
+        "Diéster aromático"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_PERT_033"
+      }
+    },
+    {
+      "id": "31ef217b-b474-5956-bffd-5a5d9a6fc359",
+      "minigame_type": "function_order",
+      "difficulty": 1,
+      "statement": "Ordene as estruturas na sequência indicada. Cetona → Haleto orgânico → Alceno cíclico → Diol.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-ciclopenteno"
+          },
+          {
+            "id": "M2",
+            "asset_id": "pedro-e532b3e6ab76061c28cb930f"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-iodoetano"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-propanodiol"
+          }
+        ],
+        "correct_order": [
+          "M2",
+          "M3",
+          "M1",
+          "M4"
+        ]
+      },
+      "explanation": "A ordem é propanona, iodoetano, ciclopenteno e propano-1,3-diol. Procure, respectivamente, a carbonila interna, a ligação C–I, a dupla no anel e as duas hidroxilas.",
+      "tags": [
+        "Funções e hidrocarbonetos cíclicos"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_026"
+      }
+    },
+    {
+      "id": "c339c0fc-bdb8-5d35-b508-6815156a9478",
+      "minigame_type": "function_order",
+      "difficulty": 1,
+      "statement": "Ordene as estruturas na sequência indicada. Álcool → Ácido carboxílico → Alcino → Amina.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-acido-metanoico"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-etanodiamina"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-hept-1-ino"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-98fd6efc783c9ef8f51d8f9b"
+          }
+        ],
+        "correct_order": [
+          "M4",
+          "M1",
+          "M3",
+          "M2"
+        ]
+      },
+      "explanation": "A ordem é propan-1-ol, ácido metanoico, hept-1-ino e etano-1,2-diamina. Os grupos característicos são –OH, –COOH, C≡C e –NH₂.",
+      "tags": [
+        "Funções oxigenadas, alcino e amina"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_027"
+      }
+    },
+    {
+      "id": "4e8f9a7b-1d21-575d-90e1-2ec8f2005c44",
+      "minigame_type": "function_order",
+      "difficulty": 1,
+      "statement": "Ordene as estruturas na sequência indicada. Aldeído → Amida → Hidrocarboneto cíclico saturado → Éter.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-etoxietano"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-pentanal"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-metilcicloexano"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-37ea4a19f5bd058cdfd79c08"
+          }
+        ],
+        "correct_order": [
+          "M2",
+          "M4",
+          "M3",
+          "M1"
+        ]
+      },
+      "explanation": "A ordem é pentanal, etanamida, metilcicloexano e etoxietano. O aldeído tem o grupo –CHO, a amida tem –C(=O)NH₂ e o éter tem C–O–C.",
+      "tags": [
+        "Aldeído, amida, cicloalcano e éter"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_028"
+      }
+    },
+    {
+      "id": "bb702d4e-9bef-54c8-984b-ac327099a959",
+      "minigame_type": "function_order",
+      "difficulty": 2,
+      "statement": "Ordene as estruturas na sequência indicada. Dieno acumulado → Dieno conjugado → Dieno isolado → Alcino interno.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-penta-14-dieno"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-buta-13-dieno"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-propadieno"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-pent-2-ino"
+          }
+        ],
+        "correct_order": [
+          "M3",
+          "M2",
+          "M1",
+          "M4"
+        ]
+      },
+      "explanation": "No propadieno, as duas duplas compartilham um carbono. No buta-1,3-dieno, uma simples separa as duplas. No penta-1,4-dieno, duas simples as separam. O pent-2-ino tem uma tripla interna.",
+      "tags": [
+        "Classificação das insaturações"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_029"
+      }
+    },
+    {
+      "id": "acc31b80-235e-5c46-ac4b-40f5d22e6238",
+      "minigame_type": "function_order",
+      "difficulty": 2,
+      "statement": "Ordene as estruturas na sequência indicada. Amina com N no anel → Álcool e amina na mesma estrutura → Dois grupos éter → Nitrila alifática.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-pirrolidina"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-butanonitrila"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-etileno-glicol-dimetil"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-aminoetanol"
+          }
+        ],
+        "correct_order": [
+          "M1",
+          "M4",
+          "M3",
+          "M2"
+        ]
+      },
+      "explanation": "A ordem é pirrolidina, 2-aminoetan-1-ol, 1,2-dimetoxietano e butanonitrila. A posição do nitrogênio e o número de ligações C–O–C distinguem as primeiras três estruturas.",
+      "tags": [
+        "Reconhecimento de grupos e posições"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_030"
+      }
+    },
+    {
+      "id": "80ea811f-c7b6-5842-9b0f-a532d91dcd7a",
+      "minigame_type": "function_order",
+      "difficulty": 2,
+      "statement": "Ordene as estruturas na sequência indicada. Éster com H no carbono da carbonila → Cetona cíclica com C=C no anel → Benzenodiol → Amida primária alifática.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-hidroquinona"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-cicloexenona"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-formiato-etila"
+          },
+          {
+            "id": "M4",
+            "asset_id": "pedro-e628aede2ee0c0f729f8c770"
+          }
+        ],
+        "correct_order": [
+          "M3",
+          "M2",
+          "M1",
+          "M4"
+        ]
+      },
+      "explanation": "A ordem é metanoato de etila, cicloex-2-en-1-ona, hidroquinona e propanamida. Na hidroquinona, duas hidroxilas se ligam diretamente ao anel benzênico.",
+      "tags": [
+        "Funções e grupos em anéis"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_031"
+      }
+    },
+    {
+      "id": "e7335cd3-7127-55cd-a7e0-78f2b6b62850",
+      "minigame_type": "function_order",
+      "difficulty": 3,
+      "statement": "Ordene as estruturas na sequência indicada. Sulfeto → Sulfóxido → Sulfona → Sulfonamida.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-dimetilsulfoxido"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-dimetilsulfona"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-benzenossulfonamida"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-etilmetil-sulfeto"
+          }
+        ],
+        "correct_order": [
+          "M4",
+          "M1",
+          "M2",
+          "M3"
+        ]
+      },
+      "explanation": "A ordem é sulfeto de etila e metila, dimetilsulfóxido, dimetilsulfona e benzenossulfonamida. O enxofre dos três primeiros liga dois carbonos. No último, o enxofre liga um carbono e um nitrogênio.",
+      "tags": [
+        "Funções sulfuradas"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_032",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/S06117"
+      }
+    },
+    {
+      "id": "a33c9299-013e-51c8-a6fa-4fd87d008510",
+      "minigame_type": "function_order",
+      "difficulty": 3,
+      "statement": "Ordene as estruturas na sequência indicada. Imina sem ligação N–O → Oxima → Carbamato → Amida cíclica.",
+      "payload": {
+        "molecules": [
+          {
+            "id": "M1",
+            "asset_id": "quimativa-oxima-acetona"
+          },
+          {
+            "id": "M2",
+            "asset_id": "quimativa-imina-acetona"
+          },
+          {
+            "id": "M3",
+            "asset_id": "quimativa-n-metilcarbamato"
+          },
+          {
+            "id": "M4",
+            "asset_id": "quimativa-lactama"
+          }
+        ],
+        "correct_order": [
+          "M2",
+          "M1",
+          "M3",
+          "M4"
+        ]
+      },
+      "explanation": "A ordem é N-metilpropan-2-imina, oxima da propanona, N-metilcarbamato de metila e pirrolidin-2-ona. Compare a dupla C=N, o grupo C=N–OH, o trecho O–C(=O)–N e a amida no anel.",
+      "tags": [
+        "Funções nitrogenadas"
+      ],
+      "source": {
+        "name": "Quimativa — questões autorais",
+        "reference": "ID_ORD_033",
+        "notes": "Referência conceitual: https://goldbook.iupac.org/terms/view/I02957"
       }
     }
   ]
