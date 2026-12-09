@@ -1,4 +1,6 @@
 """Testes de pacotes, associação e origem das questões."""
+from pathlib import Path
+
 import pytest
 
 from backend import config
@@ -11,7 +13,7 @@ from backend.questoes import pacotes, servico
 from backend.questoes.erros import DadosInvalidos, NaoEncontrado, OperacaoNaoPermitida
 from backend.questoes.importador import importar_pacote_base
 
-EXEMPLO = config.BASE_DIR / 'docs' / 'pacote_base_exemplo'
+EXEMPLO = Path(__file__).parent / 'fixtures' / 'pacote_base_exemplo'
 ID_BASE = '5b0e7c52-3f7e-4d8a-9a51-1c2f4e6b8d01'
 
 

@@ -2,6 +2,7 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -16,7 +17,7 @@ from backend.partidas import servico
 from backend.questoes.erros import DadosInvalidos, NaoEncontrado, OperacaoNaoPermitida
 from backend.questoes.importador import importar_pacote_base
 
-EXEMPLO = config.BASE_DIR / 'docs' / 'pacote_base_exemplo'
+EXEMPLO = Path(__file__).parent / 'fixtures' / 'pacote_base_exemplo'
 Q_IDENTIFICACAO = '5b0e7c52-3f7e-4d8a-9a51-1c2f4e6b8d01'
 Q_DIFERENCA = '5b0e7c52-3f7e-4d8a-9a51-1c2f4e6b8d02'
 

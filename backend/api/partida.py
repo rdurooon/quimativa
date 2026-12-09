@@ -3,7 +3,6 @@
 No JavaScript:  const r = await window.pywebview.api.partidas_iniciar({ mode: 'quick', teams: [...] })
 
 As operações do histórico usam { ok: true, dados } ou { ok: false, erro }.
-Contrato completo: docs/contrato_bridge_partidas.md
 """
 import logging
 

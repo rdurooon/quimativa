@@ -6,7 +6,6 @@ Toda função devolve um envelope:
     sucesso: { ok: true,  dados: ... }
     erro:    { ok: false, erro: { codigo, mensagem, detalhes: [{ campo, mensagem }] } }
 
-Contrato completo: docs/contrato_bridge_questoes.md
 """
 from __future__ import annotations
 

@@ -1,6 +1,7 @@
 """Testes do serviço de questões e de assets (regras de negócio)."""
 
 import json
+from pathlib import Path
 
 import pytest
 from sqlalchemy import func, select
@@ -21,7 +22,7 @@ from backend.questoes.erros import (
 )
 from backend.questoes.importador import importar_pacote_base
 
-EXEMPLO = config.BASE_DIR / "docs" / "pacote_base_exemplo"
+EXEMPLO = Path(__file__).parent / "fixtures" / "pacote_base_exemplo"
 ID_BASE = (
     "5b0e7c52-3f7e-4d8a-9a51-1c2f4e6b8d01"  # questão-base do exemplo (identificação)
 )

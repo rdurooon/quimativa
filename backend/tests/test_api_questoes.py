@@ -1,6 +1,7 @@
 """Testes da bridge de questões (o que o frontend recebe)."""
 import base64
 import json
+from pathlib import Path
 
 import pytest
 
@@ -10,7 +11,7 @@ from backend.database.inicializacao import inicializar_banco
 from backend.questoes import servico
 from backend.questoes.importador import importar_pacote_base
 
-EXEMPLO = config.BASE_DIR / 'docs' / 'pacote_base_exemplo'
+EXEMPLO = Path(__file__).parent / 'fixtures' / 'pacote_base_exemplo'
 SVG = '<svg xmlns="http://www.w3.org/2000/svg"><g id="g1"/></svg>'
 
 

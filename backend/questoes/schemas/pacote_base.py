@@ -2,7 +2,7 @@
 
 Arquivo: backend/questoes/dados/pacote_base.json
 SVGs:    backend/questoes/assets/base/  (caminhos do pacote são relativos a esta pasta)
-Exemplo completo: docs/pacote_base_exemplo/
+Exemplo completo: backend/tests/fixtures/pacote_base_exemplo/
 
 Regras principais:
 - cada questão-base tem um ID FIXO (UUID) escrito no arquivo. Assim a mesma

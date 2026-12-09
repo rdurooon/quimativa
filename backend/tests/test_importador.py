@@ -1,11 +1,11 @@
-"""Testes do importador do pacote de questões-base (usa docs/pacote_base_exemplo)."""
+"""Testes do importador do pacote de questões-base (usa a fixture do pacote de exemplo)."""
 import json
 import shutil
+from pathlib import Path
 
 import pytest
 from sqlalchemy import func, select
 
-from backend import config
 from backend.database import conexao
 from backend.database.inicializacao import inicializar_banco
 from backend.database.metadados import obter_versao_base
@@ -13,7 +13,7 @@ from backend.database.models import Asset, Question, QuestionAsset, QuestionSour
 from backend.questoes.erros import ErroPacoteBase
 from backend.questoes.importador import importar_pacote_base
 
-EXEMPLO = config.BASE_DIR / 'docs' / 'pacote_base_exemplo'
+EXEMPLO = Path(__file__).parent / 'fixtures' / 'pacote_base_exemplo'
 
 
 @pytest.fixture
