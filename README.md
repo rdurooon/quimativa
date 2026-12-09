@@ -1,5 +1,7 @@
 # Quimativa
 
+**Versão V1.0.0a**
+
 **Química orgânica em equipe.** Observe uma molécula, discuta a resposta e descubra por que ela está certa. O Quimativa é um jogo educativo para Windows voltado a estudantes e professores, com **200 questões em português** e **seis minigames**.
 
 [Ver versões para Windows](https://github.com/rdurooon/quimativa/releases) · [Como jogar](#como-jogar) · [Como usar em aula](#como-usar-em-aula)

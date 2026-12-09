@@ -138,7 +138,7 @@ function ativarCheckbox(evento) {
         <h2 id="preferencias-sobre"><Info aria-hidden="true" /> Sobre</h2>
         <div class="preferencias-rodape">
           <div>
-            <span>Quimativa · v0.12.2a</span>
+            <span>Quimativa · V1.0.0a</span>
             <a href="https://github.com/rdurooon/quimativa" target="_blank" rel="noopener noreferrer">
               Repositório no GitHub <ExternalLink aria-hidden="true" />
             </a>
